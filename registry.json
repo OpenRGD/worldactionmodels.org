@@ -1,0 +1,130 @@
+{
+  "schema_version": "0.1.0",
+  "review_date": "2026-12-02",
+  "status": "provisional editorial seed; no independent execution or license clearance",
+  "models": [
+    {
+      "id": "wam:unipi",
+      "slug": "unipi",
+      "name": "UniPi",
+      "year": 2023,
+      "scope": "core",
+      "coupling": "cascaded",
+      "substrate": "video",
+      "inference": "render-and-decode",
+      "summary": "Generates a visual trajectory from a goal and uses inverse dynamics to derive actions.",
+      "sources": [
+        "https://research.google/blog/unipi-learning-universal-policies-via-text-guided-video-generation/"
+      ],
+      "code_license": null,
+      "weights_license": null,
+      "availability": "not yet audited"
+    },
+    {
+      "id": "wam:vpp",
+      "slug": "vpp",
+      "name": "Video Prediction Policy (VPP)",
+      "year": 2025,
+      "scope": "core",
+      "coupling": "feature-conditioned",
+      "substrate": "visual-features",
+      "inference": "representation-only",
+      "summary": "Extracts predictive representations from a video diffusion model for downstream robot action prediction.",
+      "sources": [
+        "https://video-prediction-policy.github.io/"
+      ],
+      "code_license": null,
+      "weights_license": null,
+      "availability": "code linked by project; artifacts not audited"
+    },
+    {
+      "id": "wam:dreamzero",
+      "slug": "dreamzero",
+      "name": "DreamZero",
+      "year": 2026,
+      "scope": "core",
+      "coupling": "joint",
+      "substrate": "video-latents",
+      "inference": "joint-prediction",
+      "summary": "A video diffusion backbone jointly models future observations and robot actions.",
+      "sources": [
+        "https://arxiv.org/abs/2602.15922",
+        "https://github.com/dreamzero0/dreamzero"
+      ],
+      "code_license": "Apache-2.0 (repository declaration; dependency audit pending)",
+      "weights_license": null,
+      "availability": "code and checkpoints reported released"
+    },
+    {
+      "id": "wam:cosmos-policy",
+      "slug": "cosmos-policy",
+      "name": "Cosmos Policy",
+      "year": 2026,
+      "scope": "core",
+      "coupling": "joint",
+      "substrate": "video-latents",
+      "inference": "joint-prediction / planning",
+      "summary": "Encodes actions, future visual states and value predictions in the latent diffusion process of a pretrained video model.",
+      "sources": [
+        "https://arxiv.org/abs/2601.16163",
+        "https://research.nvidia.com/labs/dir/cosmos-policy/"
+      ],
+      "code_license": null,
+      "weights_license": null,
+      "availability": "code, models and data reported released"
+    },
+    {
+      "id": "wam:mimic-video",
+      "slug": "mimic-video",
+      "name": "mimic-video",
+      "year": null,
+      "scope": "core",
+      "coupling": "feature-conditioned",
+      "substrate": "video-latents",
+      "inference": "partial-denoising",
+      "summary": "Conditions an action decoder on latent visual plans from a pretrained video backbone using decoupled flow schedules.",
+      "sources": [
+        "https://mimic-video.github.io/",
+        "https://github.com/mimic-video/mimic-video"
+      ],
+      "code_license": null,
+      "weights_license": null,
+      "availability": "code and checkpoints linked; artifact audit pending"
+    },
+    {
+      "id": "wam:dreamdojo",
+      "slug": "dreamdojo",
+      "name": "DreamDojo",
+      "year": 2026,
+      "scope": "enabling-world-model",
+      "coupling": "action-conditioned-dynamics",
+      "substrate": "video",
+      "inference": "predictive-simulation",
+      "summary": "An interactive robot world model trained using human video and latent actions; catalogued as enabling infrastructure rather than a standalone executable policy.",
+      "sources": [
+        "https://proceedings.mlr.press/v306/gao26q.html",
+        "https://github.com/NVIDIA/DreamDojo"
+      ],
+      "code_license": "Apache-2.0 (repository declaration; dependency audit pending)",
+      "weights_license": null,
+      "availability": "training code and checkpoints reported released"
+    },
+    {
+      "id": "wam:parvulus",
+      "slug": "parvulus",
+      "name": "Parvulus",
+      "year": 2026,
+      "scope": "boundary-candidate",
+      "coupling": "training-only-auxiliary",
+      "substrate": "latent-geometry-and-dynamics",
+      "inference": "future-decoders-detached",
+      "summary": "A compact policy trained with auxiliary physical grounding; future decoders are removed during inference. Inclusion in a strict WAM class requires further review.",
+      "sources": [
+        "https://arxiv.org/abs/2611.37870"
+      ],
+      "code_license": null,
+      "weights_license": null,
+      "availability": "preprint; artifacts not verified"
+    }
+  ]
+}

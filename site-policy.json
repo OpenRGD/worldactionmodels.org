@@ -1,0 +1,27 @@
+{
+  "role": "knowledge",
+  "host": "worldactionmodels.org",
+  "repository": "OpenRGD/worldactionmodels.org",
+  "vercel_project": "worldactionmodels",
+  "owned_routes": [
+    "/",
+    "/models/",
+    "/what-is-a-world-action-model/",
+    "/taxonomy/",
+    "/research/",
+    "/methodology/",
+    "/models/unipi/",
+    "/models/vpp/",
+    "/models/dreamzero/",
+    "/models/cosmos-policy/",
+    "/models/mimic-video/",
+    "/models/dreamdojo/",
+    "/models/parvulus/"
+  ],
+  "peer_hosts": [
+    "worldactionmodel.org",
+    "wam.run"
+  ],
+  "release_state": "foundation-preview",
+  "indexing": false
+}
