@@ -1,0 +1,1057 @@
+{
+  "format": "wam-knowledge-manifest-requirements-local-v1",
+  "mode": "documentary-only",
+  "review_date": "2026-12-04",
+  "baseline": {
+    "commit": "5461d8bb3dd6e32e2405edf6bdea8b2e07ea794f",
+    "lineage_blob": "e436d41cd9b8480c335984c4a6e5478480374756"
+  },
+  "plans": [
+    {
+      "candidate_id": "wam:cosmos-policy",
+      "profile_id": "libero-predict2",
+      "decision": "HOLD",
+      "sources": [
+        {
+          "id": "libero-tree",
+          "kind": "hf_pinned_tree",
+          "repository": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+          "revision": "cb689ec0e3347c13667d70a78a3447388f5c3bb8",
+          "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/tree/cb689ec0e3347c13667d70a78a3447388f5c3bb8",
+          "files": [
+            {
+              "path": ".gitattributes",
+              "size_label": "1.52 kB",
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            },
+            {
+              "path": "Cosmos-Policy-LIBERO-Predict2-2B.pt",
+              "size_label": "3.91 GB",
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            },
+            {
+              "path": "README.md",
+              "size_label": "11.2 kB",
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            },
+            {
+              "path": "config.json",
+              "size_label": "1.35 kB",
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            },
+            {
+              "path": "libero_dataset_statistics.json",
+              "size_label": "2.37 kB",
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            },
+            {
+              "path": "libero_t5_embeddings.pkl",
+              "size_label": "42 MB",
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            }
+          ],
+          "note": "Exact revision tree page observed via cached web rendering; size strings rounded, not integer byte counts. No file bytes."
+        },
+        {
+          "id": "cache-pointer",
+          "kind": "hf_pinned_pointer",
+          "repository": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+          "revision": "cb689ec0e3347c13667d70a78a3447388f5c3bb8",
+          "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/blob/cb689ec0e3347c13667d70a78a3447388f5c3bb8/libero_t5_embeddings.pkl",
+          "files": [
+            {
+              "path": "libero_t5_embeddings.pkl",
+              "size_label": "42 MB",
+              "sha256": "8a03499676c6c196127c577144b9fd09bb02c30f9caf058adbcef09bb99ad8f5",
+              "xet_hash": "f4e9582295e7aea59bac1668a11954fdb96c3e443c087f87a0b8a1c9a62ef05b",
+              "git_blob": null
+            }
+          ],
+          "note": "Pinned file page exposes remote-file SHA256 and distinct Xet identifier; no bytes retrieved; pickle imports reported."
+        },
+        {
+          "id": "checkpoint-main-pointer",
+          "kind": "hf_mutable_pointer",
+          "repository": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+          "revision": null,
+          "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/blob/main/Cosmos-Policy-LIBERO-Predict2-2B.pt",
+          "files": [
+            {
+              "path": "Cosmos-Policy-LIBERO-Predict2-2B.pt",
+              "size_label": "3.91 GB",
+              "sha256": "8818528d8c9150cda0ddf8c711b0f221b21dac8ac379bd26d5690235954d33e2",
+              "xet_hash": "c86c9427e3575b9b22048a0b5e202c7d01a0abf61ebdd6c09b203c67d28fa8d5",
+              "git_blob": null
+            }
+          ],
+          "note": "Mutable main file page only. Exact selected revision file page not retrieved. Do not bind this SHA256 to the selected revision."
+        },
+        {
+          "id": "checkpoint-pin-unavailable",
+          "kind": "not_retrieved",
+          "repository": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+          "revision": "cb689ec0e3347c13667d70a78a3447388f5c3bb8",
+          "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/blob/cb689ec0e3347c13667d70a78a3447388f5c3bb8/Cosmos-Policy-LIBERO-Predict2-2B.pt",
+          "files": [],
+          "note": "Exact file page failed; listing does not establish exact pointer digest."
+        },
+        {
+          "id": "libero-card",
+          "kind": "hf_pinned_card",
+          "repository": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+          "revision": "cb689ec0e3347c13667d70a78a3447388f5c3bb8",
+          "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/blob/cb689ec0e3347c13667d70a78a3447388f5c3bb8/README.md",
+          "files": [],
+          "note": "Rendered card at exact revision declares NSCLv1 noncommercial, identifies research use; text bytes not independently hashed; no rights clearance."
+        },
+        {
+          "id": "base-gate",
+          "kind": "hf_gated",
+          "repository": "https://huggingface.co/nvidia/Cosmos-Predict2-2B-Video2World",
+          "revision": null,
+          "url": "https://huggingface.co/nvidia/Cosmos-Predict2-2B-Video2World",
+          "files": [],
+          "note": "Publisher shows separate gated access/contact sharing and NVIDIA Open Model License declaration. No acceptance or access attempted."
+        },
+        {
+          "id": "tokenizer-config",
+          "kind": "git_text",
+          "repository": "https://github.com/NVlabs/cosmos-policy",
+          "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/cosmos_policy/config/defaults/tokenizer.py",
+          "files": [
+            {
+              "path": "cosmos_policy/config/defaults/tokenizer.py",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "ca2834d7f32a74a933e85ad6f73599e578fc5329"
+            }
+          ],
+          "note": "Default policy tokenizer refers to base repo tokenizer/tokenizer.pth; load_mean_std false."
+        },
+        {
+          "id": "experiment-config",
+          "kind": "git_text",
+          "repository": "https://github.com/NVlabs/cosmos-policy",
+          "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/cosmos_policy/config/experiment/cosmos_policy_experiment_configs.py",
+          "files": [
+            {
+              "path": "cosmos_policy/config/experiment/cosmos_policy_experiment_configs.py",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "ba4f98edcb9ed9f9ee0c9985058c71de3c56528a"
+            }
+          ],
+          "note": "LIBERO inference-only config inherits LIBERO experiment and its policy tokenizer."
+        },
+        {
+          "id": "tokenizer-loader",
+          "kind": "git_text",
+          "repository": "https://github.com/NVlabs/cosmos-policy",
+          "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/cosmos_policy/tokenizers/wan2pt1.py",
+          "files": [
+            {
+              "path": "cosmos_policy/tokenizers/wan2pt1.py",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "6071f3a463cfccdc4d88ea1b29eec63303664f3e"
+            }
+          ],
+          "note": "VAE loader resolves checkpoint path. Mean/std file is configuration dependent, not selected by default."
+        },
+        {
+          "id": "checkpoint-resolver",
+          "kind": "git_text",
+          "repository": "https://github.com/NVlabs/cosmos-policy",
+          "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/cosmos_policy/utils/checkpoint_utils.py",
+          "files": [
+            {
+              "path": "cosmos_policy/utils/checkpoint_utils.py",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "552483b44888614af6a148b68ad68c4a64e04534"
+            }
+          ],
+          "note": "HF URI resolver lacks revision parameter in inspected call."
+        },
+        {
+          "id": "cosmos-utils",
+          "kind": "git_text",
+          "repository": "https://github.com/NVlabs/cosmos-policy",
+          "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/cosmos_policy/experiments/robot/cosmos_utils.py",
+          "files": [
+            {
+              "path": "cosmos_policy/experiments/robot/cosmos_utils.py",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "00c2845bc9f45e4ef4b333e5e88897b59df142db"
+            }
+          ],
+          "note": "Remote checkpoint and stats/cache resolution without explicit revision; pickle.load; cache miss computes and may save updated cache."
+        },
+        {
+          "id": "t5-fallback",
+          "kind": "git_text",
+          "repository": "https://github.com/NVlabs/cosmos-policy",
+          "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/cosmos_policy/_src/predict2/inference/get_t5_emb.py",
+          "files": [
+            {
+              "path": "cosmos_policy/_src/predict2/inference/get_t5_emb.py",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "7d86da4e5a60a314f7f5e82e10374b4ce1d8c25f"
+            }
+          ],
+          "note": "Default fallback T5-11B encoder/tokenizer; local_files_only default false; do not activate."
+        },
+        {
+          "id": "eval-script",
+          "kind": "git_text",
+          "repository": "https://github.com/NVlabs/cosmos-policy",
+          "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/cosmos_policy/experiments/robot/libero/run_libero_eval.py",
+          "files": [
+            {
+              "path": "cosmos_policy/experiments/robot/libero/run_libero_eval.py",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "8ced47fd42f3c1be0707dca874e18c2707a4a3a8"
+            }
+          ],
+          "note": "Evaluation entrypoint calls cache and stats loading; environment remains unverified."
+        },
+        {
+          "id": "guide",
+          "kind": "git_text",
+          "repository": "https://github.com/NVlabs/cosmos-policy",
+          "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/LIBERO.md",
+          "files": [
+            {
+              "path": "LIBERO.md",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "6640360c6b4d0fe5cedf8418212ba0946e0f7616"
+            }
+          ],
+          "note": "Publisher example uses 16 action steps, seeds 195/196/197, deterministic setting; training data optional for evaluation."
+        },
+        {
+          "id": "lock",
+          "kind": "git_text",
+          "repository": "https://github.com/NVlabs/cosmos-policy",
+          "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/uv.lock",
+          "files": [
+            {
+              "path": "uv.lock",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "93faf1f02cf0588eb36af5c11fcf23b65252e829"
+            }
+          ],
+          "note": "Text lock inspection finds libero 0.1.1, torch 2.7.0+cu128 and multiple environment-specific MuJoCo entries; no lock resolution or wheel verification."
+        },
+        {
+          "id": "dockerfile",
+          "kind": "git_text",
+          "repository": "https://github.com/NVlabs/cosmos-policy",
+          "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/docker/Dockerfile",
+          "files": [
+            {
+              "path": "docker/Dockerfile",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "76aba0a6557775f4b7b57c5020d22c1f7727721a"
+            }
+          ],
+          "note": "Base image tag CUDA 12.8.1 cuDNN devel Ubuntu 24.04; image digest not selected."
+        },
+        {
+          "id": "dependencies",
+          "kind": "git_text",
+          "repository": "https://github.com/NVlabs/cosmos-policy",
+          "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/pyproject.toml",
+          "files": [
+            {
+              "path": "pyproject.toml",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "a6d1b3d827cc55c191c0f4ca90e619a7b956d9d6"
+            }
+          ],
+          "note": "LIBERO group pins MuJoCo 3.3.2 and cu128 selection; runtime not installed."
+        }
+      ],
+      "items": [
+        {
+          "component": "code",
+          "phase": "inference",
+          "files": [
+            {
+              "source": "tokenizer-loader",
+              "path": "cosmos_policy/tokenizers/wan2pt1.py"
+            },
+            {
+              "source": "checkpoint-resolver",
+              "path": "cosmos_policy/utils/checkpoint_utils.py"
+            },
+            {
+              "source": "cosmos-utils",
+              "path": "cosmos_policy/experiments/robot/cosmos_utils.py"
+            }
+          ],
+          "unresolved": [
+            {
+              "repository": "https://github.com/NVlabs/cosmos-policy",
+              "path": null,
+              "reason": "Full source tree, submodules, native dependencies and complete file inventory not sealed.",
+              "evidence": [
+                "guide"
+              ]
+            }
+          ],
+          "note": "Selected source text observations, not full source artifact."
+        },
+        {
+          "component": "libero",
+          "phase": "inference",
+          "files": [
+            {
+              "source": "libero-tree",
+              "path": "Cosmos-Policy-LIBERO-Predict2-2B.pt"
+            }
+          ],
+          "unresolved": [],
+          "note": "Main pointer SHA256 remains separate and cannot pin this selected revision."
+        },
+        {
+          "component": "libero-config",
+          "phase": "inference",
+          "files": [
+            {
+              "source": "libero-tree",
+              "path": "config.json"
+            },
+            {
+              "source": "experiment-config",
+              "path": "cosmos_policy/config/experiment/cosmos_policy_experiment_configs.py"
+            },
+            {
+              "source": "tokenizer-config",
+              "path": "cosmos_policy/config/defaults/tokenizer.py"
+            }
+          ],
+          "unresolved": [
+            {
+              "repository": "https://github.com/NVlabs/cosmos-policy",
+              "path": null,
+              "reason": "Effective resolved config, CLI overrides, precision and loader selection not bound.",
+              "evidence": [
+                "guide",
+                "experiment-config"
+              ]
+            }
+          ],
+          "note": "HF config is listed; publisher commit title says download tracking, not proof of effective config."
+        },
+        {
+          "component": "libero-stats",
+          "phase": "inference",
+          "files": [
+            {
+              "source": "libero-tree",
+              "path": "libero_dataset_statistics.json"
+            }
+          ],
+          "unresolved": [],
+          "note": "Exact listed normalization file; no raw-byte digest."
+        },
+        {
+          "component": "libero-t5",
+          "phase": "inference",
+          "files": [
+            {
+              "source": "cache-pointer",
+              "path": "libero_t5_embeddings.pkl"
+            }
+          ],
+          "unresolved": [],
+          "note": "Pinned pointer SHA256 is declaration only. Validate safe format, required task coverage, prevent mutation of original and unexpected fallback before future execution."
+        },
+        {
+          "component": "libero-runtime",
+          "phase": "inference",
+          "files": [
+            {
+              "source": "lock",
+              "path": "uv.lock"
+            },
+            {
+              "source": "dockerfile",
+              "path": "docker/Dockerfile"
+            },
+            {
+              "source": "dependencies",
+              "path": "pyproject.toml"
+            }
+          ],
+          "unresolved": [
+            {
+              "repository": null,
+              "path": null,
+              "reason": "Effective package/wheel hashes, image digest, GPU/driver/CUDA/precision and isolation closure not established.",
+              "evidence": [
+                "lock",
+                "dockerfile"
+              ]
+            }
+          ],
+          "note": "Text lock is not installed runtime."
+        },
+        {
+          "component": "libero-env",
+          "phase": "evaluation",
+          "files": [
+            {
+              "source": "eval-script",
+              "path": "cosmos_policy/experiments/robot/libero/run_libero_eval.py"
+            },
+            {
+              "source": "guide",
+              "path": "LIBERO.md"
+            }
+          ],
+          "unresolved": [
+            {
+              "repository": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+              "path": null,
+              "reason": "Exact package artifact, benchmark assets, initial states, renderer and evaluator protocol required; lock name/version alone insufficient.",
+              "evidence": [
+                "lock",
+                "eval-script",
+                "guide"
+              ]
+            }
+          ],
+          "note": "Four suites and reported seed settings are not an approved protocol."
+        },
+        {
+          "component": "libero-train",
+          "phase": "training_lineage",
+          "files": [],
+          "unresolved": [
+            {
+              "repository": "https://huggingface.co/datasets/nvidia/LIBERO-Cosmos-Policy",
+              "path": null,
+              "reason": "Exact dataset version, split and rights remain pending; training-only lineage.",
+              "evidence": [
+                "guide"
+              ]
+            }
+          ],
+          "note": "Not an inference acquisition prerequisite."
+        }
+      ],
+      "supplements": [
+        {
+          "component": "base-visual-tokenizer",
+          "phase": "inference",
+          "evidence": [
+            "tokenizer-config",
+            "experiment-config",
+            "tokenizer-loader",
+            "checkpoint-resolver",
+            "base-gate"
+          ],
+          "files": [],
+          "unresolved": [
+            {
+              "repository": "https://huggingface.co/nvidia/Cosmos-Predict2-2B-Video2World",
+              "path": "tokenizer/tokenizer.pth",
+              "reason": "Configured separate VAE; gated source, exact revision/digest/rights not available.",
+              "evidence": [
+                "tokenizer-config",
+                "base-gate"
+              ]
+            }
+          ],
+          "note": "New prerequisite from static code, not a new identity or approved shared artifact slot."
+        },
+        {
+          "component": "t5-cache-miss-path",
+          "phase": "conditional",
+          "evidence": [
+            "cosmos-utils",
+            "t5-fallback"
+          ],
+          "files": [],
+          "unresolved": [
+            {
+              "repository": "https://huggingface.co/google-t5/t5-11b",
+              "path": null,
+              "reason": "Conditional encoder dependency; unpinned and not selected for cache-complete offline candidate.",
+              "evidence": [
+                "t5-fallback",
+                "cosmos-utils"
+              ]
+            }
+          ],
+          "note": "Require cache coverage before future offline execution; separate review if misses need computing. Never mutate the retained original cache."
+        }
+      ],
+      "unbound_observations": [
+        {
+          "source": "checkpoint-main-pointer",
+          "path": "Cosmos-Policy-LIBERO-Predict2-2B.pt"
+        }
+      ],
+      "excluded": [
+        {
+          "repository": "https://huggingface.co/nvidia/Cosmos-Predict2-2B-Video2World",
+          "path": "tokenizer/mean_std.pt",
+          "reason": "Inspected default sets load_mean_std false; would require separate config review."
+        },
+        {
+          "repository": "https://huggingface.co/nvidia/Cosmos-Predict2-2B-Video2World",
+          "path": null,
+          "reason": "Do not require entire training backbone snapshot by implication; tokenizer is explicit selected dependency."
+        }
+      ],
+      "rights_notes": [
+        {
+          "source": "libero-card",
+          "scope": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+          "label": "NVIDIA NSCLv1",
+          "note": "Exact revision rendered card; noncommercial declaration. Purpose and organization-specific use must be reviewed."
+        },
+        {
+          "source": "base-gate",
+          "scope": "https://huggingface.co/nvidia/Cosmos-Predict2-2B-Video2World",
+          "label": "NVIDIA Open Model License",
+          "note": "Separate model/source terms and gated access; no grant inferred for policy or particular file."
+        }
+      ]
+    },
+    {
+      "candidate_id": "wam:parvulus",
+      "profile_id": "action-only-libero",
+      "decision": "HOLD",
+      "sources": [
+        {
+          "id": "t5-tree",
+          "kind": "hf_pinned_tree",
+          "repository": "https://huggingface.co/google-t5/t5-small",
+          "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+          "url": "https://huggingface.co/google-t5/t5-small/tree/df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+          "files": [
+            {
+              "path": "config.json",
+              "size_label": "1.21 kB",
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            },
+            {
+              "path": "model.safetensors",
+              "size_label": "242 MB",
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            },
+            {
+              "path": "pytorch_model.bin",
+              "size_label": "242 MB",
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            },
+            {
+              "path": "spiece.model",
+              "size_label": "792 kB",
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            },
+            {
+              "path": "tokenizer.json",
+              "size_label": "1.39 MB",
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            },
+            {
+              "path": "tokenizer_config.json",
+              "size_label": "2.32 kB",
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            }
+          ],
+          "note": "Exact revision requested by source code is listed; selected observations, not complete repository inventory. Header declares Apache-2.0."
+        },
+        {
+          "id": "t5-pointer",
+          "kind": "hf_pinned_pointer",
+          "repository": "https://huggingface.co/google-t5/t5-small",
+          "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+          "url": "https://huggingface.co/google-t5/t5-small/blob/df1b051c49625cf57a3d0d8d3863ed4d13564fe4/model.safetensors",
+          "files": [
+            {
+              "path": "model.safetensors",
+              "size_label": "242 MB",
+              "sha256": "bd944e5f1b3ad9b70dd9d00010a517059e19265671076b8b0a4a58d9491842bc",
+              "xet_hash": "5b8bfc2f6adc7a5f097f02d2f09acc4572525485014bdf8f475fe1154bf7e838",
+              "git_blob": null
+            }
+          ],
+          "note": "Exact revision file page displays SHA256 and Xet hash. Safetensors candidate, actual selected loader format not established."
+        },
+        {
+          "id": "parvulus-index",
+          "kind": "hf_indexed",
+          "repository": "https://huggingface.co/aasivas/Parvulus",
+          "revision": null,
+          "url": "https://huggingface.co/aasivas/Parvulus",
+          "files": [
+            {
+              "path": "parvulus.safetensors",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            },
+            {
+              "path": "parvulus_full.safetensors",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            },
+            {
+              "path": "parvulus_auxiliary.safetensors",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            },
+            {
+              "path": "model.safetensors",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            },
+            {
+              "path": "config.json",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            },
+            {
+              "path": "action_scale.json",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": null
+            }
+          ],
+          "note": "Search-index extract only; reports core/full/auxiliary and an alias. No tree, revision, equality proof, file digest or license verification."
+        },
+        {
+          "id": "parvulus-unavailable",
+          "kind": "not_retrieved",
+          "repository": "https://huggingface.co/aasivas/Parvulus",
+          "revision": null,
+          "url": "https://huggingface.co/aasivas/Parvulus/tree/main",
+          "files": [],
+          "note": "Direct tree/card and metadata API not retrieved. Paper and OpenReview also inaccessible."
+        },
+        {
+          "id": "encoder-code",
+          "kind": "git_text",
+          "repository": "https://github.com/aasivas/Parvulus",
+          "revision": "f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/src/text_encoder.py",
+          "files": [
+            {
+              "path": "src/text_encoder.py",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "f31aab3f35098f7f7dc6d7c0a23a60fafff45b9f"
+            }
+          ],
+          "note": "AutoTokenizer and T5EncoderModel use exact requested revision, default loader format not forced, network not prohibited in this source."
+        },
+        {
+          "id": "policy-code",
+          "kind": "git_text",
+          "repository": "https://github.com/aasivas/Parvulus",
+          "revision": "f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/policy.py",
+          "files": [
+            {
+              "path": "policy.py",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "051bb91a12237ebe58aa15611d9c1ee801850ab5"
+            }
+          ],
+          "note": "Default action-only wrapper disables auxiliary decoders; separate T5 projection and scale binding required."
+        },
+        {
+          "id": "scale-code",
+          "kind": "git_text",
+          "repository": "https://github.com/aasivas/Parvulus",
+          "revision": "f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/assets/action_scale.json",
+          "files": [
+            {
+              "path": "assets/action_scale.json",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "ef437fe67d495e410048ee36300c9781ce5126e3"
+            }
+          ],
+          "note": "Source-tree scale text observed; equality to distributed card-scale file unestablished."
+        },
+        {
+          "id": "environment",
+          "kind": "git_text",
+          "repository": "https://github.com/aasivas/Parvulus",
+          "revision": "f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/environment.yml",
+          "files": [
+            {
+              "path": "environment.yml",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "036264bf1b2b4c66b6bf0a7d798c5203888b194b"
+            }
+          ],
+          "note": "Python 3.10.14, MuJoCo 2.3.7, Robosuite 1.4.1 and NumPy 1.26.4 declarations."
+        },
+        {
+          "id": "requirements",
+          "kind": "git_text",
+          "repository": "https://github.com/aasivas/Parvulus",
+          "revision": "f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/requirements.txt",
+          "files": [
+            {
+              "path": "requirements.txt",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "8d17791ef2263009eb37abfc23b253d0ea6521f4"
+            }
+          ],
+          "note": "Partly unpinned dependencies; no resolved wheel set."
+        },
+        {
+          "id": "reproducibility",
+          "kind": "git_text",
+          "repository": "https://github.com/aasivas/Parvulus",
+          "revision": "f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/REPRODUCIBILITY.md",
+          "files": [
+            {
+              "path": "REPRODUCIBILITY.md",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "35df16bae42bfda16994d6511e85960402ff48e9"
+            }
+          ],
+          "note": "Author reports rendering sensitivity; not independently reproduced."
+        },
+        {
+          "id": "readme",
+          "kind": "git_text",
+          "repository": "https://github.com/aasivas/Parvulus",
+          "revision": "f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/README.md",
+          "files": [
+            {
+              "path": "README.md",
+              "size_label": null,
+              "sha256": null,
+              "xet_hash": null,
+              "git_blob": "17b06a6a04f71f918d886d02e0accc73b243579c"
+            }
+          ],
+          "note": "Pinned Git README reports 400 trials; Git wrapper/checkpoint path differs from indexed Hugging Face package. No equivalence asserted."
+        }
+      ],
+      "items": [
+        {
+          "component": "code",
+          "phase": "inference",
+          "files": [
+            {
+              "source": "encoder-code",
+              "path": "src/text_encoder.py"
+            },
+            {
+              "source": "policy-code",
+              "path": "policy.py"
+            }
+          ],
+          "unresolved": [
+            {
+              "repository": "https://github.com/aasivas/Parvulus",
+              "path": null,
+              "reason": "Full Git tree, model code and selected distribution mapping not sealed.",
+              "evidence": [
+                "readme",
+                "policy-code"
+              ]
+            }
+          ],
+          "note": "Source revision is not proof of weight-release compatibility."
+        },
+        {
+          "component": "action-only",
+          "phase": "inference",
+          "files": [
+            {
+              "source": "parvulus-index",
+              "path": "parvulus.safetensors"
+            }
+          ],
+          "unresolved": [
+            {
+              "repository": "https://huggingface.co/aasivas/Parvulus",
+              "path": "parvulus.safetensors",
+              "reason": "No immutable release, digest, exact bytes or approved loader mapping.",
+              "evidence": [
+                "parvulus-index",
+                "parvulus-unavailable"
+              ]
+            }
+          ],
+          "note": "Index-only filename; no identity equality to default model.safetensors or Git step_80000.pt."
+        },
+        {
+          "component": "config",
+          "phase": "inference",
+          "files": [
+            {
+              "source": "parvulus-index",
+              "path": "config.json"
+            }
+          ],
+          "unresolved": [
+            {
+              "repository": "https://huggingface.co/aasivas/Parvulus",
+              "path": "config.json",
+              "reason": "Exact config release and projection/architecture/loader pairing unknown.",
+              "evidence": [
+                "parvulus-index",
+                "policy-code"
+              ]
+            }
+          ],
+          "note": "No effective inference configuration."
+        },
+        {
+          "component": "runtime",
+          "phase": "inference",
+          "files": [
+            {
+              "source": "environment",
+              "path": "environment.yml"
+            },
+            {
+              "source": "requirements",
+              "path": "requirements.txt"
+            }
+          ],
+          "unresolved": [
+            {
+              "repository": null,
+              "path": null,
+              "reason": "Fully resolved package and wheel set, hardware/driver, deterministic renderer and isolation pending.",
+              "evidence": [
+                "environment",
+                "requirements"
+              ]
+            }
+          ],
+          "note": "No runtime installed."
+        },
+        {
+          "component": "scale",
+          "phase": "inference",
+          "files": [
+            {
+              "source": "scale-code",
+              "path": "assets/action_scale.json"
+            },
+            {
+              "source": "parvulus-index",
+              "path": "action_scale.json"
+            }
+          ],
+          "unresolved": [
+            {
+              "repository": "https://huggingface.co/aasivas/Parvulus",
+              "path": "action_scale.json",
+              "reason": "Git text and card-reported file are separate; no equality/compatibility verified.",
+              "evidence": [
+                "scale-code",
+                "parvulus-index"
+              ]
+            }
+          ],
+          "note": "Source scale is not proven distribution scale."
+        },
+        {
+          "component": "t5",
+          "phase": "inference",
+          "files": [
+            {
+              "source": "t5-pointer",
+              "path": "model.safetensors"
+            },
+            {
+              "source": "t5-tree",
+              "path": "config.json"
+            },
+            {
+              "source": "t5-tree",
+              "path": "spiece.model"
+            },
+            {
+              "source": "t5-tree",
+              "path": "tokenizer.json"
+            },
+            {
+              "source": "t5-tree",
+              "path": "tokenizer_config.json"
+            }
+          ],
+          "unresolved": [
+            {
+              "repository": "https://huggingface.co/google-t5/t5-small",
+              "path": null,
+              "reason": "Confirm effective Transformers file selection, exact tokenizer bytes and trained projection head from matched policy release.",
+              "evidence": [
+                "encoder-code",
+                "t5-tree",
+                "policy-code"
+              ]
+            }
+          ],
+          "note": "Safetensors candidate; alternate .bin not selected by assumption. No binary verification."
+        },
+        {
+          "component": "libero-env",
+          "phase": "evaluation",
+          "files": [
+            {
+              "source": "reproducibility",
+              "path": "REPRODUCIBILITY.md"
+            }
+          ],
+          "unresolved": [
+            {
+              "repository": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+              "path": null,
+              "reason": "Exact suite/assets/version and approved evaluation protocol unresolved; preserve distinction between Git 400-trial and indexed 6000-trial claims.",
+              "evidence": [
+                "readme",
+                "reproducibility",
+                "parvulus-index"
+              ]
+            }
+          ],
+          "note": "Renderer requirements author-reported only."
+        },
+        {
+          "component": "train",
+          "phase": "training_lineage",
+          "files": [],
+          "unresolved": [
+            {
+              "repository": "https://huggingface.co/datasets/physical-intelligence/libero",
+              "path": null,
+              "reason": "README-reported training data; release, split and rights unverified.",
+              "evidence": [
+                "readme"
+              ]
+            }
+          ],
+          "note": "Not a runtime acquisition prerequisite."
+        }
+      ],
+      "supplements": [],
+      "unbound_observations": [],
+      "excluded": [
+        {
+          "repository": "https://huggingface.co/aasivas/Parvulus",
+          "path": "parvulus_full.safetensors",
+          "reason": "Full/auxiliary mode outside action-only."
+        },
+        {
+          "repository": "https://huggingface.co/aasivas/Parvulus",
+          "path": "parvulus_auxiliary.safetensors",
+          "reason": "Separate auxiliary component outside default path."
+        },
+        {
+          "repository": "https://huggingface.co/aasivas/Parvulus",
+          "path": "model.safetensors",
+          "reason": "Alias claimed by index; no exact equality or selection established."
+        },
+        {
+          "repository": "https://huggingface.co/google-t5/t5-small",
+          "path": "pytorch_model.bin",
+          "reason": "Alternative listed PyTorch format not selected; actual loader selection requires review."
+        }
+      ],
+      "rights_notes": [
+        {
+          "source": "t5-tree",
+          "scope": "https://huggingface.co/google-t5/t5-small",
+          "label": "Apache-2.0",
+          "note": "Repository metadata label at requested revision; not a legal review or grant for dependent policy."
+        }
+      ]
+    }
+  ]
+}
