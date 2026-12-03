@@ -20,3 +20,6 @@ jobs:
         run: python3 -X utf8 scripts/sync_01a1_acceptance.py
       - name: Coordinated transfer budget conformance
         run: python3 -X utf8 contracts/transfer_budget_conformance.py
+
+      - name: Review primary-source and candidate identity delta
+        run: python3 -X utf8 scripts/test_candidate_review.py

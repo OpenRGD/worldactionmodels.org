@@ -1,0 +1,1753 @@
+{
+  "format": "wam-knowledge-review-delta-v1",
+  "review_date": "2026-12-03",
+  "mode": "documentary-review-only",
+  "baseline": {
+    "commit": "0381bdae8f2f0e0b0ec0b6c69a7c86cd74f0ec05",
+    "audit_blob": "2ba58d84cac0e82f84306198e96a76f0ec947983",
+    "identity_blob": "e2e2751571925f6e019862faa5780b2528789793",
+    "registry_blob": "eed4fb698fe8c9783580b9427bc683f169d4dfd8"
+  },
+  "rows": [
+    {
+      "candidate_id": "wam:cosmos-policy",
+      "paper": {
+        "arxiv": "2601.16163",
+        "observed_version": 1,
+        "doi": "10.48550/arXiv.2601.16163",
+        "evidence": "paper",
+        "observation": "version_metadata_read",
+        "note": "Primary v1 metadata; distinct model and planning checkpoints."
+      },
+      "sources": [
+        {
+          "id": "paper",
+          "kind": "paper",
+          "url": "https://arxiv.org/abs/2601.16163v1",
+          "observation": "version_metadata_read",
+          "revision": "arxiv:2601.16163v1",
+          "git_blob": null,
+          "note": "Predict2 post-training encodes actions, future state and value in latent frames; planning uses additional rollout-trained world/value functions."
+        },
+        {
+          "id": "code-license",
+          "kind": "license_text",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/LICENSE",
+          "observation": "git_text_read",
+          "revision": "git:18a2accadf4e7a3531e56754102af5a24d2316da",
+          "git_blob": "4c9ad980682246bd6ab0d2bae82232be6dbdcbd4",
+          "note": "Root file text declares Apache-2.0. Scope is this repository at the pinned commit, not upstream dependencies, checkpoints or datasets."
+        },
+        {
+          "id": "readme",
+          "kind": "code_text",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/README.md",
+          "observation": "git_text_read",
+          "revision": "git:18a2accadf4e7a3531e56754102af5a24d2316da",
+          "git_blob": "f7e8dfb762ac595c4612343f88352351936d5a81",
+          "note": "README links model/data collection; repository license does not apply to checkpoint collection."
+        },
+        {
+          "id": "libero-card",
+          "kind": "model_card",
+          "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+          "observation": "mutable_metadata_read",
+          "revision": null,
+          "git_blob": null,
+          "note": "Individual LIBERO model card states NSCLv1 noncommercial declaration."
+        },
+        {
+          "id": "robocasa-card",
+          "kind": "model_card",
+          "url": "https://huggingface.co/nvidia/Cosmos-Policy-RoboCasa-Predict2-2B",
+          "observation": "mutable_metadata_read",
+          "revision": null,
+          "git_blob": null,
+          "note": "Individual RoboCasa model card states NSCLv1 noncommercial declaration."
+        },
+        {
+          "id": "aloha-card",
+          "kind": "model_card",
+          "url": "https://huggingface.co/nvidia/Cosmos-Policy-ALOHA-Predict2-2B",
+          "observation": "mutable_metadata_read",
+          "revision": null,
+          "git_blob": null,
+          "note": "Individual ALOHA model card states NSCLv1 noncommercial declaration."
+        },
+        {
+          "id": "planner-card",
+          "kind": "model_card",
+          "url": "https://huggingface.co/nvidia/Cosmos-Policy-ALOHA-Planning-Model-Predict2-2B",
+          "observation": "not_retrieved",
+          "revision": null,
+          "git_blob": null,
+          "note": "Listed by other official cards as paired planner; individual card not retrieved."
+        },
+        {
+          "id": "libero-data",
+          "kind": "dataset_card",
+          "url": "https://huggingface.co/datasets/nvidia/LIBERO-Cosmos-Policy",
+          "observation": "mutable_metadata_read",
+          "revision": null,
+          "git_blob": null,
+          "note": "Dedicated License section states CC BY 4.0; broad metadata label cc is less precise."
+        },
+        {
+          "id": "robocasa-data",
+          "kind": "dataset_card",
+          "url": "https://huggingface.co/datasets/nvidia/RoboCasa-Cosmos-Policy",
+          "observation": "mutable_metadata_read",
+          "revision": null,
+          "git_blob": null,
+          "note": "Dedicated License section states CC BY 4.0; source and exact release not pinned."
+        },
+        {
+          "id": "aloha-data",
+          "kind": "dataset_card",
+          "url": "https://huggingface.co/datasets/nvidia/ALOHA-Cosmos-Policy",
+          "observation": "not_retrieved",
+          "revision": null,
+          "git_blob": null,
+          "note": "Card not retrieved."
+        }
+      ],
+      "node_reviews": [
+        {
+          "node_keys": [
+            "predict2-policy"
+          ],
+          "decision": "retain_candidate",
+          "evidence": [
+            "paper",
+            "libero-card",
+            "robocasa-card",
+            "aloha-card"
+          ],
+          "note": "Shared Predict2 architecture candidate; no automatic split by benchmark."
+        },
+        {
+          "node_keys": [
+            "libero-predict2",
+            "robocasa-predict2",
+            "aloha-predict2"
+          ],
+          "decision": "retain_checkpoint_candidate",
+          "evidence": [
+            "libero-card",
+            "robocasa-card",
+            "aloha-card"
+          ],
+          "note": "Different target data/embodiments; separate license statements."
+        },
+        {
+          "node_keys": [
+            "aloha-planner"
+          ],
+          "decision": "retain_component",
+          "evidence": [
+            "aloha-card",
+            "planner-card"
+          ],
+          "note": "Official policy card describes paired planner, not independent action policy."
+        },
+        {
+          "node_keys": [
+            "predict25"
+          ],
+          "decision": "hold_unresolved",
+          "evidence": [
+            "paper"
+          ],
+          "note": "Prior recipe observation not refreshed here; lineage review pending."
+        }
+      ],
+      "artifact_reviews": [
+        {
+          "kind": "code",
+          "key": "repository",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "code-license",
+            "readme"
+          ],
+          "observation": "git_text_read",
+          "locator": "https://github.com/NVlabs/cosmos-policy/tree/18a2accadf4e7a3531e56754102af5a24d2316da",
+          "license": {
+            "label": "Apache-2.0",
+            "basis": "pinned_license_text",
+            "source": "code-license"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Exact Git LICENSE and README retrieved again; code archive and dependencies not audited."
+        },
+        {
+          "kind": "weights",
+          "key": "libero-predict2",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "libero-card"
+          ],
+          "observation": "metadata_observed",
+          "locator": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+          "license": {
+            "label": "NVIDIA NSCLv1",
+            "basis": "mutable_card_declaration",
+            "source": "libero-card"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Specific model card states noncommercial."
+        },
+        {
+          "kind": "weights",
+          "key": "collection",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "readme"
+          ],
+          "observation": "reported_locator",
+          "locator": "https://huggingface.co/collections/nvidia/cosmos-policy",
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Collection remains locator only; no collection-wide license inference."
+        },
+        {
+          "kind": "dataset",
+          "key": "libero-processed",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "libero-data"
+          ],
+          "observation": "metadata_observed",
+          "locator": "https://huggingface.co/datasets/nvidia/LIBERO-Cosmos-Policy",
+          "license": {
+            "label": "CC-BY-4.0",
+            "basis": "mutable_card_declaration",
+            "source": "libero-data"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Dedicated license section resolves broad CC label to stated CC BY 4.0, not legal clearance."
+        },
+        {
+          "kind": "dataset",
+          "key": "robocasa-processed",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "robocasa-data"
+          ],
+          "observation": "metadata_observed",
+          "locator": "https://huggingface.co/datasets/nvidia/RoboCasa-Cosmos-Policy",
+          "license": {
+            "label": "CC-BY-4.0",
+            "basis": "mutable_card_declaration",
+            "source": "robocasa-data"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Specific dataset card declaration, no byte pin."
+        },
+        {
+          "kind": "dataset",
+          "key": "aloha-processed",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "readme",
+            "aloha-data"
+          ],
+          "observation": "reported_locator",
+          "locator": "https://huggingface.co/datasets/nvidia/ALOHA-Cosmos-Policy",
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Card not retrieved; no extrapolation from LIBERO/RoboCasa."
+        },
+        {
+          "kind": "configuration",
+          "key": "libero-example",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "readme",
+            "libero-card"
+          ],
+          "observation": "unknown",
+          "locator": null,
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Specific configuration source revisions and bytes not established."
+        },
+        {
+          "kind": "weights",
+          "key": "robocasa-predict2",
+          "baseline_slot": false,
+          "node_key": "robocasa-predict2",
+          "evidence": [
+            "robocasa-card"
+          ],
+          "observation": "metadata_observed",
+          "locator": "https://huggingface.co/nvidia/Cosmos-Policy-RoboCasa-Predict2-2B",
+          "license": {
+            "label": "NVIDIA NSCLv1",
+            "basis": "mutable_card_declaration",
+            "source": "robocasa-card"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Individual card license, not inferred from LIBERO."
+        },
+        {
+          "kind": "weights",
+          "key": "aloha-predict2",
+          "baseline_slot": false,
+          "node_key": "aloha-predict2",
+          "evidence": [
+            "aloha-card"
+          ],
+          "observation": "metadata_observed",
+          "locator": "https://huggingface.co/nvidia/Cosmos-Policy-ALOHA-Predict2-2B",
+          "license": {
+            "label": "NVIDIA NSCLv1",
+            "basis": "mutable_card_declaration",
+            "source": "aloha-card"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Individual card license, not inherited."
+        },
+        {
+          "kind": "weights",
+          "key": "aloha-planner",
+          "baseline_slot": false,
+          "node_key": "aloha-planner",
+          "evidence": [
+            "aloha-card",
+            "planner-card"
+          ],
+          "observation": "reported_locator",
+          "locator": "https://huggingface.co/nvidia/Cosmos-Policy-ALOHA-Planning-Model-Predict2-2B",
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Paired planner listed; individual card unavailable, license unknown."
+        }
+      ],
+      "findings": [
+        "Two processed dataset cards explicitly specify CC BY 4.0, correcting prior unknown precision.",
+        "Three specific policy model cards declare NSCLv1. Planner card unavailable; no license inference."
+      ],
+      "decision": "HOLD",
+      "catalog_project_id": null,
+      "catalog_paper_id": null,
+      "approved_member_key": null,
+      "independent_execution": false,
+      "comparability": "not_established"
+    },
+    {
+      "candidate_id": "wam:dreamdojo",
+      "paper": {
+        "arxiv": "2602.06949",
+        "observed_version": 1,
+        "doi": "10.48550/arXiv.2602.06949",
+        "evidence": "paper",
+        "observation": "version_metadata_read",
+        "note": "v1 metadata reviewed; previously cited proceedings unavailable in this pass."
+      },
+      "sources": [
+        {
+          "id": "paper",
+          "kind": "paper",
+          "url": "https://arxiv.org/abs/2602.06949v1",
+          "observation": "version_metadata_read",
+          "revision": "arxiv:2602.06949v1",
+          "git_blob": null,
+          "note": "Action-conditioned world dynamics and continuous latent actions; distillation reported; no standalone policy claim."
+        },
+        {
+          "id": "code-license",
+          "kind": "license_text",
+          "url": "https://github.com/NVIDIA/DreamDojo/blob/02f119b759d5c7f84a399fdeea3c6e82e7ed6cff/LICENSE",
+          "observation": "git_text_read",
+          "revision": "git:02f119b759d5c7f84a399fdeea3c6e82e7ed6cff",
+          "git_blob": "4c9ad980682246bd6ab0d2bae82232be6dbdcbd4",
+          "note": "Root file text declares Apache-2.0. Scope is this repository at the pinned commit, not upstream dependencies, checkpoints or datasets."
+        },
+        {
+          "id": "readme",
+          "kind": "code_text",
+          "url": "https://github.com/NVIDIA/DreamDojo/blob/02f119b759d5c7f84a399fdeea3c6e82e7ed6cff/README.md",
+          "observation": "git_text_read",
+          "revision": "git:02f119b759d5c7f84a399fdeea3c6e82e7ed6cff",
+          "git_blob": "697880c51b19451cb2a7a4db83bbc75633b57dae",
+          "note": "README links GR1 dataset and reports released 2B and 14B checkpoints."
+        },
+        {
+          "id": "card",
+          "kind": "model_card",
+          "url": "https://huggingface.co/nvidia/DreamDojo",
+          "observation": "mutable_metadata_read",
+          "revision": null,
+          "git_blob": null,
+          "note": "Model card label nvidia-open-model-license."
+        },
+        {
+          "id": "head",
+          "kind": "artifact_listing",
+          "url": "https://huggingface.co/nvidia/DreamDojo/tree/main",
+          "observation": "head_link_observed",
+          "revision": "git:89d029e10816d2995d700cb8ba06f171e0504203",
+          "git_blob": null,
+          "note": "Ten checkpoint directories and LAM_400k.ckpt listed; commit link observed, immutable tree not opened."
+        },
+        {
+          "id": "gr1-data",
+          "kind": "dataset_card",
+          "url": "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-Teleop-GR1",
+          "observation": "mutable_metadata_read",
+          "revision": null,
+          "git_blob": null,
+          "note": "Dedicated dataset card links DreamDojo and labels CC-BY-NC-4.0."
+        },
+        {
+          "id": "proceedings",
+          "kind": "paper",
+          "url": "https://proceedings.mlr.press/v306/gao26q.html",
+          "observation": "not_retrieved",
+          "revision": null,
+          "git_blob": null,
+          "note": "Proceedings not retrieved; preserve prior observations as historical only."
+        }
+      ],
+      "node_reviews": [
+        {
+          "node_keys": [
+            "world-2b",
+            "world-14b"
+          ],
+          "decision": "retain_candidate",
+          "evidence": [
+            "paper",
+            "readme",
+            "head"
+          ],
+          "note": "Capacity member candidates, enabling-world-model scope; no new model IDs."
+        },
+        {
+          "node_keys": [
+            "2b-pretrain",
+            "2b-agibot",
+            "2b-g1",
+            "2b-gr1",
+            "2b-yam",
+            "14b-pretrain",
+            "14b-agibot",
+            "14b-g1",
+            "14b-gr1",
+            "14b-yam"
+          ],
+          "decision": "retain_checkpoint_candidate",
+          "evidence": [
+            "head",
+            "readme"
+          ],
+          "note": "Ten distinct listed directories, no proof of exact weight versions or per-directory license."
+        },
+        {
+          "node_keys": [
+            "lam"
+          ],
+          "decision": "retain_component",
+          "evidence": [
+            "head"
+          ],
+          "note": "Latent action component, no standalone policy claim; no deserialization."
+        },
+        {
+          "node_keys": [
+            "distillation"
+          ],
+          "decision": "hold_unresolved",
+          "evidence": [
+            "paper",
+            "readme"
+          ],
+          "note": "Acceleration method reported; exact checkpoint and member lineage unknown."
+        }
+      ],
+      "artifact_reviews": [
+        {
+          "kind": "code",
+          "key": "repository",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "code-license",
+            "readme"
+          ],
+          "observation": "git_text_read",
+          "locator": "https://github.com/NVIDIA/DreamDojo/tree/02f119b759d5c7f84a399fdeea3c6e82e7ed6cff",
+          "license": {
+            "label": "Apache-2.0",
+            "basis": "pinned_license_text",
+            "source": "code-license"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Exact Git LICENSE and README retrieved again; code archive and dependencies not audited."
+        },
+        {
+          "kind": "weights",
+          "key": "collection",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "card",
+            "head"
+          ],
+          "observation": "listing_observed",
+          "locator": "https://huggingface.co/nvidia/DreamDojo",
+          "license": {
+            "label": "NVIDIA Open Model License",
+            "basis": "mutable_card_declaration",
+            "source": "card"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Collection label only; no redistribution clearance or per-directory grant."
+        },
+        {
+          "kind": "dataset",
+          "key": "gr1-post-training",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "readme",
+            "gr1-data"
+          ],
+          "observation": "metadata_observed",
+          "locator": "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-Teleop-GR1",
+          "license": {
+            "label": "CC-BY-NC-4.0",
+            "basis": "mutable_card_declaration",
+            "source": "gr1-data"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Exact dataset repository located; card label CC-BY-NC-4.0; exact role/split and version binding pending."
+        },
+        {
+          "kind": "dataset",
+          "key": "human-pretraining",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "paper"
+          ],
+          "observation": "unknown",
+          "locator": null,
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Reported large human video mixture not equivalent to GR1 dataset."
+        },
+        {
+          "kind": "configuration",
+          "key": "variant-config",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "head",
+            "readme"
+          ],
+          "observation": "unknown",
+          "locator": null,
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Exact per-checkpoint runtime configuration not retrieved."
+        }
+      ],
+      "findings": [
+        "GR1 dataset declared noncommercial; do not apply weights label to data.",
+        "Prediction FPS not policy control frequency; proceedings not refreshed."
+      ],
+      "decision": "HOLD",
+      "catalog_project_id": null,
+      "catalog_paper_id": null,
+      "approved_member_key": null,
+      "independent_execution": false,
+      "comparability": "not_established"
+    },
+    {
+      "candidate_id": "wam:dreamzero",
+      "paper": {
+        "arxiv": "2602.15922",
+        "observed_version": 1,
+        "doi": "10.48550/arXiv.2602.15922",
+        "evidence": "paper",
+        "observation": "version_metadata_read",
+        "note": "Primary metadata v1; later document versions not inferred."
+      },
+      "sources": [
+        {
+          "id": "paper",
+          "kind": "paper",
+          "url": "https://arxiv.org/abs/2602.15922v1",
+          "observation": "version_metadata_read",
+          "revision": "arxiv:2602.15922v1",
+          "git_blob": null,
+          "note": "Joint predictive video/action method on pretrained video diffusion backbone."
+        },
+        {
+          "id": "code-license",
+          "kind": "license_text",
+          "url": "https://github.com/dreamzero0/dreamzero/blob/ab790c198fbce33503358efbbd4187ce9a89adf3/LICENSE",
+          "observation": "git_text_read",
+          "revision": "git:ab790c198fbce33503358efbbd4187ce9a89adf3",
+          "git_blob": "0a3f705806bf29ff9db3252d5da4d371fde38c20",
+          "note": "Root file text declares Apache-2.0. Scope is this repository at the pinned commit, not upstream dependencies, checkpoints or datasets."
+        },
+        {
+          "id": "readme",
+          "kind": "code_text",
+          "url": "https://github.com/dreamzero0/dreamzero/blob/ab790c198fbce33503358efbbd4187ce9a89adf3/README.md",
+          "observation": "git_text_read",
+          "revision": "git:ab790c198fbce33503358efbbd4187ce9a89adf3",
+          "git_blob": "263d7670258132e10e6d40cb0205bf9e613260fe",
+          "note": "README declares DROID and AgiBot releases; AgiBot is a starting point for new embodiment post-training; Wan and text encoder prerequisites."
+        },
+        {
+          "id": "droid-card",
+          "kind": "model_card",
+          "url": "https://huggingface.co/GEAR-Dreams/DreamZero-DROID",
+          "observation": "mutable_metadata_read",
+          "revision": null,
+          "git_blob": null,
+          "note": "Card label CC-BY-NC-4.0 and base Wan2.1; no pinned license bytes."
+        },
+        {
+          "id": "agibot-card",
+          "kind": "model_card",
+          "url": "https://huggingface.co/GEAR-Dreams/DreamZero-AgiBot",
+          "observation": "mutable_metadata_read",
+          "revision": null,
+          "git_blob": null,
+          "note": "Card label Apache-2.0; narrative README not available."
+        },
+        {
+          "id": "droid-head",
+          "kind": "artifact_listing",
+          "url": "https://huggingface.co/GEAR-Dreams/DreamZero-DROID/tree/main",
+          "observation": "head_link_observed",
+          "revision": "git:96ad344138c66e82536422432ad742f015784942",
+          "git_blob": null,
+          "note": "File-list head commit link observed; commit and pinned README not retrieved. Shards, index/config and TensorRT directory listed."
+        },
+        {
+          "id": "agibot-head",
+          "kind": "artifact_listing",
+          "url": "https://huggingface.co/GEAR-Dreams/DreamZero-AgiBot/tree/main",
+          "observation": "head_link_observed",
+          "revision": "git:a8e108456e537ab30e7e84523d41d12a7e739ca5",
+          "git_blob": null,
+          "note": "File-list head commit link observed; pinned README not retrieved. Shards, index/config listed."
+        },
+        {
+          "id": "data-card",
+          "kind": "dataset_card",
+          "url": "https://huggingface.co/datasets/GEAR-Dreams/DreamZero-DROID-Data",
+          "observation": "not_retrieved",
+          "revision": null,
+          "git_blob": null,
+          "note": "Dataset card still not retrieved."
+        }
+      ],
+      "node_reviews": [
+        {
+          "node_keys": [
+            "joint-policy"
+          ],
+          "decision": "retain_candidate",
+          "evidence": [
+            "paper",
+            "readme"
+          ],
+          "note": "Pretrained backbone plus robot training; do not interpret 'from scratch' as absence of pretraining."
+        },
+        {
+          "node_keys": [
+            "droid",
+            "agibot"
+          ],
+          "decision": "retain_checkpoint_candidate",
+          "evidence": [
+            "readme",
+            "droid-card",
+            "agibot-card",
+            "droid-head",
+            "agibot-head"
+          ],
+          "note": "Distinct publisher checkpoints and license labels; full artifact pins and dependency rights unresolved."
+        },
+        {
+          "node_keys": [
+            "yam-adaptation"
+          ],
+          "decision": "hold_unresolved",
+          "evidence": [
+            "readme"
+          ],
+          "note": "Reported adaptation; no distinct release identified."
+        },
+        {
+          "node_keys": [
+            "flash"
+          ],
+          "decision": "retain_configuration",
+          "evidence": [
+            "readme",
+            "droid-head"
+          ],
+          "note": "Optimization path reported, no independent architecture/member identity established."
+        }
+      ],
+      "artifact_reviews": [
+        {
+          "kind": "code",
+          "key": "repository",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "code-license",
+            "readme"
+          ],
+          "observation": "git_text_read",
+          "locator": "https://github.com/dreamzero0/dreamzero/tree/ab790c198fbce33503358efbbd4187ce9a89adf3",
+          "license": {
+            "label": "Apache-2.0",
+            "basis": "pinned_license_text",
+            "source": "code-license"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Exact Git LICENSE and README retrieved again; code archive and dependencies not audited."
+        },
+        {
+          "kind": "weights",
+          "key": "droid",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "droid-card",
+            "droid-head"
+          ],
+          "observation": "listing_observed",
+          "locator": "https://huggingface.co/GEAR-Dreams/DreamZero-DROID",
+          "license": {
+            "label": "CC-BY-NC-4.0",
+            "basis": "mutable_card_declaration",
+            "source": "droid-card"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Shard listing and card label observed, exact pinned card/bytes not retrieved."
+        },
+        {
+          "kind": "weights",
+          "key": "agibot",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "agibot-card",
+            "agibot-head"
+          ],
+          "observation": "listing_observed",
+          "locator": "https://huggingface.co/GEAR-Dreams/DreamZero-AgiBot",
+          "license": {
+            "label": "Apache-2.0",
+            "basis": "mutable_card_declaration",
+            "source": "agibot-card"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Separate checkpoint; card label does not transfer to DROID."
+        },
+        {
+          "kind": "dataset",
+          "key": "droid-processed",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "readme",
+            "data-card"
+          ],
+          "observation": "reported_locator",
+          "locator": "https://huggingface.co/datasets/GEAR-Dreams/DreamZero-DROID-Data",
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Release reported, card inaccessible and license unknown."
+        },
+        {
+          "kind": "configuration",
+          "key": "variant-config",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "droid-head",
+            "agibot-head",
+            "readme"
+          ],
+          "observation": "unknown",
+          "locator": null,
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Configuration listing not a pinned complete experimental configuration."
+        }
+      ],
+      "findings": [
+        "DROID and AgiBot metadata license declarations independently observed, no family-level license.",
+        "Head link observation is not a content pin; 14B paper backbone and platform tensor-count metadata must not be conflated."
+      ],
+      "decision": "HOLD",
+      "catalog_project_id": null,
+      "catalog_paper_id": null,
+      "approved_member_key": null,
+      "independent_execution": false,
+      "comparability": "not_established"
+    },
+    {
+      "candidate_id": "wam:mimic-video",
+      "paper": {
+        "arxiv": "2512.15692",
+        "observed_version": 2,
+        "doi": "10.48550/arXiv.2512.15692",
+        "evidence": "paper",
+        "observation": "version_metadata_read",
+        "note": "First posted 2025-12-17, v2 2025-12-19."
+      },
+      "sources": [
+        {
+          "id": "paper",
+          "kind": "paper",
+          "url": "https://arxiv.org/abs/2512.15692v2",
+          "observation": "version_metadata_read",
+          "revision": "arxiv:2512.15692v2",
+          "git_blob": null,
+          "note": "Video model latent representations condition a flow-matching action decoder."
+        },
+        {
+          "id": "code-license",
+          "kind": "license_text",
+          "url": "https://github.com/mimic-video/mimic-video/blob/a38dbfeee312d50d42e001d2539282ab72b69c24/LICENSE",
+          "observation": "git_text_read",
+          "revision": "git:a38dbfeee312d50d42e001d2539282ab72b69c24",
+          "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "note": "Root file text declares Apache-2.0. Scope is this repository at the pinned commit, not upstream dependencies, checkpoints or datasets."
+        },
+        {
+          "id": "readme",
+          "kind": "code_text",
+          "url": "https://github.com/mimic-video/mimic-video/blob/a38dbfeee312d50d42e001d2539282ab72b69c24/README.md",
+          "observation": "git_text_read",
+          "revision": "git:a38dbfeee312d50d42e001d2539282ab72b69c24",
+          "git_blob": "11083b8a70a1fb0552708be90b0553a6e243cddb",
+          "note": "README specifically identifies Bridge and LIBERO trained checkpoints; base Cosmos-Predict2 2B and default guardrails separately required."
+        },
+        {
+          "id": "card",
+          "kind": "model_card",
+          "url": "https://huggingface.co/jonpai/mimic-video",
+          "observation": "mutable_metadata_read",
+          "revision": null,
+          "git_blob": null,
+          "note": "Collection card declares Apache-2.0."
+        },
+        {
+          "id": "head",
+          "kind": "artifact_listing",
+          "url": "https://huggingface.co/jonpai/mimic-video/tree/main",
+          "observation": "head_link_observed",
+          "revision": "git:f28339034831e3c2374be075e622e1ff38ebe0f8",
+          "git_blob": null,
+          "note": "Repository head link observed; action decoder, dataset statistics, text encoder, video backbone and NOTICE listed."
+        },
+        {
+          "id": "notice",
+          "kind": "license_text",
+          "url": "https://huggingface.co/jonpai/mimic-video/blob/main/NOTICE.txt",
+          "observation": "not_retrieved",
+          "revision": null,
+          "git_blob": null,
+          "note": "NOTICE file listed but not retrieved."
+        }
+      ],
+      "node_reviews": [
+        {
+          "node_keys": [
+            "video-action-method"
+          ],
+          "decision": "retain_candidate",
+          "evidence": [
+            "paper",
+            "readme"
+          ],
+          "note": "Feature-conditioned method; training and inference claims documentary."
+        },
+        {
+          "node_keys": [
+            "bridge",
+            "libero"
+          ],
+          "decision": "retain_checkpoint_candidate",
+          "evidence": [
+            "readme",
+            "head"
+          ],
+          "note": "Release explicitly reported for both; collection component inventory not a full pinned checkpoint map."
+        },
+        {
+          "node_keys": [
+            "simpler",
+            "bimanual"
+          ],
+          "decision": "retain_context",
+          "evidence": [
+            "readme",
+            "paper"
+          ],
+          "note": "Evaluation contexts only."
+        }
+      ],
+      "artifact_reviews": [
+        {
+          "kind": "code",
+          "key": "repository",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "code-license",
+            "readme"
+          ],
+          "observation": "git_text_read",
+          "locator": "https://github.com/mimic-video/mimic-video/tree/a38dbfeee312d50d42e001d2539282ab72b69c24",
+          "license": {
+            "label": "Apache-2.0",
+            "basis": "pinned_license_text",
+            "source": "code-license"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Exact Git LICENSE and README retrieved again; code archive and dependencies not audited."
+        },
+        {
+          "kind": "weights",
+          "key": "bridge-libero-collection",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "card",
+            "head",
+            "notice",
+            "readme"
+          ],
+          "observation": "listing_observed",
+          "locator": "https://huggingface.co/jonpai/mimic-video",
+          "license": {
+            "label": "Apache-2.0",
+            "basis": "mutable_card_declaration",
+            "source": "card"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Card label scoped to collection; NOTICE and dependency terms not verified."
+        },
+        {
+          "kind": "dataset",
+          "key": "training",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "readme",
+            "head"
+          ],
+          "observation": "unknown",
+          "locator": null,
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Dataset statistics not dataset release or grant."
+        },
+        {
+          "kind": "configuration",
+          "key": "evaluation",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "readme"
+          ],
+          "observation": "unknown",
+          "locator": null,
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Evaluation scripts documented but no exact assembly pin."
+        }
+      ],
+      "findings": [
+        "Bridge/LIBERO are reported checkpoints, SIMPLER context is not another model.",
+        "Default guardrail dependencies have separate access/terms; no transitive grant."
+      ],
+      "decision": "HOLD",
+      "catalog_project_id": null,
+      "catalog_paper_id": null,
+      "approved_member_key": null,
+      "independent_execution": false,
+      "comparability": "not_established"
+    },
+    {
+      "candidate_id": "wam:parvulus",
+      "paper": {
+        "arxiv": "2611.37870",
+        "observed_version": null,
+        "doi": null,
+        "evidence": "paper-unavailable",
+        "observation": "not_retrieved",
+        "note": "Previously recorded identifier remains provisional; paper and card not accessible in this pass."
+      },
+      "sources": [
+        {
+          "id": "paper-unavailable",
+          "kind": "paper",
+          "url": "https://arxiv.org/abs/2611.37870",
+          "observation": "not_retrieved",
+          "revision": null,
+          "git_blob": null,
+          "note": "Unversioned and v1 abstract not retrieved."
+        },
+        {
+          "id": "card-unavailable",
+          "kind": "model_card",
+          "url": "https://huggingface.co/aasivas/Parvulus",
+          "observation": "not_retrieved",
+          "revision": null,
+          "git_blob": null,
+          "note": "Model card not retrieved again."
+        },
+        {
+          "id": "openreview",
+          "kind": "paper",
+          "url": "https://openreview.net/forum?id=VcS0dE1Aoz",
+          "observation": "not_retrieved",
+          "revision": null,
+          "git_blob": null,
+          "note": "Link in pinned README; not retrieved."
+        },
+        {
+          "id": "code-license",
+          "kind": "license_text",
+          "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/LICENSE",
+          "observation": "git_text_read",
+          "revision": "git:f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "git_blob": "6b41a2eecbade0f55097c7b57d4221bd7bef6075",
+          "note": "Root file text declares Apache-2.0. Scope is this repository at the pinned commit, not upstream dependencies, checkpoints or datasets."
+        },
+        {
+          "id": "readme",
+          "kind": "code_text",
+          "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/README.md",
+          "observation": "git_text_read",
+          "revision": "git:f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "git_blob": "17b06a6a04f71f918d886d02e0accc73b243579c",
+          "note": "Pinned README reports training auxiliary decoders detached at test time and checkpoint step 80000; preprint/weights card not refreshed."
+        },
+        {
+          "id": "policy",
+          "kind": "code_text",
+          "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/policy.py",
+          "observation": "git_text_read",
+          "revision": "git:f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "git_blob": "051bb91a12237ebe58aa15611d9c1ee801850ab5",
+          "note": "Static inspection: video/self/change decoder switches false in constructor; predict_chunk calls predict_action_chunk; no execution."
+        }
+      ],
+      "node_reviews": [
+        {
+          "node_keys": [
+            "policy-method"
+          ],
+          "decision": "retain_candidate",
+          "evidence": [
+            "readme",
+            "policy"
+          ],
+          "note": "Boundary candidate; default action path not proven future-conditioned at inference."
+        },
+        {
+          "node_keys": [
+            "action-only",
+            "full"
+          ],
+          "decision": "hold_unresolved",
+          "evidence": [
+            "card-unavailable",
+            "readme"
+          ],
+          "note": "Prior named bundles not refreshed; exact checkpoint identity unknown."
+        },
+        {
+          "node_keys": [
+            "auxiliary"
+          ],
+          "decision": "retain_component",
+          "evidence": [
+            "policy",
+            "readme"
+          ],
+          "note": "Auxiliary heads documented as separate training components; named artifact not reverified."
+        },
+        {
+          "node_keys": [
+            "action-inference"
+          ],
+          "decision": "retain_mode",
+          "evidence": [
+            "policy",
+            "readme"
+          ],
+          "note": "Static default policy code disables auxiliary heads."
+        },
+        {
+          "node_keys": [
+            "self-rollout"
+          ],
+          "decision": "hold_unresolved",
+          "evidence": [
+            "card-unavailable"
+          ],
+          "note": "Prior optional mode claim not refreshed; no current inference-dependence claim."
+        },
+        {
+          "node_keys": [
+            "pytorch",
+            "cpp-cuda",
+            "hybrid"
+          ],
+          "decision": "retain_configuration",
+          "evidence": [
+            "readme",
+            "policy"
+          ],
+          "note": "Carry prior configuration candidates; alternative backends not independently reverified."
+        }
+      ],
+      "artifact_reviews": [
+        {
+          "kind": "code",
+          "key": "repository",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "code-license",
+            "readme"
+          ],
+          "observation": "git_text_read",
+          "locator": "https://github.com/aasivas/Parvulus/tree/f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "license": {
+            "label": "Apache-2.0",
+            "basis": "pinned_license_text",
+            "source": "code-license"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Exact Git LICENSE and README retrieved again; code archive and dependencies not audited."
+        },
+        {
+          "kind": "weights",
+          "key": "action-only",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "card-unavailable",
+            "readme"
+          ],
+          "observation": "unknown",
+          "locator": "https://huggingface.co/aasivas/Parvulus",
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Prior bundle and Apache label not revalidated; retain history, do not assert current terms."
+        },
+        {
+          "kind": "weights",
+          "key": "full",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "card-unavailable"
+          ],
+          "observation": "unknown",
+          "locator": "https://huggingface.co/aasivas/Parvulus",
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Prior card claim not revalidated."
+        },
+        {
+          "kind": "weights",
+          "key": "auxiliary",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "card-unavailable"
+          ],
+          "observation": "unknown",
+          "locator": "https://huggingface.co/aasivas/Parvulus",
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Prior card claim not revalidated."
+        },
+        {
+          "kind": "dataset",
+          "key": "libero",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "readme"
+          ],
+          "observation": "unknown",
+          "locator": null,
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "README reports training corpus; no exact data release or license reviewed."
+        },
+        {
+          "kind": "configuration",
+          "key": "model-card-config",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "card-unavailable",
+            "policy"
+          ],
+          "observation": "unknown",
+          "locator": null,
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Card unavailable; code defaults are not release configuration proof."
+        }
+      ],
+      "findings": [
+        "Static code confirms disabled auxiliary decoders in default policy wrapper; strict core WAM classification not justified by this alone.",
+        "Paper DOI/date and card terms remain historical unrefreshed observations, not denied existence."
+      ],
+      "decision": "HOLD",
+      "catalog_project_id": null,
+      "catalog_paper_id": null,
+      "approved_member_key": null,
+      "independent_execution": false,
+      "comparability": "not_established"
+    },
+    {
+      "candidate_id": "wam:unipi",
+      "paper": {
+        "arxiv": "2302.00111",
+        "observed_version": 3,
+        "doi": "10.48550/arXiv.2302.00111",
+        "evidence": "paper",
+        "observation": "version_metadata_read",
+        "note": "Version 3 and arXiv DOI observed in primary abstract metadata; no paper binary digest."
+      },
+      "sources": [
+        {
+          "id": "paper",
+          "kind": "paper",
+          "url": "https://arxiv.org/abs/2302.00111v3",
+          "observation": "version_metadata_read",
+          "revision": "arxiv:2302.00111v3",
+          "git_blob": null,
+          "note": "Goal-conditioned generated visual plans are mapped to control actions. Metadata: first posted 2023-01-31; v3 2023-11-20."
+        },
+        {
+          "id": "project",
+          "kind": "project",
+          "url": "https://universal-policy.github.io/unipi/",
+          "observation": "mutable_metadata_read",
+          "revision": null,
+          "git_blob": null,
+          "note": "Authors report most original Google experiment code cannot be released and link a training codebase."
+        },
+        {
+          "id": "avdc-readme",
+          "kind": "code_text",
+          "url": "https://github.com/flow-diffusion/AVDC/blob/176fbe1352a869d77855fe17ab0ddc82c440dc4b/README.md",
+          "observation": "git_text_read",
+          "revision": "git:176fbe1352a869d77855fe17ab0ddc82c440dc4b",
+          "git_blob": "5e7dad805748b33b6ac31b6fcd485b8c25e516d1",
+          "note": "Repository explicitly describes AVDC and arXiv:2310.08576, a distinct paper."
+        }
+      ],
+      "node_reviews": [
+        {
+          "node_keys": [
+            "original-method"
+          ],
+          "decision": "retain_candidate",
+          "evidence": [
+            "paper",
+            "project"
+          ],
+          "note": "Core cascaded method; no exact complete executable release proved."
+        },
+        {
+          "node_keys": [
+            "avdc"
+          ],
+          "decision": "related_only",
+          "evidence": [
+            "project",
+            "avdc-readme"
+          ],
+          "note": "Training code linked by authors is associated with a distinct work; neither alias nor exact original implementation."
+        }
+      ],
+      "artifact_reviews": [
+        {
+          "kind": "code",
+          "key": "original-experiments",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "project"
+          ],
+          "observation": "reported_unavailable",
+          "locator": null,
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Most original experimental code reported unavailable; do not conclude all code absent."
+        },
+        {
+          "kind": "code",
+          "key": "related-video-training",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "project",
+            "avdc-readme"
+          ],
+          "observation": "related_only",
+          "locator": "https://github.com/flow-diffusion/AVDC",
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Retain related-work locator, not original code equivalence or license."
+        },
+        {
+          "kind": "weights",
+          "key": "original",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "project"
+          ],
+          "observation": "unknown",
+          "locator": null,
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Exact original checkpoint unresolved."
+        },
+        {
+          "kind": "dataset",
+          "key": "training-mixture",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "paper"
+          ],
+          "observation": "unknown",
+          "locator": null,
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Exact training dataset version and rights unresolved."
+        },
+        {
+          "kind": "configuration",
+          "key": "original",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "project"
+          ],
+          "observation": "unknown",
+          "locator": null,
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Original experiment configuration not established."
+        }
+      ],
+      "findings": [
+        "UniPi and AVDC relation supported by exact README; retain source-scoped link only.",
+        "No new family or model ID."
+      ],
+      "decision": "HOLD",
+      "catalog_project_id": null,
+      "catalog_paper_id": null,
+      "approved_member_key": null,
+      "independent_execution": false,
+      "comparability": "not_established"
+    },
+    {
+      "candidate_id": "wam:vpp",
+      "paper": {
+        "arxiv": "2412.14803",
+        "observed_version": 2,
+        "doi": "10.48550/arXiv.2412.14803",
+        "evidence": "paper",
+        "observation": "version_metadata_read",
+        "note": "First posted 2024-12-19, v2 2025-05-04; DOI on arXiv and proceedings reviewed."
+      },
+      "sources": [
+        {
+          "id": "paper",
+          "kind": "paper",
+          "url": "https://arxiv.org/abs/2412.14803v2",
+          "observation": "version_metadata_read",
+          "revision": "arxiv:2412.14803v2",
+          "git_blob": null,
+          "note": "Abstract describes future visual representations used by an inverse-dynamics action model."
+        },
+        {
+          "id": "v1-table",
+          "kind": "paper_table",
+          "url": "https://arxiv.org/html/2412.14803v1",
+          "observation": "mutable_metadata_read",
+          "revision": null,
+          "git_blob": null,
+          "note": "Versioned HTML table 1: average chain length 4.29 vs 3.35; abstract 28.1%."
+        },
+        {
+          "id": "v2-table",
+          "kind": "paper_table",
+          "url": "https://arxiv.org/html/2412.14803v2",
+          "observation": "mutable_metadata_read",
+          "revision": null,
+          "git_blob": null,
+          "note": "Versioned HTML table 1: 4.33 vs 3.65; abstract 18.6%."
+        },
+        {
+          "id": "proceedings",
+          "kind": "paper",
+          "url": "https://proceedings.mlr.press/v267/hu25g.html",
+          "observation": "mutable_metadata_read",
+          "revision": null,
+          "git_blob": null,
+          "note": "ICML 2025 proceedings abstract agrees with v2 18.6%."
+        },
+        {
+          "id": "project",
+          "kind": "project",
+          "url": "https://video-prediction-policy.github.io/",
+          "observation": "mutable_metadata_read",
+          "revision": null,
+          "git_blob": null,
+          "note": "Project page states 41.5% relative improvement, denominator not reconciled here."
+        },
+        {
+          "id": "code-license",
+          "kind": "license_text",
+          "url": "https://github.com/roboterax/video-prediction-policy/blob/75cf37ad0f537627e1a3aa9a04bab70324ec27ff/LICENSE",
+          "observation": "git_text_read",
+          "revision": "git:75cf37ad0f537627e1a3aa9a04bab70324ec27ff",
+          "git_blob": "6dcf124c66a0bc6a33a1362eb80874610367a9c2",
+          "note": "Root file text declares MIT. Scope is this repository at the pinned commit, not upstream dependencies, checkpoints or datasets."
+        },
+        {
+          "id": "readme",
+          "kind": "code_text",
+          "url": "https://github.com/roboterax/video-prediction-policy/blob/75cf37ad0f537627e1a3aa9a04bab70324ec27ff/README.md",
+          "observation": "git_text_read",
+          "revision": "git:75cf37ad0f537627e1a3aa9a04bab70324ec27ff",
+          "git_blob": "0cf2b33d33c3b911ab5018fe67c5fd1d09414650",
+          "note": "README identifies separate SVD video, CALVIN video, CALVIN action and CLIP components; configuration and latent-feature dataset links."
+        },
+        {
+          "id": "svd-card",
+          "kind": "model_card",
+          "url": "https://huggingface.co/yjguo/svd-robot",
+          "observation": "not_retrieved",
+          "revision": null,
+          "git_blob": null,
+          "note": "Card not retrieved; README locator retained."
+        },
+        {
+          "id": "calvin-video-card",
+          "kind": "model_card",
+          "url": "https://huggingface.co/yjguo/svd-robot-calvin-ft",
+          "observation": "not_retrieved",
+          "revision": null,
+          "git_blob": null,
+          "note": "Card not retrieved."
+        },
+        {
+          "id": "calvin-action-card",
+          "kind": "model_card",
+          "url": "https://huggingface.co/yjguo/dp-calvin",
+          "observation": "not_retrieved",
+          "revision": null,
+          "git_blob": null,
+          "note": "Card not retrieved."
+        },
+        {
+          "id": "latent-card",
+          "kind": "dataset_card",
+          "url": "https://huggingface.co/datasets/yjguo/vpp_svd_latent",
+          "observation": "not_retrieved",
+          "revision": null,
+          "git_blob": null,
+          "note": "Card not retrieved."
+        }
+      ],
+      "node_reviews": [
+        {
+          "node_keys": [
+            "original-method"
+          ],
+          "decision": "retain_candidate",
+          "evidence": [
+            "paper",
+            "v2-table"
+          ],
+          "note": "Inference uses predictive video features; no equivalence between paper revisions and trained checkpoint revisions."
+        },
+        {
+          "node_keys": [
+            "svd-robot",
+            "svd-robot-calvin",
+            "dp-calvin"
+          ],
+          "decision": "retain_component",
+          "evidence": [
+            "readme"
+          ],
+          "note": "Separate component locators; not complete model IDs."
+        },
+        {
+          "node_keys": [
+            "calvin-assembly"
+          ],
+          "decision": "retain_configuration",
+          "evidence": [
+            "readme"
+          ],
+          "note": "Video/action/text assembly; exact compatibility not established."
+        },
+        {
+          "node_keys": [
+            "metaworld",
+            "panda",
+            "xhand"
+          ],
+          "decision": "retain_context",
+          "evidence": [
+            "project"
+          ],
+          "note": "Evaluation/embodiment context only."
+        },
+        {
+          "node_keys": [
+            "vpp2"
+          ],
+          "decision": "related_only",
+          "evidence": [
+            "paper"
+          ],
+          "note": "Carry forward prior related-only classification; successor source not re-audited in this increment."
+        }
+      ],
+      "artifact_reviews": [
+        {
+          "kind": "code",
+          "key": "repository",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "code-license",
+            "readme"
+          ],
+          "observation": "git_text_read",
+          "locator": "https://github.com/roboterax/video-prediction-policy/tree/75cf37ad0f537627e1a3aa9a04bab70324ec27ff",
+          "license": {
+            "label": "MIT",
+            "basis": "pinned_license_text",
+            "source": "code-license"
+          },
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Exact Git LICENSE and README retrieved again; code archive and dependencies not audited."
+        },
+        {
+          "kind": "weights",
+          "key": "trained-policy",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "readme"
+          ],
+          "observation": "unknown",
+          "locator": null,
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "A complete independently pinned assembly is still unknown."
+        },
+        {
+          "kind": "dataset",
+          "key": "training-mixture",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "readme"
+          ],
+          "observation": "unknown",
+          "locator": null,
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Feature dataset locator distinct from original training mixture; no full manifest."
+        },
+        {
+          "kind": "configuration",
+          "key": "repository-configs",
+          "baseline_slot": true,
+          "node_key": null,
+          "evidence": [
+            "readme"
+          ],
+          "observation": "reported_locator",
+          "locator": "https://github.com/roboterax/video-prediction-policy/tree/75cf37ad0f537627e1a3aa9a04bab70324ec27ff",
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Config examples listed; exact experimental settings not verified."
+        },
+        {
+          "kind": "weights",
+          "key": "svd-robot",
+          "baseline_slot": false,
+          "node_key": "svd-robot",
+          "evidence": [
+            "readme",
+            "svd-card"
+          ],
+          "observation": "reported_locator",
+          "locator": "https://huggingface.co/yjguo/svd-robot",
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "Video prediction component; card unavailable; no byte or license claim."
+        },
+        {
+          "kind": "weights",
+          "key": "svd-robot-calvin",
+          "baseline_slot": false,
+          "node_key": "svd-robot-calvin",
+          "evidence": [
+            "readme",
+            "calvin-video-card"
+          ],
+          "observation": "reported_locator",
+          "locator": "https://huggingface.co/yjguo/svd-robot-calvin-ft",
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "CALVIN visual prediction component; card unavailable."
+        },
+        {
+          "kind": "weights",
+          "key": "dp-calvin",
+          "baseline_slot": false,
+          "node_key": "dp-calvin",
+          "evidence": [
+            "readme",
+            "calvin-action-card"
+          ],
+          "observation": "reported_locator",
+          "locator": "https://huggingface.co/yjguo/dp-calvin",
+          "license": null,
+          "declared_binary_sha256": null,
+          "observed_binary_sha256": null,
+          "rights_clearance": "not_reviewed",
+          "note": "CALVIN action component, not standalone complete VPP."
+        }
+      ],
+      "findings": [
+        "V1 and v2 compare different average lengths and denominators; 28.1% and 18.6% explained by their own tables. Project page 41.5% remains unresolved.",
+        "Latent feature dataset reported in pinned README; card not retrieved; do not replace training-mixture slot."
+      ],
+      "decision": "HOLD",
+      "catalog_project_id": null,
+      "catalog_paper_id": null,
+      "approved_member_key": null,
+      "independent_execution": false,
+      "comparability": "not_established"
+    }
+  ]
+}
