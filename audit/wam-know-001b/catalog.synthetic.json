@@ -1,0 +1,155 @@
+{
+  "format": "wam-synthetic-catalog-v1",
+  "synthetic": true,
+  "entities": [
+    {
+      "id": "fixture:vpp-family",
+      "kind": "model_project",
+      "names": [
+        "Video Prediction Policy"
+      ],
+      "urls": [
+        "https://github.com/roboterax/video-prediction-policy/"
+      ],
+      "arxiv": [],
+      "dois": []
+    },
+    {
+      "id": "fixture:vpp-paper",
+      "kind": "paper",
+      "names": [
+        "Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations"
+      ],
+      "urls": [
+        "https://arxiv.org/pdf/2412.14803v2.pdf"
+      ],
+      "arxiv": [
+        "arXiv:2412.14803v2"
+      ],
+      "dois": []
+    },
+    {
+      "id": "fixture:vpp2-family",
+      "kind": "model_project",
+      "names": [
+        "Video Prediction Policy 2",
+        "VPP2"
+      ],
+      "urls": [
+        "https://github.com/roboterax/video-prediction-policy-2"
+      ],
+      "arxiv": [],
+      "dois": []
+    },
+    {
+      "id": "fixture:vpp2-paper",
+      "kind": "paper",
+      "names": [
+        "Video Prediction Policy 2: Predict Better, Act Better"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2610.10270"
+      ],
+      "arxiv": [
+        "2610.10270"
+      ],
+      "dois": []
+    },
+    {
+      "id": "fixture:avdc",
+      "kind": "model_project",
+      "names": [
+        "AVDC"
+      ],
+      "urls": [
+        "https://github.com/flow-diffusion/AVDC"
+      ],
+      "arxiv": [],
+      "dois": []
+    },
+    {
+      "id": "fixture:unipi-paper",
+      "kind": "paper",
+      "names": [
+        "Learning Universal Policies via Text-Guided Video Generation"
+      ],
+      "urls": [],
+      "arxiv": [],
+      "dois": [
+        "https://doi.org/10.52202/075280-0403"
+      ]
+    },
+    {
+      "id": "fixture:dreamzero-a",
+      "kind": "model_project",
+      "names": [
+        "DreamZero"
+      ],
+      "urls": [
+        "https://github.com/dreamzero0/dreamzero"
+      ],
+      "arxiv": [],
+      "dois": []
+    },
+    {
+      "id": "fixture:dreamzero-b",
+      "kind": "model_project",
+      "names": [
+        "DreamZero"
+      ],
+      "urls": [
+        "https://dreamzero0.github.io"
+      ],
+      "arxiv": [],
+      "dois": []
+    },
+    {
+      "id": "fixture:cosmos-wrong-kind",
+      "kind": "other_project",
+      "names": [
+        "Cosmos Policy"
+      ],
+      "urls": [
+        "https://github.com/NVlabs/cosmos-policy"
+      ],
+      "arxiv": [],
+      "dois": []
+    },
+    {
+      "id": "fixture:mimic-paper-only",
+      "kind": "model_project",
+      "names": [
+        "Another model"
+      ],
+      "urls": [
+        "https://arxiv.org/abs/2512.15692"
+      ],
+      "arxiv": [
+        "2512.15692"
+      ],
+      "dois": []
+    },
+    {
+      "id": "fixture:dreamdojo-weights",
+      "kind": "model_project",
+      "names": [
+        "DreamDojo checkpoint bundle"
+      ],
+      "urls": [
+        "https://huggingface.co/nvidia/DreamDojo"
+      ],
+      "arxiv": [],
+      "dois": []
+    },
+    {
+      "id": "fixture:parvulus-title",
+      "kind": "paper",
+      "names": [
+        "Parvulus: A 10M-Scale World Action Model for Robot Manipulation"
+      ],
+      "urls": [],
+      "arxiv": [],
+      "dois": []
+    }
+  ]
+}
