@@ -23,3 +23,6 @@ jobs:
 
       - name: Review primary-source and candidate identity delta
         run: python3 -X utf8 scripts/test_candidate_review.py
+
+      - name: Artifact lineage and documentary readiness conformance
+        run: python3 -X utf8 scripts/test_lineage_review.py

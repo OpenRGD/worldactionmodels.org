@@ -1,0 +1,2353 @@
+{
+  "format": "wam-knowledge-lineage-review-v1",
+  "mode": "documentary-only",
+  "review_date": "2026-12-03",
+  "baseline": {
+    "commit": "41938ef7eb78b0396f56fa7fd488887c254b2980",
+    "review_blob": "774431b489c5862e10c6e7349aec5e4e1d4643df"
+  },
+  "families": [
+    {
+      "candidate_id": "wam:cosmos-policy",
+      "sources": [
+        {
+          "id": "libero-guide",
+          "kind": "git_text",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/LIBERO.md",
+          "revision": "git:18a2accadf4e7a3531e56754102af5a24d2316da",
+          "git_blob": "6640360c6b4d0fe5cedf8418212ba0946e0f7616",
+          "note": "Checkpoint, inference config, stats and text cache named; training data optional for evaluation."
+        },
+        {
+          "id": "robocasa-guide",
+          "kind": "git_text",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/ROBOCASA.md",
+          "revision": "git:18a2accadf4e7a3531e56754102af5a24d2316da",
+          "git_blob": "3d816e64b8a5dc0f44dfb47655430c6b5dd093bd",
+          "note": "Separate simulator fork and kitchen assets."
+        },
+        {
+          "id": "aloha-guide",
+          "kind": "git_text",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/ALOHA.md",
+          "revision": "git:18a2accadf4e7a3531e56754102af5a24d2316da",
+          "git_blob": "4ee192d8cf7cfd19ab486bde943358c6b1cfe25a",
+          "note": "Physical ALOHA documentation uses server/client and distinct setup."
+        },
+        {
+          "id": "dependencies",
+          "kind": "git_text",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/pyproject.toml",
+          "revision": "git:18a2accadf4e7a3531e56754102af5a24d2316da",
+          "git_blob": "a6d1b3d827cc55c191c0f4ca90e619a7b956d9d6",
+          "note": "Group-specific MuJoCo: LIBERO 3.3.2, RoboCasa 3.2.6, ALOHA 2.3.7."
+        },
+        {
+          "id": "setup",
+          "kind": "git_text",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/SETUP.md",
+          "revision": "git:18a2accadf4e7a3531e56754102af5a24d2316da",
+          "git_blob": "5cb6aa0414c6eced3597c036f53bcf2afebeca32",
+          "note": "Docker setup described; no image built or verified."
+        }
+      ],
+      "components": [
+        {
+          "id": "code",
+          "role": "code",
+          "slot": "code:repository",
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "Prior code locator.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "libero",
+          "role": "checkpoint",
+          "slot": "weights:libero-predict2",
+          "evidence": [
+            "review:libero-card",
+            "new:libero-guide"
+          ],
+          "note": "Individual policy checkpoint.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "robocasa",
+          "role": "checkpoint",
+          "slot": "weights:robocasa-predict2",
+          "evidence": [
+            "review:robocasa-card",
+            "new:robocasa-guide"
+          ],
+          "note": "Separate policy checkpoint.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "aloha",
+          "role": "checkpoint",
+          "slot": "weights:aloha-predict2",
+          "evidence": [
+            "review:aloha-card",
+            "new:aloha-guide"
+          ],
+          "note": "Physical policy candidate.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "planner",
+          "role": "predictor",
+          "slot": "weights:aloha-planner",
+          "evidence": [
+            "review:aloha-card",
+            "review:planner-card"
+          ],
+          "note": "Paired planner, not standalone policy.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "libero-stats",
+          "role": "normalization",
+          "slot": null,
+          "evidence": [
+            "new:libero-guide"
+          ],
+          "note": "Named stats file; no bytes retrieved.",
+          "locator": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+          "selector": "libero_dataset_statistics.json",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "libero-t5",
+          "role": "encoder",
+          "slot": null,
+          "evidence": [
+            "new:libero-guide"
+          ],
+          "note": "Cached embeddings; pickle handling requires safe-load review.",
+          "locator": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+          "selector": "libero_t5_embeddings.pkl",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "libero-config",
+          "role": "configuration",
+          "slot": "configuration:libero-example",
+          "evidence": [
+            "new:libero-guide"
+          ],
+          "note": "Named inference-only config, effective settings unverified.",
+          "locator": null,
+          "selector": "cosmos_predict2_2b_480p_libero__inference_only",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "libero-runtime",
+          "role": "runtime",
+          "slot": null,
+          "evidence": [
+            "new:dependencies",
+            "new:setup",
+            "new:libero-guide"
+          ],
+          "note": "Python 3.10 / cu128 / MuJoCo 3.3.2; exact image and lock resolution unknown.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "libero-env",
+          "role": "evaluation_environment",
+          "slot": null,
+          "evidence": [
+            "new:libero-guide"
+          ],
+          "note": "Four LIBERO suites; package and assets unpinned.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "libero-train",
+          "role": "training_data",
+          "slot": "dataset:libero-processed",
+          "evidence": [
+            "review:libero-data",
+            "new:libero-guide"
+          ],
+          "note": "Optional training data, not needed merely to evaluate checkpoint.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "robocasa-config",
+          "role": "configuration",
+          "slot": null,
+          "evidence": [
+            "new:robocasa-guide"
+          ],
+          "note": "Variant-specific stats and effective settings unbound.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "robocasa-runtime",
+          "role": "runtime",
+          "slot": null,
+          "evidence": [
+            "new:dependencies",
+            "new:robocasa-guide"
+          ],
+          "note": "Python 3.10 / cu128 RoboCasa group / MuJoCo 3.2.6.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "robocasa-env",
+          "role": "evaluation_environment",
+          "slot": null,
+          "evidence": [
+            "new:robocasa-guide"
+          ],
+          "note": "Publisher fork.",
+          "locator": "https://github.com/moojink/robocasa-cosmos-policy",
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "robocasa-assets",
+          "role": "evaluation_data",
+          "slot": null,
+          "evidence": [
+            "new:robocasa-guide"
+          ],
+          "note": "Kitchen assets separately required, exact versions/rights unresolved.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "robocasa-train",
+          "role": "training_data",
+          "slot": "dataset:robocasa-processed",
+          "evidence": [
+            "review:robocasa-data",
+            "new:robocasa-guide"
+          ],
+          "note": "Optional training dataset.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "aloha-config",
+          "role": "configuration",
+          "slot": null,
+          "evidence": [
+            "new:aloha-guide"
+          ],
+          "note": "Physical calibration and server/client config unbound.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "aloha-runtime",
+          "role": "runtime",
+          "slot": null,
+          "evidence": [
+            "new:dependencies",
+            "new:aloha-guide"
+          ],
+          "note": "Separate ALOHA group.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "aloha-train",
+          "role": "training_data",
+          "slot": "dataset:aloha-processed",
+          "evidence": [
+            "review:aloha-data",
+            "new:aloha-guide"
+          ],
+          "note": "Reported training data, license unknown.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        }
+      ],
+      "edges": [
+        {
+          "from": "libero",
+          "to": "libero-stats",
+          "phase": "inference",
+          "relation": "requires",
+          "evidence": [
+            "new:libero-guide"
+          ]
+        },
+        {
+          "from": "libero",
+          "to": "libero-t5",
+          "phase": "inference",
+          "relation": "requires",
+          "evidence": [
+            "new:libero-guide"
+          ]
+        },
+        {
+          "from": "libero",
+          "to": "libero-train",
+          "phase": "training_lineage",
+          "relation": "derived_from",
+          "evidence": [
+            "new:libero-guide"
+          ]
+        },
+        {
+          "from": "robocasa",
+          "to": "robocasa-train",
+          "phase": "training_lineage",
+          "relation": "derived_from",
+          "evidence": [
+            "new:robocasa-guide"
+          ]
+        },
+        {
+          "from": "aloha",
+          "to": "planner",
+          "phase": "conditional",
+          "relation": "planning_pair",
+          "evidence": [
+            "review:aloha-card"
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "id": "libero-predict2",
+          "target_node": "libero-predict2",
+          "kind": "policy_simulation",
+          "requirements": {
+            "inference": [
+              "code",
+              "libero",
+              "libero-config",
+              "libero-runtime"
+            ],
+            "evaluation": [
+              "libero-env"
+            ],
+            "training_lineage": [
+              "libero-train"
+            ],
+            "conditional": []
+          },
+          "facts": [
+            {
+              "key": "runtime",
+              "value": "Python 3.10, cu128, MuJoCo 3.3.2",
+              "evidence": [
+                "new:dependencies",
+                "new:libero-guide"
+              ]
+            },
+            {
+              "key": "reported_vram",
+              "value": "6.8 GB base inference, publisher report only",
+              "evidence": [
+                "review:readme"
+              ]
+            }
+          ],
+          "note": "No Predict2.5 interchangeability.",
+          "decision": "HOLD"
+        },
+        {
+          "id": "robocasa-predict2",
+          "target_node": "robocasa-predict2",
+          "kind": "policy_simulation",
+          "requirements": {
+            "inference": [
+              "code",
+              "robocasa",
+              "robocasa-config",
+              "robocasa-runtime"
+            ],
+            "evaluation": [
+              "robocasa-env",
+              "robocasa-assets"
+            ],
+            "training_lineage": [
+              "robocasa-train"
+            ],
+            "conditional": []
+          },
+          "facts": [
+            {
+              "key": "runtime",
+              "value": "Python 3.10, cu128, MuJoCo 3.2.6",
+              "evidence": [
+                "new:dependencies",
+                "new:robocasa-guide"
+              ]
+            },
+            {
+              "key": "reported_vram",
+              "value": "8.9 GB base inference, publisher report only",
+              "evidence": [
+                "review:readme"
+              ]
+            }
+          ],
+          "note": "Separate simulator and assets.",
+          "decision": "HOLD"
+        },
+        {
+          "id": "aloha-planning",
+          "target_node": "aloha-predict2",
+          "kind": "physical_documentary",
+          "requirements": {
+            "inference": [
+              "code",
+              "aloha",
+              "aloha-config",
+              "aloha-runtime"
+            ],
+            "evaluation": [],
+            "training_lineage": [
+              "aloha-train"
+            ],
+            "conditional": [
+              "planner"
+            ]
+          },
+          "facts": [
+            {
+              "key": "scope",
+              "value": "Optional paired planner; physical documentation only",
+              "evidence": [
+                "new:aloha-guide",
+                "review:aloha-card"
+              ]
+            }
+          ],
+          "note": "No physical execution.",
+          "decision": "HOLD"
+        }
+      ]
+    },
+    {
+      "candidate_id": "wam:dreamdojo",
+      "sources": [
+        {
+          "id": "setup",
+          "kind": "git_text",
+          "url": "https://github.com/NVIDIA/DreamDojo/blob/02f119b759d5c7f84a399fdeea3c6e82e7ed6cff/docs/SETUP.md",
+          "revision": "git:02f119b759d5c7f84a399fdeea3c6e82e7ed6cff",
+          "git_blob": "ad1f817e3c83eeada3ffb9ef12dd3b2c7931d725",
+          "note": "GR1 data and evaluation examples."
+        },
+        {
+          "id": "eval",
+          "kind": "git_text",
+          "url": "https://github.com/NVIDIA/DreamDojo/blob/02f119b759d5c7f84a399fdeea3c6e82e7ed6cff/docs/EVAL.md",
+          "revision": "git:02f119b759d5c7f84a399fdeea3c6e82e7ed6cff",
+          "git_blob": "3a5abbb7f0cafddcad70e123ab4b866fc2863f50",
+          "note": "World prediction evaluator takes checkpoint, config and evaluation datasets."
+        },
+        {
+          "id": "posttrain",
+          "kind": "git_text",
+          "url": "https://github.com/NVIDIA/DreamDojo/blob/02f119b759d5c7f84a399fdeea3c6e82e7ed6cff/docs/POSTTRAIN.md",
+          "revision": "git:02f119b759d5c7f84a399fdeea3c6e82e7ed6cff",
+          "git_blob": "64119865b574a7c1d6184b48619c82ddd1336ac6",
+          "note": "2B/14B pretrain and robot-specific post-training; different action projections."
+        },
+        {
+          "id": "gr1-config",
+          "kind": "git_text",
+          "url": "https://github.com/NVIDIA/DreamDojo/blob/02f119b759d5c7f84a399fdeea3c6e82e7ed6cff/configs/2b_480_640_gr1.yaml",
+          "revision": "git:02f119b759d5c7f84a399fdeea3c6e82e7ed6cff",
+          "git_blob": "aac9b2898f0de52ac5c0de80b01121fb63fd9ff4",
+          "note": "Example GR1 training config 384 action dimensions, 12 actions per chunk."
+        },
+        {
+          "id": "dependencies",
+          "kind": "git_text",
+          "url": "https://github.com/NVIDIA/DreamDojo/blob/02f119b759d5c7f84a399fdeea3c6e82e7ed6cff/pyproject.toml",
+          "revision": "git:02f119b759d5c7f84a399fdeea3c6e82e7ed6cff",
+          "git_blob": "d107b22bf6c5abcd7cad63ab2c146b5939ff521a",
+          "note": "CUDA extras and Python requirements, not installed runtime."
+        }
+      ],
+      "components": [
+        {
+          "id": "code",
+          "role": "code",
+          "slot": "code:repository",
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "Prior repository.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "gr1-2b",
+          "role": "checkpoint",
+          "slot": null,
+          "evidence": [
+            "review:head",
+            "new:posttrain"
+          ],
+          "note": "Previously listed GR1-specific 2B directory; exact bytes unknown.",
+          "locator": "https://huggingface.co/nvidia/DreamDojo",
+          "selector": "2B_GR1_post-train",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "pretrain-2b",
+          "role": "backbone",
+          "slot": null,
+          "evidence": [
+            "new:posttrain"
+          ],
+          "note": "2B pretraining checkpoint path; training lineage, not separate evaluation download.",
+          "locator": "https://huggingface.co/nvidia/DreamDojo",
+          "selector": "2B_pretrain/iter_000140000",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "pretrain-14b",
+          "role": "backbone",
+          "slot": null,
+          "evidence": [
+            "new:posttrain"
+          ],
+          "note": "Separate 14B pretrain path.",
+          "locator": "https://huggingface.co/nvidia/DreamDojo",
+          "selector": "14B_pretrain/iter_000140000",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "lam",
+          "role": "component",
+          "slot": null,
+          "evidence": [
+            "review:head",
+            "new:posttrain"
+          ],
+          "note": "Latent action training component, not assumed separate evaluation prerequisite.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "config",
+          "role": "configuration",
+          "slot": "configuration:variant-config",
+          "evidence": [
+            "new:gr1-config",
+            "new:eval"
+          ],
+          "note": "Example config not final effective eval settings.",
+          "locator": null,
+          "selector": "configs/2b_480_640_gr1.yaml",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "14b-config",
+          "role": "configuration",
+          "slot": null,
+          "evidence": [
+            "new:posttrain"
+          ],
+          "note": "14B effective configuration unresolved; do not reuse 2B.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "runtime",
+          "role": "runtime",
+          "slot": null,
+          "evidence": [
+            "new:dependencies",
+            "new:setup"
+          ],
+          "note": "Exact lock and hardware selection not reviewed.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "eval-suite",
+          "role": "evaluation_environment",
+          "slot": null,
+          "evidence": [
+            "new:eval"
+          ],
+          "note": "World prediction evaluator, not policy success benchmark.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "gr1-eval-data",
+          "role": "evaluation_data",
+          "slot": null,
+          "evidence": [
+            "new:eval",
+            "review:gr1-data"
+          ],
+          "note": "Evaluation subsets separate from training.",
+          "locator": "https://huggingface.co/datasets/nvidia/PhysicalAI-Robotics-GR00T-Teleop-GR1",
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "gr1-train",
+          "role": "training_data",
+          "slot": "dataset:gr1-post-training",
+          "evidence": [
+            "new:setup",
+            "new:gr1-config",
+            "review:gr1-data"
+          ],
+          "note": "Training subset; prior noncommercial statement.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "human-data",
+          "role": "training_data",
+          "slot": "dataset:human-pretraining",
+          "evidence": [
+            "review:paper"
+          ],
+          "note": "Human training corpus not GR1.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        }
+      ],
+      "edges": [
+        {
+          "from": "gr1-2b",
+          "to": "pretrain-2b",
+          "phase": "training_lineage",
+          "relation": "derived_from",
+          "evidence": [
+            "new:posttrain"
+          ]
+        },
+        {
+          "from": "pretrain-2b",
+          "to": "human-data",
+          "phase": "training_lineage",
+          "relation": "derived_from",
+          "evidence": [
+            "review:paper"
+          ]
+        },
+        {
+          "from": "pretrain-14b",
+          "to": "human-data",
+          "phase": "training_lineage",
+          "relation": "derived_from",
+          "evidence": [
+            "review:paper"
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "id": "gr1-world-prediction",
+          "target_node": "2b-gr1",
+          "kind": "world_prediction",
+          "requirements": {
+            "inference": [
+              "code",
+              "gr1-2b",
+              "config",
+              "runtime"
+            ],
+            "evaluation": [
+              "eval-suite",
+              "gr1-eval-data"
+            ],
+            "training_lineage": [
+              "gr1-train",
+              "lam",
+              "human-data"
+            ],
+            "conditional": []
+          },
+          "facts": [
+            {
+              "key": "action_representation",
+              "value": "Training example 384-dimensional representation, 12 actions per chunk; supplied actions",
+              "evidence": [
+                "new:gr1-config"
+              ]
+            }
+          ],
+          "note": "No autonomous action decoder inferred.",
+          "decision": "HOLD"
+        },
+        {
+          "id": "14b-pretraining-lineage",
+          "target_node": "world-14b",
+          "kind": "posttraining_documentary",
+          "requirements": {
+            "inference": [
+              "code",
+              "pretrain-14b",
+              "14b-config",
+              "runtime"
+            ],
+            "evaluation": [],
+            "training_lineage": [
+              "human-data",
+              "lam"
+            ],
+            "conditional": []
+          },
+          "facts": [
+            {
+              "key": "scope",
+              "value": "14B pretraining lineage, not configured evaluation",
+              "evidence": [
+                "new:posttrain"
+              ]
+            }
+          ],
+          "note": "Separate from 2B.",
+          "decision": "HOLD"
+        }
+      ]
+    },
+    {
+      "candidate_id": "wam:dreamzero",
+      "sources": [
+        {
+          "id": "dependencies",
+          "kind": "git_text",
+          "url": "https://github.com/dreamzero0/dreamzero/blob/ab790c198fbce33503358efbbd4187ce9a89adf3/pyproject.toml",
+          "revision": "git:ab790c198fbce33503358efbbd4187ce9a89adf3",
+          "git_blob": "cec38dd81094702b690711ddb4ba69e8c3034d96",
+          "note": "Python 3.11-compatible declaration; torch 2.8.0; some packages not fully pinned."
+        },
+        {
+          "id": "adaptation-guide",
+          "kind": "git_text",
+          "url": "https://github.com/dreamzero0/dreamzero/blob/ab790c198fbce33503358efbbd4187ce9a89adf3/docs/DATASET_TO_GEAR_AND_TRAIN.md",
+          "revision": "git:ab790c198fbce33503358efbbd4187ce9a89adf3",
+          "git_blob": "3b9c462ce8723d831a49548b166639c5ee91af2f",
+          "note": "LeRobot v2 to GEAR metadata, embodiment modalities and transforms."
+        },
+        {
+          "id": "wan-card",
+          "kind": "primary_metadata",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P",
+          "revision": null,
+          "git_blob": null,
+          "note": "Upstream card declares Apache-2.0, not DreamZero license."
+        },
+        {
+          "id": "umt5-card",
+          "kind": "primary_metadata",
+          "url": "https://huggingface.co/google/umt5-xxl",
+          "revision": null,
+          "git_blob": null,
+          "note": "Upstream card declares Apache-2.0; exact release not pinned."
+        }
+      ],
+      "components": [
+        {
+          "id": "code",
+          "role": "code",
+          "slot": "code:repository",
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "Prior code locator.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "droid",
+          "role": "checkpoint",
+          "slot": "weights:droid",
+          "evidence": [
+            "review:droid-card",
+            "review:droid-head"
+          ],
+          "note": "Prior listing and distinct noncommercial declaration.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "agibot",
+          "role": "checkpoint",
+          "slot": "weights:agibot",
+          "evidence": [
+            "review:agibot-card",
+            "review:agibot-head"
+          ],
+          "note": "Separate adaptation checkpoint.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "wan",
+          "role": "backbone",
+          "slot": null,
+          "evidence": [
+            "review:readme",
+            "new:wan-card"
+          ],
+          "note": "Named training backbone; separate local inference dependency not inferred.",
+          "locator": "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P",
+          "selector": null,
+          "requested_revision": null,
+          "license": {
+            "label": "Apache-2.0",
+            "source": "new:wan-card"
+          }
+        },
+        {
+          "id": "umt5",
+          "role": "encoder",
+          "slot": null,
+          "evidence": [
+            "review:readme",
+            "new:umt5-card"
+          ],
+          "note": "Named training prerequisite; whether separately needed in inference unresolved.",
+          "locator": "https://huggingface.co/google/umt5-xxl",
+          "selector": null,
+          "requested_revision": null,
+          "license": {
+            "label": "Apache-2.0",
+            "source": "new:umt5-card"
+          }
+        },
+        {
+          "id": "config",
+          "role": "configuration",
+          "slot": "configuration:variant-config",
+          "evidence": [
+            "review:readme",
+            "new:adaptation-guide"
+          ],
+          "note": "Effective modalities, transforms and normalization unresolved.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "runtime",
+          "role": "runtime",
+          "slot": null,
+          "evidence": [
+            "review:readme",
+            "new:dependencies"
+          ],
+          "note": "Distributed inference configuration documented; installed environment unknown.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "hosted-service",
+          "role": "remote_service",
+          "slot": null,
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "Publisher API requires access; cannot prove local checkpoint reproduction.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "sim-evals",
+          "role": "evaluation_environment",
+          "slot": null,
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "Hosted DROID simulation example; local adapter not established.",
+          "locator": "https://github.com/arhanjain/sim-evals",
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "sim-assets",
+          "role": "evaluation_data",
+          "slot": null,
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "Reported simulator assets; exact version and rights unresolved.",
+          "locator": "https://huggingface.co/datasets/owhan/DROID-sim-environments",
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "droid-data",
+          "role": "training_data",
+          "slot": "dataset:droid-processed",
+          "evidence": [
+            "review:readme",
+            "review:data-card"
+          ],
+          "note": "Reported preprocessed training dataset.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "new-embodiment",
+          "role": "training_data",
+          "slot": null,
+          "evidence": [
+            "new:adaptation-guide"
+          ],
+          "note": "New embodiment-specific training data; no approved release.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "flash-engine",
+          "role": "runtime",
+          "slot": null,
+          "evidence": [
+            "review:readme",
+            "review:droid-head"
+          ],
+          "note": "Optional optimized TensorRT path; hardware and exact engine unbound.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        }
+      ],
+      "edges": [
+        {
+          "from": "droid",
+          "to": "wan",
+          "phase": "training_lineage",
+          "relation": "derived_from",
+          "evidence": [
+            "review:readme"
+          ]
+        },
+        {
+          "from": "droid",
+          "to": "umt5",
+          "phase": "training_lineage",
+          "relation": "requires",
+          "evidence": [
+            "review:readme"
+          ]
+        },
+        {
+          "from": "agibot",
+          "to": "wan",
+          "phase": "training_lineage",
+          "relation": "derived_from",
+          "evidence": [
+            "review:readme"
+          ]
+        },
+        {
+          "from": "agibot",
+          "to": "umt5",
+          "phase": "training_lineage",
+          "relation": "requires",
+          "evidence": [
+            "review:readme"
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "id": "droid-local",
+          "target_node": "droid",
+          "kind": "policy_simulation",
+          "requirements": {
+            "inference": [
+              "code",
+              "droid",
+              "config",
+              "runtime"
+            ],
+            "evaluation": [
+              "sim-evals",
+              "sim-assets"
+            ],
+            "training_lineage": [
+              "droid-data"
+            ],
+            "conditional": [
+              "flash-engine"
+            ]
+          },
+          "facts": [
+            {
+              "key": "runtime",
+              "value": "README reports Python 3.11, CUDA 12.9+, minimum two GPUs for distributed inference; not measured",
+              "evidence": [
+                "review:readme"
+              ]
+            },
+            {
+              "key": "discrepancy",
+              "value": "Hosted simulation example mentions torch 2.9.1; local pyproject pins 2.8.0",
+              "evidence": [
+                "review:readme",
+                "new:dependencies"
+              ]
+            }
+          ],
+          "note": "Local-to-simulator adapter unresolved.",
+          "decision": "HOLD"
+        },
+        {
+          "id": "droid-hosted",
+          "target_node": "droid",
+          "kind": "hosted_documentary",
+          "requirements": {
+            "inference": [
+              "hosted-service"
+            ],
+            "evaluation": [
+              "sim-evals",
+              "sim-assets"
+            ],
+            "training_lineage": [
+              "droid-data"
+            ],
+            "conditional": []
+          },
+          "facts": [
+            {
+              "key": "scope",
+              "value": "Hosted service not local binary evidence",
+              "evidence": [
+                "review:readme"
+              ]
+            }
+          ],
+          "note": "No API calls.",
+          "decision": "HOLD"
+        },
+        {
+          "id": "agibot-adaptation",
+          "target_node": "agibot",
+          "kind": "posttraining_documentary",
+          "requirements": {
+            "inference": [
+              "code",
+              "agibot",
+              "config",
+              "runtime"
+            ],
+            "evaluation": [],
+            "training_lineage": [
+              "new-embodiment"
+            ],
+            "conditional": []
+          },
+          "facts": [
+            {
+              "key": "adaptation",
+              "value": "LeRobot v2 to GEAR, new modality mapping",
+              "evidence": [
+                "new:adaptation-guide"
+              ]
+            }
+          ],
+          "note": "Training path, not ready YAM policy.",
+          "decision": "HOLD"
+        }
+      ]
+    },
+    {
+      "candidate_id": "wam:mimic-video",
+      "sources": [
+        {
+          "id": "download-script",
+          "kind": "git_text",
+          "url": "https://github.com/mimic-video/mimic-video/blob/a38dbfeee312d50d42e001d2539282ab72b69c24/model/scripts/download_checkpoints.py",
+          "revision": "git:a38dbfeee312d50d42e001d2539282ab72b69c24",
+          "git_blob": "2f34f6f88d0df346449b61d64e9c92275478607c",
+          "note": "Twelve selectors (two Bridge and ten LIBERO); resolves repository HEAD at run time, patterns not resolved files."
+        },
+        {
+          "id": "dependencies",
+          "kind": "git_text",
+          "url": "https://github.com/mimic-video/mimic-video/blob/a38dbfeee312d50d42e001d2539282ab72b69c24/model/pyproject.toml",
+          "revision": "git:a38dbfeee312d50d42e001d2539282ab72b69c24",
+          "git_blob": "2674b07fbbb441d273a925ff7b2c63dae711623c",
+          "note": "Python 3.10; separate cu126/cu129 variants."
+        },
+        {
+          "id": "data-doc",
+          "kind": "git_text",
+          "url": "https://github.com/mimic-video/mimic-video/blob/a38dbfeee312d50d42e001d2539282ab72b69c24/DATA.md",
+          "revision": "git:a38dbfeee312d50d42e001d2539282ab72b69c24",
+          "git_blob": "11d819356e689500a3911869fa1929afd72de95b",
+          "note": "Relative-pose normalization; stats not dataset."
+        },
+        {
+          "id": "model-doc",
+          "kind": "git_text",
+          "url": "https://github.com/mimic-video/mimic-video/blob/a38dbfeee312d50d42e001d2539282ab72b69c24/MODEL.md",
+          "revision": "git:a38dbfeee312d50d42e001d2539282ab72b69c24",
+          "git_blob": "15a527363953aa1cc5a44261b9946bb5944738bb",
+          "note": "Cosmos Predict2 lineage and Hydra pipeline."
+        }
+      ],
+      "components": [
+        {
+          "id": "code",
+          "role": "code",
+          "slot": "code:repository",
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "Prior code locator.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "collection",
+          "role": "checkpoint",
+          "slot": "weights:bridge-libero-collection",
+          "evidence": [
+            "review:head",
+            "review:card",
+            "new:download-script"
+          ],
+          "note": "Collection not one checkpoint.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "bridge-pretrained",
+          "role": "checkpoint",
+          "slot": null,
+          "evidence": [
+            "new:download-script"
+          ],
+          "note": "Distinct reported selector; backbone/action patterns unverified.",
+          "locator": "https://huggingface.co/jonpai/mimic-video",
+          "selector": "pretrained_cosmos_bridge",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "bridge-finetuned",
+          "role": "checkpoint",
+          "slot": null,
+          "evidence": [
+            "new:download-script"
+          ],
+          "note": "Distinct reported fine-tuned selector.",
+          "locator": "https://huggingface.co/jonpai/mimic-video",
+          "selector": "finetuned_cosmos_bridge",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "libero-selector",
+          "role": "checkpoint",
+          "slot": null,
+          "evidence": [
+            "new:download-script"
+          ],
+          "note": "Representative LIBERO spatial full selector; other nine not resolved.",
+          "locator": "https://huggingface.co/jonpai/mimic-video",
+          "selector": "libero_spatial_full",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "bridge-stats",
+          "role": "normalization",
+          "slot": null,
+          "evidence": [
+            "new:download-script",
+            "new:data-doc"
+          ],
+          "note": "Named stats file.",
+          "locator": "https://huggingface.co/jonpai/mimic-video",
+          "selector": "dataset_statistics/bridge.json",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "libero-stats",
+          "role": "normalization",
+          "slot": null,
+          "evidence": [
+            "new:download-script",
+            "new:data-doc"
+          ],
+          "note": "Selector-specific stats.",
+          "locator": "https://huggingface.co/jonpai/mimic-video",
+          "selector": "dataset_statistics/libero_spatial_full.json",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "encoder-tokenizer",
+          "role": "encoder",
+          "slot": null,
+          "evidence": [
+            "new:download-script"
+          ],
+          "note": "Shared text encoder/tokenizer directories, exact files unverified.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "cosmos-base",
+          "role": "backbone",
+          "slot": null,
+          "evidence": [
+            "new:model-doc",
+            "review:readme"
+          ],
+          "note": "Architecture/training lineage, not separate mandatory runtime download inferred.",
+          "locator": "https://github.com/nvidia-cosmos/cosmos-predict2",
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "runtime",
+          "role": "runtime",
+          "slot": null,
+          "evidence": [
+            "new:dependencies",
+            "review:readme"
+          ],
+          "note": "Hopper cu126 and Blackwell cu129 setups separately documented.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "config",
+          "role": "configuration",
+          "slot": "configuration:evaluation",
+          "evidence": [
+            "review:readme",
+            "new:model-doc"
+          ],
+          "note": "Effective Hydra/eval settings unresolved.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "simpler-env",
+          "role": "evaluation_environment",
+          "slot": null,
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "SIMPLER-Bridge environment and assets unbound; human-in-loop oracle differs.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "libero-env",
+          "role": "evaluation_environment",
+          "slot": null,
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "LIBERO suite/assets unbound.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "train",
+          "role": "training_data",
+          "slot": "dataset:training",
+          "evidence": [
+            "new:data-doc",
+            "review:readme"
+          ],
+          "note": "Exact split, rights and bytes unknown.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "cosmos-guardrail",
+          "role": "guardrail",
+          "slot": null,
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "Additional access for default-enabled guardrail path.",
+          "locator": "https://huggingface.co/nvidia/Cosmos-Guardrail1",
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "llama-guard",
+          "role": "guardrail",
+          "slot": null,
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "Additional access for default-enabled guardrail; no bypass.",
+          "locator": "https://huggingface.co/meta-llama/Llama-Guard-3-8B",
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        }
+      ],
+      "edges": [
+        {
+          "from": "bridge-pretrained",
+          "to": "bridge-stats",
+          "phase": "inference",
+          "relation": "requires",
+          "evidence": [
+            "new:download-script"
+          ]
+        },
+        {
+          "from": "bridge-pretrained",
+          "to": "encoder-tokenizer",
+          "phase": "inference",
+          "relation": "requires",
+          "evidence": [
+            "new:download-script"
+          ]
+        },
+        {
+          "from": "bridge-pretrained",
+          "to": "cosmos-base",
+          "phase": "training_lineage",
+          "relation": "derived_from",
+          "evidence": [
+            "new:model-doc"
+          ]
+        },
+        {
+          "from": "bridge-finetuned",
+          "to": "bridge-stats",
+          "phase": "inference",
+          "relation": "requires",
+          "evidence": [
+            "new:download-script"
+          ]
+        },
+        {
+          "from": "bridge-finetuned",
+          "to": "encoder-tokenizer",
+          "phase": "inference",
+          "relation": "requires",
+          "evidence": [
+            "new:download-script"
+          ]
+        },
+        {
+          "from": "bridge-finetuned",
+          "to": "cosmos-base",
+          "phase": "training_lineage",
+          "relation": "derived_from",
+          "evidence": [
+            "new:model-doc"
+          ]
+        },
+        {
+          "from": "libero-selector",
+          "to": "libero-stats",
+          "phase": "inference",
+          "relation": "requires",
+          "evidence": [
+            "new:download-script"
+          ]
+        },
+        {
+          "from": "libero-selector",
+          "to": "encoder-tokenizer",
+          "phase": "inference",
+          "relation": "requires",
+          "evidence": [
+            "new:download-script"
+          ]
+        },
+        {
+          "from": "libero-selector",
+          "to": "cosmos-base",
+          "phase": "training_lineage",
+          "relation": "derived_from",
+          "evidence": [
+            "new:model-doc"
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "id": "bridge-pretrained",
+          "target_node": "bridge",
+          "kind": "policy_simulation",
+          "requirements": {
+            "inference": [
+              "code",
+              "bridge-pretrained",
+              "runtime",
+              "config",
+              "cosmos-guardrail",
+              "llama-guard"
+            ],
+            "evaluation": [
+              "simpler-env"
+            ],
+            "training_lineage": [
+              "train",
+              "cosmos-base"
+            ],
+            "conditional": []
+          },
+          "facts": [
+            {
+              "key": "selector",
+              "value": "pretrained_cosmos_bridge",
+              "evidence": [
+                "new:download-script"
+              ]
+            }
+          ],
+          "note": "Default guardrails mandatory in documented assembly.",
+          "decision": "HOLD"
+        },
+        {
+          "id": "bridge-finetuned",
+          "target_node": "bridge",
+          "kind": "policy_simulation",
+          "requirements": {
+            "inference": [
+              "code",
+              "bridge-finetuned",
+              "runtime",
+              "config",
+              "cosmos-guardrail",
+              "llama-guard"
+            ],
+            "evaluation": [
+              "simpler-env"
+            ],
+            "training_lineage": [
+              "train",
+              "cosmos-base"
+            ],
+            "conditional": []
+          },
+          "facts": [
+            {
+              "key": "selector",
+              "value": "finetuned_cosmos_bridge",
+              "evidence": [
+                "new:download-script"
+              ]
+            }
+          ],
+          "note": "Do not collapse into pretrained selector.",
+          "decision": "HOLD"
+        },
+        {
+          "id": "libero-spatial-full",
+          "target_node": "libero",
+          "kind": "policy_simulation",
+          "requirements": {
+            "inference": [
+              "code",
+              "libero-selector",
+              "runtime",
+              "config",
+              "cosmos-guardrail",
+              "llama-guard"
+            ],
+            "evaluation": [
+              "libero-env"
+            ],
+            "training_lineage": [
+              "train",
+              "cosmos-base"
+            ],
+            "conditional": []
+          },
+          "facts": [
+            {
+              "key": "selector",
+              "value": "libero_spatial_full",
+              "evidence": [
+                "new:download-script"
+              ]
+            }
+          ],
+          "note": "Representative only; matched decoder/backbone/stats required.",
+          "decision": "HOLD"
+        }
+      ]
+    },
+    {
+      "candidate_id": "wam:parvulus",
+      "sources": [
+        {
+          "id": "reproducibility",
+          "kind": "git_text",
+          "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/REPRODUCIBILITY.md",
+          "revision": "git:f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "git_blob": "35df16bae42bfda16994d6511e85960402ff48e9",
+          "note": "Author reports sensitivity to MuJoCo rendering versions."
+        },
+        {
+          "id": "environment",
+          "kind": "git_text",
+          "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/environment.yml",
+          "revision": "git:f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "git_blob": "036264bf1b2b4c66b6bf0a7d798c5203888b194b",
+          "note": "Python 3.10.14, MuJoCo 2.3.7, Robosuite 1.4.1, NumPy 1.26.4; some requirements unpinned."
+        },
+        {
+          "id": "text-encoder",
+          "kind": "git_text",
+          "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/src/text_encoder.py",
+          "revision": "git:f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "git_blob": "f31aab3f35098f7f7dc6d7c0a23a60fafff45b9f",
+          "note": "Default T5 model/revision passed to tokenizer and encoder; remote bytes not fetched."
+        },
+        {
+          "id": "action-scale",
+          "kind": "git_text",
+          "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/assets/action_scale.json",
+          "revision": "git:f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "git_blob": "ef437fe67d495e410048ee36300c9781ce5126e3",
+          "note": "Seven-channel action scale and source stats path; not proof matching card bundle."
+        },
+        {
+          "id": "card-index",
+          "kind": "indexed_extract",
+          "url": "https://huggingface.co/aasivas/Parvulus",
+          "revision": null,
+          "git_blob": null,
+          "note": "Search extract names action-only/full/auxiliary files, model alias and config; direct open failed. Not immutable card verification."
+        },
+        {
+          "id": "card-attempt",
+          "kind": "not_retrieved",
+          "url": "https://huggingface.co/aasivas/Parvulus",
+          "revision": null,
+          "git_blob": null,
+          "note": "Direct card retrieval failed; current contents not established."
+        }
+      ],
+      "components": [
+        {
+          "id": "code",
+          "role": "code",
+          "slot": "code:repository",
+          "evidence": [
+            "review:readme",
+            "review:policy"
+          ],
+          "note": "Prior code locator.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "action-only",
+          "role": "checkpoint",
+          "slot": "weights:action-only",
+          "evidence": [
+            "review:card-unavailable",
+            "new:card-index",
+            "new:card-attempt"
+          ],
+          "note": "Indexed listing, exact bytes and rights unresolved.",
+          "locator": null,
+          "selector": "parvulus.safetensors",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "full",
+          "role": "checkpoint",
+          "slot": "weights:full",
+          "evidence": [
+            "new:card-index",
+            "new:card-attempt"
+          ],
+          "note": "Separate reported bundle.",
+          "locator": null,
+          "selector": "parvulus_full.safetensors",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "auxiliary",
+          "role": "component",
+          "slot": "weights:auxiliary",
+          "evidence": [
+            "new:card-index",
+            "review:policy"
+          ],
+          "note": "Training auxiliary component, not default action path.",
+          "locator": null,
+          "selector": "parvulus_auxiliary.safetensors",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "t5",
+          "role": "encoder",
+          "slot": null,
+          "evidence": [
+            "new:text-encoder"
+          ],
+          "note": "Revision requested by inspected code; not verified remote revision/bytes.",
+          "locator": "https://huggingface.co/google-t5/t5-small",
+          "selector": null,
+          "requested_revision": "git:df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+          "license": null
+        },
+        {
+          "id": "scale",
+          "role": "normalization",
+          "slot": null,
+          "evidence": [
+            "new:action-scale",
+            "review:policy"
+          ],
+          "note": "Text inspected, must match selected checkpoint.",
+          "locator": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/assets/action_scale.json",
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "config",
+          "role": "configuration",
+          "slot": "configuration:model-card-config",
+          "evidence": [
+            "review:policy",
+            "new:card-index"
+          ],
+          "note": "Card config not directly recovered; default wrapper only.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "runtime",
+          "role": "runtime",
+          "slot": null,
+          "evidence": [
+            "new:environment",
+            "new:reproducibility"
+          ],
+          "note": "Simulator versions declared, no fully resolved environment.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "libero-env",
+          "role": "evaluation_environment",
+          "slot": null,
+          "evidence": [
+            "review:readme",
+            "new:reproducibility"
+          ],
+          "note": "Exact simulator source and assets unpinned.",
+          "locator": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "train",
+          "role": "training_data",
+          "slot": "dataset:libero",
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "Training corpus reported, release/rights unknown.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        }
+      ],
+      "edges": [
+        {
+          "from": "action-only",
+          "to": "t5",
+          "phase": "inference",
+          "relation": "requires",
+          "evidence": [
+            "new:text-encoder",
+            "review:policy"
+          ]
+        },
+        {
+          "from": "action-only",
+          "to": "scale",
+          "phase": "inference",
+          "relation": "requires",
+          "evidence": [
+            "new:action-scale",
+            "review:policy"
+          ]
+        },
+        {
+          "from": "action-only",
+          "to": "train",
+          "phase": "training_lineage",
+          "relation": "derived_from",
+          "evidence": [
+            "review:readme"
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "id": "action-only-libero",
+          "target_node": "action-inference",
+          "kind": "policy_simulation",
+          "requirements": {
+            "inference": [
+              "code",
+              "action-only",
+              "config",
+              "runtime"
+            ],
+            "evaluation": [
+              "libero-env"
+            ],
+            "training_lineage": [
+              "train"
+            ],
+            "conditional": []
+          },
+          "facts": [
+            {
+              "key": "runtime",
+              "value": "Python 3.10.14, MuJoCo 2.3.7, Robosuite 1.4.1, NumPy 1.26.4; rendering sensitivity author-reported",
+              "evidence": [
+                "new:environment",
+                "new:reproducibility"
+              ]
+            },
+            {
+              "key": "mode",
+              "value": "Default policy.py disables auxiliary decoders; alternative self-rollout unverified",
+              "evidence": [
+                "review:policy"
+              ]
+            },
+            {
+              "key": "conflict",
+              "value": "Pinned Git README reports 400 trials; indexed card reports 6000 and a different score. Release/benchmark correspondence unresolved.",
+              "evidence": [
+                "review:readme",
+                "new:card-index"
+              ]
+            }
+          ],
+          "note": "Boundary candidate; full and auxiliary bundles excluded from default path.",
+          "decision": "HOLD"
+        }
+      ]
+    },
+    {
+      "candidate_id": "wam:unipi",
+      "sources": [
+        {
+          "id": "google-project",
+          "kind": "primary_metadata",
+          "url": "https://research.google/blog/unipi-learning-universal-policies-via-text-guided-video-generation/",
+          "revision": null,
+          "git_blob": null,
+          "note": "Google describes generated goal trajectories and inverse-dynamics conversion; original runnable assets not established."
+        }
+      ],
+      "components": [
+        {
+          "id": "original-code",
+          "role": "code",
+          "slot": "code:original-experiments",
+          "evidence": [
+            "review:project"
+          ],
+          "note": "Most original experimental code reported unavailable.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "original-weights",
+          "role": "checkpoint",
+          "slot": "weights:original",
+          "evidence": [
+            "review:paper"
+          ],
+          "note": "Original trained release unresolved.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "video-planner",
+          "role": "predictor",
+          "slot": null,
+          "evidence": [
+            "new:google-project"
+          ],
+          "note": "Visual trajectory generator; exact weights unknown.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "inverse-dynamics",
+          "role": "action_decoder",
+          "slot": null,
+          "evidence": [
+            "new:google-project"
+          ],
+          "note": "Matching original environment-specific inverse dynamics unknown.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "config",
+          "role": "configuration",
+          "slot": "configuration:original",
+          "evidence": [
+            "review:project"
+          ],
+          "note": "Exact configuration unknown.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "runtime",
+          "role": "runtime",
+          "slot": null,
+          "evidence": [
+            "review:paper"
+          ],
+          "note": "Original runtime unknown.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "eval",
+          "role": "evaluation_environment",
+          "slot": null,
+          "evidence": [
+            "review:paper"
+          ],
+          "note": "Exact evaluation environment unresolved.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "train",
+          "role": "training_data",
+          "slot": "dataset:training-mixture",
+          "evidence": [
+            "review:paper"
+          ],
+          "note": "Original training mixture unknown.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        }
+      ],
+      "edges": [
+        {
+          "from": "original-weights",
+          "to": "video-planner",
+          "phase": "inference",
+          "relation": "requires",
+          "evidence": [
+            "new:google-project"
+          ]
+        },
+        {
+          "from": "video-planner",
+          "to": "inverse-dynamics",
+          "phase": "inference",
+          "relation": "requires",
+          "evidence": [
+            "new:google-project"
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "id": "original-method",
+          "target_node": "original-method",
+          "kind": "method_documentary",
+          "requirements": {
+            "inference": [
+              "original-code",
+              "original-weights",
+              "config",
+              "runtime"
+            ],
+            "evaluation": [
+              "eval"
+            ],
+            "training_lineage": [
+              "train"
+            ],
+            "conditional": []
+          },
+          "facts": [
+            {
+              "key": "architecture",
+              "value": "Generated visual trajectory followed by inverse-dynamics conversion",
+              "evidence": [
+                "new:google-project"
+              ]
+            }
+          ],
+          "note": "AVDC remains related-only, not an automatic substitute.",
+          "decision": "HOLD"
+        }
+      ]
+    },
+    {
+      "candidate_id": "wam:vpp",
+      "sources": [
+        {
+          "id": "requirements",
+          "kind": "git_text",
+          "url": "https://github.com/roboterax/video-prediction-policy/blob/75cf37ad0f537627e1a3aa9a04bab70324ec27ff/requirements.txt",
+          "revision": "git:75cf37ad0f537627e1a3aa9a04bab70324ec27ff",
+          "git_blob": "61c22ea03b93b9098253456a60c8383858adada8",
+          "note": "Selected package versions explicit; some dependencies unpinned."
+        },
+        {
+          "id": "calvin-config",
+          "kind": "git_text",
+          "url": "https://github.com/roboterax/video-prediction-policy/blob/75cf37ad0f537627e1a3aa9a04bab70324ec27ff/policy_conf/VPP_Calvinabc_train.yaml",
+          "revision": "git:75cf37ad0f537627e1a3aa9a04bab70324ec27ff",
+          "git_blob": "254a6031066e636b6f3dc5c78353cc76f1c09494",
+          "note": "Training template names CALVIN ABC-D, ten-action chunks and DDIM; local paths do not bind released checkpoint."
+        },
+        {
+          "id": "clip-card",
+          "kind": "primary_metadata",
+          "url": "https://huggingface.co/openai/clip-vit-base-patch32",
+          "revision": null,
+          "git_blob": null,
+          "note": "Official model card identifies ViT-B/32; exact selected version and artifact terms not established."
+        },
+        {
+          "id": "video-card",
+          "kind": "not_retrieved",
+          "url": "https://huggingface.co/yjguo/svd-robot-calvin-ft",
+          "revision": null,
+          "git_blob": null,
+          "note": "Direct retrieval failed."
+        },
+        {
+          "id": "action-card",
+          "kind": "not_retrieved",
+          "url": "https://huggingface.co/yjguo/dp-calvin",
+          "revision": null,
+          "git_blob": null,
+          "note": "Direct retrieval failed."
+        }
+      ],
+      "components": [
+        {
+          "id": "code",
+          "role": "code",
+          "slot": "code:repository",
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "Prior pinned repository, archive not verified.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "calvin-video",
+          "role": "predictor",
+          "slot": "weights:svd-robot-calvin",
+          "evidence": [
+            "review:readme",
+            "new:video-card"
+          ],
+          "note": "CALVIN-specific video checkpoint.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "calvin-action",
+          "role": "action_decoder",
+          "slot": "weights:dp-calvin",
+          "evidence": [
+            "review:readme",
+            "new:action-card"
+          ],
+          "note": "CALVIN action checkpoint.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "general-video",
+          "role": "predictor",
+          "slot": "weights:svd-robot",
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "General predictor, not CALVIN substitute.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "clip",
+          "role": "encoder",
+          "slot": null,
+          "evidence": [
+            "review:readme",
+            "new:clip-card"
+          ],
+          "note": "Frozen conditioning encoder reported; exact weights and tokenizer unknown.",
+          "locator": "https://huggingface.co/openai/clip-vit-base-patch32",
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "config",
+          "role": "configuration",
+          "slot": "configuration:repository-configs",
+          "evidence": [
+            "new:calvin-config",
+            "review:readme"
+          ],
+          "note": "Training template, not effective evaluation settings.",
+          "locator": null,
+          "selector": "policy_conf/VPP_Calvinabc_train.yaml",
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "runtime",
+          "role": "runtime",
+          "slot": null,
+          "evidence": [
+            "new:requirements",
+            "review:readme"
+          ],
+          "note": "Python 3.10; partly pinned requirements, not resolved environment.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "calvin-env",
+          "role": "evaluation_environment",
+          "slot": null,
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "Exact commit and simulator assets unresolved.",
+          "locator": "https://github.com/mees/calvin",
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "calvin-data",
+          "role": "evaluation_data",
+          "slot": null,
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "CALVIN ABC-D evaluation inputs and split unpinned.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "prediction-samples",
+          "role": "evaluation_data",
+          "slot": null,
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "Video examples, not policy benchmark.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "train",
+          "role": "training_data",
+          "slot": "dataset:training-mixture",
+          "evidence": [
+            "review:readme"
+          ],
+          "note": "Original mixture unresolved.",
+          "locator": null,
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        },
+        {
+          "id": "latent-features",
+          "role": "training_data",
+          "slot": null,
+          "evidence": [
+            "review:readme",
+            "review:latent-card"
+          ],
+          "note": "Reported pre-extracted feature dataset; not raw training data or inference prerequisite.",
+          "locator": "https://huggingface.co/datasets/yjguo/vpp_svd_latent",
+          "selector": null,
+          "requested_revision": null,
+          "license": null
+        }
+      ],
+      "edges": [
+        {
+          "from": "calvin-action",
+          "to": "calvin-video",
+          "phase": "inference",
+          "relation": "conditioned_action_path",
+          "evidence": [
+            "review:readme"
+          ]
+        },
+        {
+          "from": "calvin-video",
+          "to": "clip",
+          "phase": "inference",
+          "relation": "requires",
+          "evidence": [
+            "review:readme"
+          ]
+        },
+        {
+          "from": "general-video",
+          "to": "clip",
+          "phase": "inference",
+          "relation": "requires",
+          "evidence": [
+            "review:readme"
+          ]
+        },
+        {
+          "from": "calvin-video",
+          "to": "train",
+          "phase": "training_lineage",
+          "relation": "derived_from",
+          "evidence": [
+            "review:readme"
+          ]
+        }
+      ],
+      "profiles": [
+        {
+          "id": "calvin-assembly",
+          "target_node": "calvin-assembly",
+          "kind": "policy_simulation",
+          "requirements": {
+            "inference": [
+              "code",
+              "calvin-action",
+              "config",
+              "runtime"
+            ],
+            "evaluation": [
+              "calvin-env",
+              "calvin-data"
+            ],
+            "training_lineage": [
+              "train",
+              "latent-features"
+            ],
+            "conditional": []
+          },
+          "facts": [
+            {
+              "key": "runtime",
+              "value": "Python 3.10; requirements torch 2.0.1, diffusers 0.28.0, transformers 4.47.0; CALVIN compatibility warning",
+              "evidence": [
+                "new:requirements",
+                "review:readme"
+              ]
+            },
+            {
+              "key": "template",
+              "value": "10 action chunk in training template; not verified evaluation",
+              "evidence": [
+                "new:calvin-config"
+              ]
+            }
+          ],
+          "note": "Match video/action/CLIP.",
+          "decision": "HOLD"
+        },
+        {
+          "id": "general-prediction",
+          "target_node": "svd-robot",
+          "kind": "world_prediction",
+          "requirements": {
+            "inference": [
+              "code",
+              "general-video",
+              "config",
+              "runtime"
+            ],
+            "evaluation": [
+              "prediction-samples"
+            ],
+            "training_lineage": [
+              "train",
+              "latent-features"
+            ],
+            "conditional": []
+          },
+          "facts": [
+            {
+              "key": "scope",
+              "value": "Video prediction only",
+              "evidence": [
+                "review:readme"
+              ]
+            }
+          ],
+          "note": "No policy success equivalence.",
+          "decision": "HOLD"
+        }
+      ]
+    }
+  ]
+}
