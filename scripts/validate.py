@@ -67,3 +67,6 @@ print(f'PASS {host}: {len(seen)} owned pages, unique canonical/title/description
 
 import subprocess
 subprocess.run([sys.executable, '-X', 'utf8', str(root/'contracts/model_ref_conformance.py')], check=True)
+
+# Separate synthetic revision content proof; frozen snapshot contract remains unchanged.
+subprocess.run([sys.executable, '-X', 'utf8', str(root/'contracts/revision_proof_conformance.py')], check=True)
