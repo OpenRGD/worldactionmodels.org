@@ -11,6 +11,8 @@ for(const [cmd,...args] of candidates){
  const check=spawnSync(cmd,[...args,'-X','utf8','scripts/validate.py'],{cwd,stdio:'inherit'});
  if(check.error || check.status!==0)process.exit(check.status || 1);
  const audit=spawnSync(cmd,[...args,'-X','utf8','scripts/test_candidate_audit.py'],{cwd,stdio:'inherit'});
- process.exit(audit.error?1:(audit.status??1));
+ if(audit.error || audit.status!==0)process.exit(audit.status || 1);
+ const identity=spawnSync(cmd,[...args,'-X','utf8','scripts/test_identity_lab.py'],{cwd,stdio:'inherit'});
+ process.exit(identity.error?1:(identity.status??1));
 }
 throw new Error('Python 3.9+ required');
