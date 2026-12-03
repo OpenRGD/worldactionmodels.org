@@ -538,7 +538,7 @@
             "review:head",
             "new:posttrain"
           ],
-          "note": "Previously listed GR1-specific 2B directory; exact bytes unknown.",
+          "note": "Reported GR1-specific 2B directory; exact tree, bytes and per-directory terms unknown.",
           "locator": "https://huggingface.co/nvidia/DreamDojo",
           "selector": "2B_GR1_post-train",
           "requested_revision": null,
@@ -1984,10 +1984,10 @@
           ]
         },
         {
-          "from": "video-planner",
-          "to": "inverse-dynamics",
+          "from": "inverse-dynamics",
+          "to": "video-planner",
           "phase": "inference",
-          "relation": "requires",
+          "relation": "conditioned_action_path",
           "evidence": [
             "new:google-project"
           ]
@@ -2003,7 +2003,8 @@
               "original-code",
               "original-weights",
               "config",
-              "runtime"
+              "runtime",
+              "inverse-dynamics"
             ],
             "evaluation": [
               "eval"
@@ -2069,6 +2070,14 @@
           "revision": null,
           "git_blob": null,
           "note": "Direct retrieval failed."
+        },
+        {
+          "id": "prediction-config",
+          "kind": "git_text",
+          "url": "https://github.com/roboterax/video-prediction-policy/blob/75cf37ad0f537627e1a3aa9a04bab70324ec27ff/video_conf/val_svd.yaml",
+          "revision": "git:75cf37ad0f537627e1a3aa9a04bab70324ec27ff",
+          "git_blob": "f101a225f6b31de9d50476a0dcc43a224ef57fe5",
+          "note": "Dedicated video prediction template with model paths blank and sample settings; separate from CALVIN training template."
         }
       ],
       "components": [
@@ -2233,6 +2242,20 @@
           "selector": null,
           "requested_revision": null,
           "license": null
+        },
+        {
+          "id": "prediction-config",
+          "role": "configuration",
+          "slot": null,
+          "evidence": [
+            "new:prediction-config",
+            "review:readme"
+          ],
+          "note": "Separate validation template, effective overrides and checkpoint pairing unverified.",
+          "locator": "https://github.com/roboterax/video-prediction-policy/blob/75cf37ad0f537627e1a3aa9a04bab70324ec27ff/video_conf/val_svd.yaml",
+          "selector": null,
+          "requested_revision": null,
+          "license": null
         }
       ],
       "edges": [
@@ -2323,7 +2346,7 @@
             "inference": [
               "code",
               "general-video",
-              "config",
+              "prediction-config",
               "runtime"
             ],
             "evaluation": [
@@ -2341,6 +2364,13 @@
               "value": "Video prediction only",
               "evidence": [
                 "review:readme"
+              ]
+            },
+            {
+              "key": "config",
+              "value": "Dedicated validation template, not CALVIN training config.",
+              "evidence": [
+                "new:prediction-config"
               ]
             }
           ],

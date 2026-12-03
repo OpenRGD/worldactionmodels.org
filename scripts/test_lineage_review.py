@@ -29,7 +29,7 @@ class LineageTests(unittest.TestCase):
     def test_exact_counts_and_no_authority(self):
         a=self.report()
         self.assertEqual(a,self.report())
-        self.assertEqual(a["counts"],{"families":7,"profiles":15,"components":90,"edges":30,"new_sources":30,"ready":0,"admitted":0})
+        self.assertEqual(a["counts"],{"families":7,"profiles":15,"components":91,"edges":30,"new_sources":31,"ready":0,"admitted":0})
         self.assertFalse(a["execution_authority"])
         self.assertFalse(a["real_artifact_bytes_verified"])
         self.assertTrue(all(not p["ready"] and p["decision"]=="HOLD" for f in a["families"] for p in f["profiles"]))
@@ -109,6 +109,31 @@ class LineageTests(unittest.TestCase):
         self.reject(fn,"LICENSE_SCOPE")
     def test_no_byte_digest(self):
         self.reject(lambda d:self.component(d,"parvulus","t5").update(binary_sha256="sha256:"+"a"*64),"COMPONENT_SHAPE")
+    def test_prediction_config_distinct(self):
+        p=self.result("vpp","general-prediction")
+        self.assertIn("prediction-config",p["closure"]["inference"])
+        self.assertNotIn("config",p["closure"]["inference"])
+    def test_missing_default_guardrail_denied(self):
+        self.reject(lambda d:self.profile(d,"mimic-video","bridge-pretrained")["requirements"]["inference"].remove("llama-guard"),"DEFAULT_GUARDRAILS_REQUIRED")
+    def test_wrong_variant_runtime_denied(self):
+        self.reject(lambda d:self.profile(d,"cosmos-policy","libero-predict2")["requirements"]["inference"].append("robocasa-runtime"),"VARIANT_DEPENDENCY")
+    def test_general_checkpoint_not_calvin(self):
+        self.reject(lambda d:self.profile(d,"vpp","calvin-assembly")["requirements"]["inference"].append("general-video"),"VARIANT_DEPENDENCY")
+    def test_conditional_planner_derived_without_activation(self):
+        d=copy.deepcopy(self.d)
+        self.profile(d,"cosmos-policy","aloha-planning")["requirements"]["conditional"]=[]
+        f=next(x for x in self.report(d)["families"] if x["candidate_id"]=="wam:cosmos-policy")
+        p=next(x for x in f["profiles"] if x["profile_id"]=="aloha-planning")
+        self.assertIn("planner",p["closure"]["conditional"])
+        self.assertNotIn("planner",p["closure"]["inference"])
+        self.assertFalse(p["execution_authority"])
+    def test_component_gaps_derived(self):
+        p=self.result("parvulus","action-only-libero")
+        g=next(x for x in p["component_gaps"] if x["component_id"]=="t5")
+        self.assertIn("PUBLISHER_REQUESTED_REVISION_NOT_RETRIEVED",g["issues"])
+        self.assertIn("RIGHTS_NOT_REVIEWED",g["issues"])
+        u=self.result("unipi","original-method")
+        self.assertIn("PUBLISHER_REPORTS_UNAVAILABLE",next(x for x in u["component_gaps"] if x["component_id"]=="original-code")["issues"])
     def test_public_boundary(self):
         self.assertFalse(any(f.name=="lineage.json" for f in (ROOT/"dist").rglob("*")))
         self.assertEqual(json.loads((ROOT/"dist/registry.json").read_bytes()),json.loads(self.seed))

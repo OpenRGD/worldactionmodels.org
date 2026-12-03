@@ -115,6 +115,8 @@ def validate(raw,review_raw,audit_raw,identity_raw,seed_raw):
             # Derive training ancestry from selected runtime nodes, never the reverse.
             lineage=walk(phases["inference"]+phases["training_lineage"],"training_lineage")
             phases["training_lineage"]=sorted(set(lineage)-set(phases["inference"]))
+            conditional=walk(phases["inference"]+phases["conditional"],"conditional")
+            phases["conditional"]=sorted(set(conditional)-set(phases["inference"]))
             need(bool(phases["inference"]),"EMPTY_INFERENCE")
             runtime_roles={comps[x]["role"] for x in phases["inference"]}
             need(not runtime_roles & {"training_data","evaluation_data","evaluation_environment"},"PHASE_ROLE")
@@ -126,6 +128,21 @@ def validate(raw,review_raw,audit_raw,identity_raw,seed_raw):
             if pr["kind"] in {"policy_simulation","world_prediction"}:
                 roles={comps[x]["role"] for x in phases["evaluation"]}
                 need(bool(roles) and roles<={"evaluation_environment","evaluation_data"} and ("evaluation_environment" in roles or pr["kind"]=="world_prediction"),"EVALUATION_REQUIREMENTS")
+            # Reviewed assembly-specific distinctions; fail closed on accidental substitutions.
+            if mid=="wam:vpp" and pr["id"]=="calvin-assembly":
+                need({"calvin-action","calvin-video","clip","config"}<=set(phases["inference"]) and not {"general-video","prediction-config"}&set(phases["inference"]),"VARIANT_DEPENDENCY")
+            if mid=="wam:vpp" and pr["id"]=="general-prediction":
+                need({"general-video","clip","prediction-config"}<=set(phases["inference"]) and not {"calvin-action","calvin-video","config"}&set(phases["inference"]),"VARIANT_DEPENDENCY")
+            if mid=="wam:cosmos-policy" and pr["id"] in {"libero-predict2","robocasa-predict2"}:
+                correct="libero" if pr["id"]=="libero-predict2" else "robocasa"
+                wrong="robocasa" if correct=="libero" else "libero"
+                need({correct,correct+"-config",correct+"-runtime"}<=set(phases["inference"]) and not any(x.startswith(wrong) for x in phases["inference"]),"VARIANT_DEPENDENCY")
+            if mid=="wam:mimic-video":
+                need({"cosmos-guardrail","llama-guard"}<=set(phases["inference"]),"DEFAULT_GUARDRAILS_REQUIRED")
+                variants={"bridge-pretrained","bridge-finetuned","libero-selector"}
+                need(len(variants&set(phases["inference"]))==1 and "collection" not in phases["inference"],"VARIANT_DEPENDENCY")
+            if mid=="wam:parvulus" and pr["id"]=="action-only-libero":
+                need({"action-only","t5","scale"}<=set(phases["inference"]) and not {"full","auxiliary"}&set(phases["inference"]),"VARIANT_DEPENDENCY")
             need(type(pr["facts"]) is list and 0<len(pr["facts"])<=16,"FACTS")
             fact_keys=set()
             for fact in pr["facts"]:
@@ -133,10 +150,28 @@ def validate(raw,review_raw,audit_raw,identity_raw,seed_raw):
                 evidence(fact["evidence"])
                 fact_keys.add(fact["key"])
             selected.update(x for values in phases.values() for x in values)
-            reports.append({"profile_id":pr["id"],"target_node":pr["target_node"],"kind":pr["kind"],"closure":phases,"decision":"HOLD","ready":False,"blockers":list(GATES),"execution_authority":False})
+            # Local gap inventory derived from referenced observations, never a rights grant.
+            gaps=[]
+            for phase in PHASES:
+                for component_id in phases[phase]:
+                    c=comps[component_id]
+                    slot=slots.get(c["slot"])
+                    locator=slot["locator"] if slot is not None else c["locator"]
+                    license_decl=slot["license"] if slot is not None else c["license"]
+                    issues=["EXACT_ASSET_BYTES_UNVERIFIED","RIGHTS_NOT_REVIEWED"]
+                    if locator is None: issues.append("EXACT_ASSET_LOCATOR_UNRESOLVED")
+                    if license_decl is None: issues.append("LICENSE_DECLARATION_UNKNOWN")
+                    if slot is not None and slot["observation"]=="reported_unavailable": issues.append("PUBLISHER_REPORTS_UNAVAILABLE")
+                    if slot is not None and slot["observation"]=="unknown": issues.append("PRIOR_ARTIFACT_OBSERVATION_UNKNOWN")
+                    if c["requested_revision"] is not None: issues.append("PUBLISHER_REQUESTED_REVISION_NOT_RETRIEVED")
+                    if c["selector"] is not None: issues.append("SELECTOR_NOT_RESOLVED_FILE_MANIFEST")
+                    gaps.append({"phase":phase,"component_id":component_id,"role":c["role"],"issues":issues})
+            scoped={"hosted_documentary":"HOSTED_SERVICE_NOT_LOCAL_REPRODUCTION","method_documentary":"ORIGINAL_IMPLEMENTATION_INCOMPLETE","posttraining_documentary":"TRAINING_OR_ADAPTATION_NOT_EVALUATION","physical_documentary":"PHYSICAL_EXECUTION_OUT_OF_SCOPE","world_prediction":"WORLD_PREDICTION_NOT_POLICY_EVIDENCE"}
+            blockers=list(GATES)+([scoped[pr["kind"]]] if pr["kind"] in scoped else [])
+            reports.append({"profile_id":pr["id"],"target_node":pr["target_node"],"kind":pr["kind"],"closure":phases,"component_gaps":gaps,"decision":"HOLD","ready":False,"blockers":blockers,"execution_authority":False})
         referenced={comps[x]["slot"] for x in selected if comps[x]["slot"] is not None}
         results.append({"candidate_id":mid,"profiles":sorted(reports,key=lambda x:x["profile_id"]),"unselected_review_slots":sorted(set(slots)-referenced),"unselected_components":sorted(set(comps)-selected),"decision":"HOLD"})
-        for key,value in (("families",1),("profiles",len(reports)),("components",len(comps)),("edges",len(edges)),("new_sources",len(f["sources"])): counts[key]+=value
+        for key,value in (("families",1),("profiles",len(reports)),("components",len(comps)),("edges",len(edges)),("new_sources",len(f["sources"]))): counts[key]+=value
     need(seen==set(old),"COVERAGE")
     return {"profile":"wam-knowledge-lineage-local-report-v1","lineage_sha256":hashlib.sha256(raw).hexdigest(),"counts":counts,"families":sorted(results,key=lambda x:x["candidate_id"]),"real_artifact_bytes_verified":False,"live_writes":0,"publication_authority":False,"execution_authority":False}
 
