@@ -109,6 +109,15 @@
           "revision": null,
           "git_blob": null,
           "note": "Card not retrieved."
+        },
+        {
+          "id": "predict25-prior",
+          "kind": "project",
+          "url": "https://nvidia-cosmos.github.io/cosmos-cookbook/recipes/post_training/predict2/cosmos_policy/post_training.html",
+          "observation": "prior_review_only",
+          "revision": null,
+          "git_blob": null,
+          "note": "Prior identity graph records Predict2.5 recipe; not refreshed in 003A."
         }
       ],
       "node_reviews": [
@@ -156,7 +165,7 @@
           ],
           "decision": "hold_unresolved",
           "evidence": [
-            "paper"
+            "predict25-prior"
           ],
           "note": "Prior recipe observation not refreshed here; lineage review pending."
         }
@@ -1103,6 +1112,15 @@
           "revision": "git:f4aaecaf34d9da395494d40ffce9439f3cff8124",
           "git_blob": "051bb91a12237ebe58aa15611d9c1ee801850ab5",
           "note": "Static inspection: video/self/change decoder switches false in constructor; predict_chunk calls predict_action_chunk; no execution."
+        },
+        {
+          "id": "backend-prior",
+          "kind": "project",
+          "url": "https://github.com/aasivas/Parvulus",
+          "observation": "prior_review_only",
+          "revision": null,
+          "git_blob": null,
+          "note": "Prior identity graph records alternative backend configurations; only Python default policy code refreshed."
         }
       ],
       "node_reviews": [
@@ -1169,6 +1187,7 @@
           ],
           "decision": "retain_configuration",
           "evidence": [
+            "backend-prior",
             "readme",
             "policy"
           ],
@@ -1557,6 +1576,15 @@
           "revision": null,
           "git_blob": null,
           "note": "Card not retrieved."
+        },
+        {
+          "id": "successor-prior",
+          "kind": "paper",
+          "url": "https://arxiv.org/abs/2610.10270",
+          "observation": "prior_review_only",
+          "revision": null,
+          "git_blob": null,
+          "note": "Prior identity graph records VPP2 as related-only; source not refreshed in 003A."
         }
       ],
       "node_reviews": [
@@ -1611,7 +1639,7 @@
           ],
           "decision": "related_only",
           "evidence": [
-            "paper"
+            "successor-prior"
           ],
           "note": "Carry forward prior related-only classification; successor source not re-audited in this increment."
         }

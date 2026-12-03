@@ -11,7 +11,7 @@ BASELINE={"commit":"0381bdae8f2f0e0b0ec0b6c69a7c86cd74f0ec05","audit_blob":"2ba5
 KEY=re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 HEX=re.compile(r"[0-9a-f]{40}\Z")
 SOURCE_KINDS={"paper","paper_table","project","code_text","license_text","model_card","dataset_card","artifact_listing"}
-OBS={"git_text_read","version_metadata_read","mutable_metadata_read","head_link_observed","not_retrieved"}
+OBS={"git_text_read","version_metadata_read","mutable_metadata_read","head_link_observed","not_retrieved","prior_review_only"}
 DECISIONS={"member_candidate":{"retain_candidate","hold_unresolved"},"checkpoint_candidate":{"retain_checkpoint_candidate","hold_unresolved"},"component":{"retain_component","hold_unresolved"},"configuration":{"retain_configuration","hold_unresolved"},"evaluation_context":{"retain_context","hold_unresolved"},"inference_mode":{"retain_mode","hold_unresolved"},"unresolved_variant":{"hold_unresolved"},"related_work":{"related_only"}}
 ART_OBS={"git_text_read","metadata_observed","listing_observed","reported_locator","reported_unavailable","related_only","unknown"}
 
@@ -69,6 +69,8 @@ def verify(raw,audit_raw,identity_raw,seed_raw):
                 need(s["kind"]=="paper" and s["git_blob"] is None and type(s["revision"]) is str and re.fullmatch(r"arxiv:\d{4}\.\d{5}v[1-9]\d*",s["revision"]) and s["url"]=="https://arxiv.org/abs/"+s["revision"][6:],"PAPER_VERSION_PIN")
             else:
                 need(s["git_blob"] is None and s["revision"] is None,"UNVERIFIED_PIN")
+            if ob=="prior_review_only":
+                need(s["url"] in {n["source"]["url"] for n in ids[mid]["nodes"]},"PRIOR_SOURCE_BOUNDARY")
             sources[s["id"]]=s
         def evidence(e):
             need(type(e) is list and 0<len(e)<=16 and all(type(x) is str and x in sources for x in e) and len(set(e))==len(e),"EVIDENCE_REF")
@@ -103,6 +105,14 @@ def verify(raw,audit_raw,identity_raw,seed_raw):
             need(pair not in all_slots,"ARTIFACT_DUPLICATE")
             all_slots.add(pair)
             ev=evidence(a["evidence"])
+            if a["observation"]=="git_text_read":
+                need(any(s["observation"]=="git_text_read" for s in ev),"OBSERVATION_EVIDENCE")
+            elif a["observation"]=="metadata_observed":
+                need(any(s["observation"]=="mutable_metadata_read" and s["url"]==a["locator"] for s in ev),"OBSERVATION_EVIDENCE")
+            elif a["observation"]=="listing_observed":
+                need(any(s["observation"]=="head_link_observed" and s["url"]==str(a["locator"])+"/tree/main" for s in ev),"OBSERVATION_EVIDENCE")
+            elif a["observation"] in {"reported_locator","reported_unavailable","related_only"}:
+                need(any(s["observation"] in {"git_text_read","mutable_metadata_read","version_metadata_read"} for s in ev),"OBSERVATION_EVIDENCE")
             if a["baseline_slot"]:
                 need(pair in slots and a["node_key"] is None,"ARTIFACT_BASELINE")
                 old_seen.add(pair)

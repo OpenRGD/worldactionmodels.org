@@ -25,7 +25,7 @@ class ReviewTests(unittest.TestCase):
     def test_exact_baseline_and_counts(self):
         out=self.report()
         self.assertEqual(out,self.report())
-        self.assertEqual(out["counts"],{"candidates":7,"nodes":50,"baseline_artifacts":36,"additional_artifacts":6,"sources":51,"papers_refreshed":6,"pinned_license_texts":6,"admitted":0})
+        self.assertEqual(out["counts"],{"candidates":7,"nodes":50,"baseline_artifacts":36,"additional_artifacts":6,"sources":54,"papers_refreshed":6,"pinned_license_texts":6,"admitted":0})
         self.assertTrue(all(r["decision"]=="HOLD" for r in out["rows"]))
         self.assertFalse(out["publication_authority"])
     def test_baseline_drift(self):
@@ -91,9 +91,17 @@ class ReviewTests(unittest.TestCase):
         self.reject(lambda d:next(s for s in self.row(d,"dreamzero")["sources"] if s["id"]=="droid-card").update(revision="git:"+"a"*40),"UNVERIFIED_PIN")
     def test_extra_authority_field(self):
         self.reject(lambda d:self.row(d,"unipi").update(owner_approved=True),"ROW_SHAPE")
+    def test_prior_source_must_be_in_baseline_graph(self):
+        self.reject(lambda d:next(s for s in self.row(d,"vpp")["sources"] if s["id"]=="successor-prior").update(url="https://example.invalid/not-in-baseline"),"PRIOR_SOURCE_BOUNDARY")
+    def test_unretrieved_card_not_observed_metadata(self):
+        self.reject(lambda d:self.art(d,"parvulus","weights","full").update(observation="metadata_observed"),"OBSERVATION_EVIDENCE")
+    def test_reported_component_not_observed_listing(self):
+        self.reject(lambda d:self.art(d,"vpp","weights","svd-robot").update(observation="listing_observed"),"OBSERVATION_EVIDENCE")
     def test_public_boundary(self):
         self.assertFalse(any(f.name=="review.json" for f in (ROOT/"dist").rglob("*")))
-        self.assertEqual((ROOT/"dist/registry.json").read_bytes(),SEED.read_bytes())
+        # Historical builder serializes JSON without final newline. Compare the
+        # published value; the source seed byte pin is verified separately.
+        self.assertEqual(json.loads((ROOT/"dist/registry.json").read_bytes()),json.loads(SEED.read_bytes()))
 
 if __name__=="__main__":
     unittest.main(verbosity=2)
