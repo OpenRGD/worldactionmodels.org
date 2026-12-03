@@ -73,3 +73,6 @@ subprocess.run([sys.executable, '-X', 'utf8', str(root/'contracts/revision_proof
 
 # Independent runtime parity for the public fixed golden vectors.
 subprocess.run(['node', str(root/'contracts/revision-proof-golden.mjs')], check=True)
+
+# Separate local synthetic disclosure candidate.
+subprocess.run([sys.executable, '-X', 'utf8', str(root/'contracts/disclosure_conformance.py')], check=True)
