@@ -64,3 +64,6 @@ require('affiliated model must be disclosed' in (dist/'methodology/index.html').
 require((root/'contracts/model-ref.schema.json').is_file(),'Missing owner schema')
 require(not (root/'contracts/run-evidence.schema.json').exists(),'Foreign owner schema')
 print(f'PASS {host}: {len(seen)} owned pages, unique canonical/title/description/body, valid internal links, 2 peer references, noindex, standalone build, role boundaries.')
+
+import subprocess
+subprocess.run([sys.executable, '-X', 'utf8', str(root/'contracts/model_ref_conformance.py')], check=True)
