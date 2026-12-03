@@ -209,10 +209,61 @@ class ProofTests(unittest.TestCase):
         b["snapshot"]["registry_revision"]=snapshot_digest(b["snapshot"]["members"])
         c["expected_ref"]["registry_revision"]=b["snapshot"]["registry_revision"]
         self.fail_code("SYNTHETIC_MODEL_REQUIRED",lambda:verify(raw(c["expected_ref"]),raw_digest(raw(b)),raw(b)))
+    def test_long_integer_lexeme(self):
+        c=CASES[0]
+        b=raw(c["bundle"]).replace(b'"revision":1',b'"revision":'+b'9'*12000,1)
+        self.fail_code("EXPORT_INVALID",lambda:verify(raw(c["expected_ref"]),raw_digest(b),b))
+    def test_malformed_snapshot_object(self):
+        self.mutate("SNAPSHOT_INVALID",lambda b:b.update(snapshot=[]))
+    def test_snapshot_member_limit(self):
+        self.mutate("SNAPSHOT_INVALID",lambda b:b["snapshot"].update(members=[b["snapshot"]["members"][0]]*4097))
+    def test_snapshot_member_shape(self):
+        self.mutate("SNAPSHOT_INVALID",lambda b:b["snapshot"]["members"][0].update(revision_digest={"untrusted":"nested"}))
+    def test_snapshot_member_tamper(self):
+        self.mutate("SNAPSHOT_DIGEST_MISMATCH",lambda b:b["snapshot"]["members"][0].update(revision_digest="sha256:"+"d"*64))
+    def test_recomputed_revision_not_in_snapshot(self):
+        def fn(b):
+            b["revision"]["source_locator"]="new location"
+            b["revision"]["revision_digest"]=revision_digest(b["revision"])
+        self.mutate("REVISION_REFERENCE_MISMATCH",fn)
+    def test_source_revision_is_committed(self):
+        self.mutate("ASSERTION_DIGEST_MISMATCH",lambda b:b["assertions"][0].update(source_revision="git:"+"a"*40))
+    def test_configuration_slot(self):
+        c=changed()
+        b=c["bundle"]
+        a=copy.deepcopy(b["assertions"][0])
+        a.update(artifact_kind="configuration",artifact_key="runtime-config",catalog_dataset_id=None)
+        b["assertions"].append(a)
+        reseal(c)
+        c["expected_ref"]["registry_revision"]=b["snapshot"]["registry_revision"]
+        result=verify(raw(c["expected_ref"]),raw_digest(raw(b)),raw(b),next(x["artifact_ref"] for x in b["assertions"] if x["artifact_kind"]=="configuration"))
+        self.assertEqual(result["requested_assertion"]["artifact_kind"],"configuration")
+        self.assertFalse(result["execution_authority"])
+    def test_maximum_assertion_set(self):
+        c=changed()
+        b=c["bundle"]
+        a=b["assertions"][0]
+        b["assertions"]=[dict(a,artifact_key="slot-"+str(i)) for i in range(MAX_ARTIFACTS)]
+        reseal(c)
+        c["expected_ref"]["registry_revision"]=b["snapshot"]["registry_revision"]
+        o=verify(raw(c["expected_ref"]),raw_digest(raw(b)),raw(b))
+        self.assertEqual(len(o["artifact_assertions"]),MAX_ARTIFACTS)
+    def test_assertion_set_over_limit(self):
+        self.mutate("ASSERTION_SET_INVALID",lambda b:b.update(assertions=[b["assertions"][0]]*(MAX_ARTIFACTS+1)))
+    def test_revision_ref_set_over_limit(self):
+        self.mutate("REVISION_INVALID",lambda b:b["revision"].update(artifact_refs=["sha256:"+format(i,"064x") for i in range(MAX_ARTIFACTS+1)]))
+    def test_empty_manifest_with_extra(self):
+        c=changed(2)
+        b=c["bundle"]
+        a=copy.deepcopy(CASES[0]["bundle"]["assertions"][0])
+        a["model_id"]=b["revision"]["model_id"]
+        a["artifact_ref"]=assertion_digest(a)
+        b["assertions"]=[a]
+        self.fail_code("ASSERTION_SET_MISMATCH",lambda:verify(raw(c["expected_ref"]),raw_digest(raw(b)),raw(b)))
     def test_no_audit_vectors_in_dist(self):
         dist=HERE.parent/"dist"
         self.assertTrue(dist.is_dir())
-        self.assertFalse(any(f.name in {"revision-proof-vectors.json","revision_content_proof.py"} for f in dist.rglob("*")))
+        self.assertFalse(any(f.name in {"revision-proof-vectors.json","revision_content_proof.py","revision-proof-golden.mjs"} for f in dist.rglob("*")))
 
 if __name__=="__main__":
     unittest.main(verbosity=2)

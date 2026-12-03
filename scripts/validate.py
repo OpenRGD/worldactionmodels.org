@@ -70,3 +70,6 @@ subprocess.run([sys.executable, '-X', 'utf8', str(root/'contracts/model_ref_conf
 
 # Separate synthetic revision content proof; frozen snapshot contract remains unchanged.
 subprocess.run([sys.executable, '-X', 'utf8', str(root/'contracts/revision_proof_conformance.py')], check=True)
+
+# Independent runtime parity for the public fixed golden vectors.
+subprocess.run(['node', str(root/'contracts/revision-proof-golden.mjs')], check=True)

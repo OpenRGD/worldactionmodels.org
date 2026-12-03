@@ -65,12 +65,18 @@ def _pairs(items):
 def _invalid(_):
     raise ProofError("EXPORT_INVALID")
 
+def _bounded_int(value):
+    # All wire numbers are bounded 32-bit revision integers; reject huge
+    # lexical numbers before conversion even on Python versions without a digit cap.
+    need(len(value)<=11,"EXPORT_INVALID")
+    return int(value)
+
 def load(raw):
     need(type(raw) is bytes and 0 < len(raw) <= MAX_EXPORT_BYTES, "EXPORT_INVALID")
     try:
         # All scalar content is checked again by the typed validators.
         return json.loads(raw.decode("utf-8","strict"), object_pairs_hook=_pairs,
-                          parse_float=_invalid,parse_constant=_invalid)
+                          parse_int=_bounded_int,parse_float=_invalid,parse_constant=_invalid)
     except (ValueError, RecursionError, UnicodeError):
         raise ProofError("EXPORT_INVALID") from None
 
@@ -176,6 +182,22 @@ def revision_digest(r):
     scalar=[str(r[k]) if type(r[k]) is int else r[k] for k in REVISION_FIELDS]
     return framed_sha256([REVISION_DOMAIN]+scalar+[str(len(refs))]+refs)
 
+def _snapshot_bytes(snap):
+    # Preflight shape and size before reserializing an untrusted nested object.
+    # Frozen resolver remains the authority for snapshot syntax/commitments.
+    code="SNAPSHOT_INVALID"
+    need(shape(snap,("profile","registry_revision","members")),code)
+    need(type(snap["profile"]) is str and len(snap["profile"])<=128,code)
+    digest(snap["registry_revision"],code)
+    members=snap["members"]
+    need(type(members) is list and len(members)<=4096,code)
+    for m in members:
+        need(shape(m,("model_id","revision","revision_digest")),code)
+        need(type(m["model_id"]) is str and len(m["model_id"])<=128,code)
+        integer(m["revision"],code)
+        digest(m["revision_digest"],code)
+    return json_bytes(snap)
+
 def verify(expected_ref_json, expected_export_sha256, export_json, required_artifact_ref=None):
     """Verify exact caller-pinned synthetic export bytes, content and full membership.
 
@@ -191,7 +213,7 @@ def verify(expected_ref_json, expected_export_sha256, export_json, required_arti
     need(shape(export,("profile","snapshot","revision","assertions")) and export["profile"]==PROFILE,"EXPORT_INVALID")
     snap=export["snapshot"]
     try:
-        resolved=resolve_model_ref(expected_ref_json,json_bytes(snap))
+        resolved=resolve_model_ref(expected_ref_json,_snapshot_bytes(snap))
     except ResolutionError as e:
         raise ProofError(e.code) from None
     # Guard the whole snapshot: no real model identity in a synthetic candidate export.
