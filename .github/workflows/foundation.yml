@@ -38,3 +38,6 @@ jobs:
 
       - name: Acquisition blocker and cross-owner handoff inventory conformance
         run: python3 -X utf8 scripts/test_acquisition_blocker_handoff.py
+
+      - name: Immutable source metadata delta conformance
+        run: python3 -X utf8 scripts/test_immutable_source_delta.py
