@@ -41,3 +41,6 @@ jobs:
 
       - name: Immutable source metadata delta conformance
         run: python3 -X utf8 scripts/test_immutable_source_delta.py
+
+      - name: Release provenance and distribution correspondence inventory conformance
+        run: python3 -X utf8 scripts/test_distribution_correspondence.py
