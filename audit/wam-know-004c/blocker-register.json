@@ -1,0 +1,721 @@
+{
+  "format": "wam-knowledge-blocker-handoff-local-v1",
+  "mode": "documentary-handoff-only",
+  "baseline": {
+    "commit": "20a2142769c7218e78af7b8c2a9f841c53881d16",
+    "design_blob": "81b174b28a2a5ad4b5997ae886f02cda043bb97b",
+    "readiness_blob": "82fb0b6492a0eaee692b510b31adeb5162a8a205",
+    "manifest_blob": "d8e61b373dbed0d81b868fb6b09b61f54ae2212e",
+    "lineage_blob": "e436d41cd9b8480c335984c4a6e5478480374756"
+  },
+  "review_date": "2026-12-04",
+  "cycle": {
+    "checkpoint": "WAM-SYNC-02",
+    "local_increment": 3,
+    "limit": 3,
+    "continuation": "STOP_PENDING_REGIA",
+    "shared_contract_impact": "NONE"
+  },
+  "scope": {
+    "family_count": 7,
+    "historical_profile_count": 15,
+    "detailed_profiles": 2,
+    "other_profiles": "carry_forward_HOLD_no_new_review",
+    "authority_from_register": false
+  },
+  "phase_disposition": {
+    "inference": "selected_inference",
+    "evaluation": "selected_evaluation",
+    "training_lineage": "deferred_training_lineage",
+    "conditional": "unselected_conditional"
+  },
+  "work_packages": [
+    {
+      "id": "AB01",
+      "title": "Cosmos immutable selection",
+      "lead": "Knowledge",
+      "reviewers": [
+        "Regia",
+        "Execution"
+      ],
+      "scope": [
+        "wam:cosmos-policy"
+      ],
+      "disposition": "selected_scope",
+      "blocker": "Policy checkpoint SHA256 observed only at main; exact revision size/pointer missing; config and stats unavailable as rendered text; gated visual tokenizer not pinned; cache has publisher hash but integer length missing. Full code/dependency closure is incomplete.",
+      "closure": [
+        "Exact selected regular-file paths and immutable releases, independent expected integer lengths/SHA256, format and role for each requested input; separate publisher declarations from independently accepted pins.",
+        "Resolve selected checkpoint and VAE without assuming main/alias or collection equality; document unavailable metadata and remaining gaps. Full source and effective dependency closure referred to AB05/AB10."
+      ],
+      "stop": "No artifact access while selected pre-acquisition manifest incomplete. Do not fetch weight bytes to learn their expected pin.",
+      "status": "OPEN",
+      "decision_ref": null
+    },
+    {
+      "id": "AB02",
+      "title": "Parvulus immutable selection",
+      "lead": "Knowledge",
+      "reviewers": [
+        "Regia",
+        "Execution"
+      ],
+      "scope": [
+        "wam:parvulus"
+      ],
+      "disposition": "selected_scope",
+      "blocker": "Policy/card/tree unavailable directly; indexed action-only, full and alias names not release identity. T5 requested tree is available but exact integer lengths and policy/projection pairing remain unestablished.",
+      "closure": [
+        "Exact policy release and immutable selected action-only file, config, action scale and T5 files with independently accepted expected sizes/hashes and formats; no Git .pt or full/auxiliary/alias substitution.",
+        "Bind code-to-distribution identity and exact source projection requirements; preserve T5 inference requirement and separately document unresolved loader mapping."
+      ],
+      "stop": "Do not infer access, availability, equivalence or license from indexed names. Keep selected profile HOLD.",
+      "status": "OPEN",
+      "decision_ref": null
+    },
+    {
+      "id": "AB03",
+      "title": "Scoped rights and purpose",
+      "lead": "Regia",
+      "reviewers": [
+        "Knowledge",
+        "Execution",
+        "Research"
+      ],
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "disposition": "scope_specific",
+      "blocker": "Eleven prior rights scopes remain pending. Cosmos policy NSCLv1 noncommercial declaration, gated VAE and restrictive file-specific header vs root Apache; Parvulus indexed weights license and upstream/dependency terms not closed.",
+      "closure": [
+        "Rights review by authorized decision maker of exact file/version/license evidence and actual organization, purpose, use, access, retention, derivative/conversion, disclosure, redistribution and dependencies; document explicit allow/deny/unknown by scope.",
+        "Resolve Cosmos historical linked-license and config header uncertainty without inferring root license overrides; no commercial permission inferred. Keep training and unselected branch decisions separate; no blanket grant."
+      ],
+      "stop": "No access or gated acceptance under this register. A denial is an explicit no-go for that scope, not a bypass or automatic switch to another model.",
+      "status": "OPEN",
+      "decision_ref": null
+    },
+    {
+      "id": "AB04",
+      "title": "Qualified custody and lifecycle",
+      "lead": "Regia",
+      "reviewers": [
+        "Knowledge",
+        "Execution",
+        "Research"
+      ],
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "disposition": "scope_specific",
+      "blocker": "CUST-001B.1 demonstrates bounded invented run attachments only, not qualified large model input or dataset custody. No real byte authorization, immutable object qualification, lifecycle or current scope grant.",
+      "closure": [
+        "Before any acquisition: independently approved manifest/rights, qualified scoped immutable provider version/readback design, bounded reservation and acquisition procedure, original/derived separation and retention/purge/restore authority.",
+        "Only after separate acquisition authorization: retain exact original and verify independently expected byte length/hash on actual readback; reject mismatch, preserve allowed provenance and report missing/revoked/purged original without reconstruction.",
+        "Separate real input and dataset object references from run evidence; coordinate shared contract, quotas, permissions, erasure and recovery exclusively through regia."
+      ],
+      "stop": "No new bucket, SQL, global digest index, inline weight transfer, receipt extension or actual storage. Synthetic pending intake PASS does not close this blocker.",
+      "status": "OPEN",
+      "decision_ref": null
+    },
+    {
+      "id": "AB05",
+      "title": "Effective configuration selection",
+      "lead": "Knowledge",
+      "reviewers": [
+        "Execution",
+        "Research",
+        "Regia"
+      ],
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "disposition": "selected_scope",
+      "blocker": "Sixteen config groups have declared values but expected and observed effective values remain null. Runtime overrides, default paths, interpolation, auto-device and model/backend state can diverge.",
+      "closure": [
+        "Specify expected configuration and ordered resolution from trusted pinned sources, exact path/format choices, flags, device, precision, seed/state and dependency selection; no actual value adopted by this register.",
+        "After separately authorized local initialization compare effective post-init state and dependency selection with independent expected configuration; reject unapproved changes and no auto-repin."
+      ],
+      "stop": "No import/execution of external config or received code here; unresolved or differing effective state blocks real inference.",
+      "status": "OPEN",
+      "decision_ref": null
+    },
+    {
+      "id": "AB06",
+      "title": "Offline loader and bounded parsing",
+      "lead": "Execution",
+      "reviewers": [
+        "Knowledge",
+        "Regia"
+      ],
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "disposition": "selected_scope",
+      "blocker": "Unsafe/permissive deserialization, format ambiguity, remote/fallback paths, unchecked allocation and missing isolation qualification. No approved loader or parser version.",
+      "closure": [
+        "Design and independently review exact local-only loader/parser, safe format path and explicit finite resource bounds, no credentials/network or unrestricted pickle, no fallback on failure.",
+        "On separately authorized synthetic fixtures test positive and negative L03/L04 vectors, including sizes/header/offsets/checked arithmetic, malicious or malformed serialization, missing dependency and denied network; then separate approved actual-format checks on retained bytes."
+      ],
+      "stop": "No real model loading, arbitrary pickle, new runtime or execution engine in Knowledge; a synthetic PASS is not permission to load real artifacts.",
+      "status": "OPEN",
+      "decision_ref": null
+    },
+    {
+      "id": "AB07",
+      "title": "Tensor and release correspondence",
+      "lead": "Knowledge",
+      "reviewers": [
+        "Execution",
+        "Regia"
+      ],
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "disposition": "selected_scope",
+      "blocker": "No independent complete tensor schema, exact release/architecture/loader mapping or proof of trained parameters. Partial load/EMA/prefix/auxiliary/projection substitutions remain possible.",
+      "closure": [
+        "Independently specify expected keys, shapes, dtypes, layout, finite-value policy, exact intended exclusions and trained projection pairing from selected release and architecture.",
+        "Execution demonstrates complete reviewed load and negative key/shape/dtype/partial/random/alias checks only under separate authorization; no learning expected schema from candidate weights alone."
+      ],
+      "stop": "Block inference for any missing or unapproved parameter, incompatible release, fallback/default state or unexplained exclusion.",
+      "status": "OPEN",
+      "decision_ref": null
+    },
+    {
+      "id": "AB08",
+      "title": "Text conditioning and cache boundary",
+      "lead": "Knowledge",
+      "reviewers": [
+        "Execution",
+        "Research",
+        "Regia"
+      ],
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "disposition": "selected_scope",
+      "blocker": "Cosmos pickle cache is unverified; coverage and T5-11B compute/write fallback unsafe. Parvulus T5/tokenizer/learned projection pairing and effective path remain unknown; precomputed cache is unselected.",
+      "closure": [
+        "Bind exact instructions, selected T5/projection or approved original cache path, strict data schema, dimensions, dtype/finite values, encoding and key coverage; no silent cache miss or mutation.",
+        "Review safe original/derived handling with AB04/AB06/AB07; test missing/corrupt/ambiguous keys, wrong vector width and untrained projection. Prove disabled branches are not entered."
+      ],
+      "stop": "Base profile must fail closed on missing text inputs. Does not require authorization of optional cache-miss or cache-only paths.",
+      "status": "OPEN",
+      "decision_ref": null
+    },
+    {
+      "id": "AB09",
+      "title": "Preprocessing, state and reproducibility",
+      "lead": "Execution",
+      "reviewers": [
+        "Knowledge",
+        "Research"
+      ],
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "disposition": "selected_scope",
+      "blocker": "Different camera orientation/preprocessing, normalization scales, seed/reset paths, queue/task/KV state and initial-state semantics are not effectively bound.",
+      "closure": [
+        "Use independently specified expected observations/action axes/units, exact camera transformations, stats, device/precision, initial noise and RNG schedule; review source-declared defaults separately.",
+        "Future bounded conformance verifies exact prepared inputs, normalization, task transitions and queue/KV reset; reject missing scale/default path or stale task/noise/state."
+      ],
+      "stop": "No physical action or scientific outcome; source defaults and deterministic flags alone are not evidence.",
+      "status": "OPEN",
+      "decision_ref": null
+    },
+    {
+      "id": "AB10",
+      "title": "Runtime and resources",
+      "lead": "Execution",
+      "reviewers": [
+        "Regia",
+        "Knowledge",
+        "Research"
+      ],
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "disposition": "selected_scope",
+      "blocker": "Exact environment, wheels/native libraries, image digest, GPU/driver/CUDA or CPU path, renderer/assets and cold/resident/aggregate bounds unqualified.",
+      "closure": [
+        "Select immutable complete runtime and dependency/asset inventory and exact platform; separate Cosmos and Parvulus environments. Independently review rights and safe isolation/finite allocation limits before initialization.",
+        "Future separate qualification records actual peak/aggregate CPU/GPU/RAM/VRAM, IO and time incl cold, resident and failure; no guessed capacity or scientific inference. Research bounded lab is not this external-model runtime."
+      ],
+      "stop": "No installation, new quota, paid workload or use of small v4 transfer budget as model memory/transport limit.",
+      "status": "OPEN",
+      "decision_ref": null
+    },
+    {
+      "id": "AB11",
+      "title": "Independent evaluation and scientific protocol",
+      "lead": "Research",
+      "reviewers": [
+        "Knowledge",
+        "Execution",
+        "Regia"
+      ],
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "disposition": "selected_evaluation_only",
+      "blocker": "Exact simulator/task/initial-state assets, evaluation protocol, metrics, denominator and uncertainty are not approved; publisher scores/versions/trial counts differ.",
+      "closure": [
+        "Independently define exact task instruction bytes, cases/initial states/seeds, evaluator version, estimand, margins/uncertainty and handling of missing/failed cases before exposure.",
+        "Only after appropriate central technical authorization apply the exact reviewed protocol; distinguish technical probes, operational unavailability and scientific result. No P-001 freeze or confirmatory generation."
+      ],
+      "stop": "No scientific comparison or admission by fixture PASS; no retroactive thresholds, data allocation or borrowed publisher benchmark oracle.",
+      "status": "OPEN",
+      "decision_ref": null
+    },
+    {
+      "id": "AB12",
+      "title": "Cosmos conditional T5-11B path",
+      "lead": "Knowledge",
+      "reviewers": [
+        "Execution",
+        "Regia"
+      ],
+      "scope": [
+        "wam:cosmos-policy"
+      ],
+      "disposition": "unselected_conditional",
+      "blocker": "Cache miss encoder is a separate conditional path, unpinned and with write/network behavior. Original selected Cosmos base expects complete cache; fallback is not selected.",
+      "closure": [
+        "Keep path disabled and fail closed on cache miss in base acceptance; only a separate approved alternative would require exact T5-11B assets, rights, effective config, safe loader and derived-cache provenance."
+      ],
+      "stop": "An unapproved alternative must not become a mandatory base acquisition requirement or an implicit fallback.",
+      "status": "OPEN",
+      "decision_ref": null
+    },
+    {
+      "id": "AB13",
+      "title": "Parvulus projected-cache comparison",
+      "lead": "Research",
+      "reviewers": [
+        "Knowledge",
+        "Execution",
+        "Regia"
+      ],
+      "scope": [
+        "wam:parvulus"
+      ],
+      "disposition": "unselected_conditional",
+      "blocker": "Projected cache is a Git metadata-only observation. Contents, trained projection, derivation and task coverage unknown; no tolerances or protocol approved.",
+      "closure": [
+        "Keep alternative unselected and T5 in base. If separately approved, bind exact derived source and rights, independent T5 plus learned projection reference and complete paired task/input/noise/state denominator.",
+        "Prespecify numerical margins and scientific uncertainty before results, compare full embeddings/actions/state/failure and cold/resident resources; no equivalence claim before independent review."
+      ],
+      "stop": "No cache-only selection, contents download or removal of T5; failed/unavailable comparison affects alternative only, not evidence that base is equivalent.",
+      "status": "OPEN",
+      "decision_ref": null
+    },
+    {
+      "id": "AB14",
+      "title": "Training lineage and dataset scope",
+      "lead": "Research",
+      "reviewers": [
+        "Knowledge",
+        "Regia"
+      ],
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "disposition": "deferred_training_lineage",
+      "blocker": "Training dataset identity, splits, rights and provenance incomplete; not the same as evaluation assets or runtime dependencies.",
+      "closure": [
+        "Keep training-lineage entries unresolved with exact scope references, do not infer data provenance or licensing from weight/code license. If training is later requested, separately qualify data versions, splits, rights, source and custody; any relevant use restriction is also reviewed in AB03."
+      ],
+      "stop": "No training data download, generation or training prerequisite by implication for the base inference profile.",
+      "status": "OPEN",
+      "decision_ref": null
+    },
+    {
+      "id": "AB15",
+      "title": "Central review, canonical admission and release",
+      "lead": "Regia",
+      "reviewers": [
+        "Knowledge",
+        "Execution",
+        "Research"
+      ],
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "disposition": "central_only",
+      "blocker": "No independently approved owner identity/revision/assertion, authenticated authority, actual acquisition grant or scientific release. Third local increment requires reconciliation.",
+      "closure": [
+        "Review exact cumulative heads/pins and proposed work packages; choose authorized next scope or defer. Preserve existing candidate IDs and owner/consumer contracts; canonical admission and actual execution require separate coordinated approval and evidence.",
+        "Do not conflate source selection, safe technical loading, evaluation authorization and publication. Reconcile all owner and custody work before any shared implementation or release."
+      ],
+      "stop": "Stop owner-local development at 3/3 pending regia. No automatic admission, repin, new store or merge.",
+      "status": "OPEN",
+      "decision_ref": null
+    }
+  ],
+  "gate_routes": [
+    {
+      "gate": "L01",
+      "packages": [
+        "AB01",
+        "AB02",
+        "AB03"
+      ]
+    },
+    {
+      "gate": "L02",
+      "packages": [
+        "AB05"
+      ]
+    },
+    {
+      "gate": "L03",
+      "packages": [
+        "AB06"
+      ]
+    },
+    {
+      "gate": "L04",
+      "packages": [
+        "AB06"
+      ]
+    },
+    {
+      "gate": "L05",
+      "packages": [
+        "AB07"
+      ]
+    },
+    {
+      "gate": "L06",
+      "packages": [
+        "AB08"
+      ]
+    },
+    {
+      "gate": "L07",
+      "packages": [
+        "AB09"
+      ]
+    },
+    {
+      "gate": "L08",
+      "packages": [
+        "AB09"
+      ]
+    },
+    {
+      "gate": "L09",
+      "packages": [
+        "AB13"
+      ]
+    },
+    {
+      "gate": "L10",
+      "packages": [
+        "AB10"
+      ]
+    },
+    {
+      "gate": "L11",
+      "packages": [
+        "AB11"
+      ]
+    },
+    {
+      "gate": "L12",
+      "packages": [
+        "AB04"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "candidate_id": "wam:cosmos-policy",
+      "profile_id": "libero-predict2",
+      "decision": "HOLD",
+      "source_package": "AB01",
+      "rights_package": "AB03",
+      "config_routes": [
+        {
+          "config": "router-and-overrides",
+          "packages": [
+            "AB05"
+          ]
+        },
+        {
+          "config": "release-and-tokenizer",
+          "packages": [
+            "AB01",
+            "AB03",
+            "AB05",
+            "AB07"
+          ]
+        },
+        {
+          "config": "tensor-and-sampling",
+          "packages": [
+            "AB05",
+            "AB07"
+          ]
+        },
+        {
+          "config": "camera-and-scale",
+          "packages": [
+            "AB09"
+          ]
+        },
+        {
+          "config": "text-cache",
+          "packages": [
+            "AB06",
+            "AB08"
+          ]
+        },
+        {
+          "config": "rng-and-initial-states",
+          "packages": [
+            "AB09",
+            "AB11"
+          ]
+        },
+        {
+          "config": "planning-and-state",
+          "packages": [
+            "AB05",
+            "AB09"
+          ]
+        },
+        {
+          "config": "runtime-and-rights",
+          "packages": [
+            "AB03",
+            "AB10"
+          ]
+        }
+      ],
+      "conditional_routes": [
+        {
+          "component": "t5-cache-miss-path",
+          "package": "AB12",
+          "selection": "unselected"
+        }
+      ],
+      "alternative_routes": [],
+      "training_package": "AB14",
+      "central_package": "AB15"
+    },
+    {
+      "candidate_id": "wam:parvulus",
+      "profile_id": "action-only-libero",
+      "decision": "HOLD",
+      "source_package": "AB02",
+      "rights_package": "AB03",
+      "config_routes": [
+        {
+          "config": "release-and-loader",
+          "packages": [
+            "AB02",
+            "AB03",
+            "AB06",
+            "AB07"
+          ]
+        },
+        {
+          "config": "architecture-and-noise",
+          "packages": [
+            "AB05",
+            "AB07",
+            "AB09"
+          ]
+        },
+        {
+          "config": "wrapper-and-device",
+          "packages": [
+            "AB05",
+            "AB10"
+          ]
+        },
+        {
+          "config": "camera-and-scale",
+          "packages": [
+            "AB09"
+          ]
+        },
+        {
+          "config": "t5-and-projection",
+          "packages": [
+            "AB02",
+            "AB07",
+            "AB08"
+          ]
+        },
+        {
+          "config": "projected-cache",
+          "packages": [
+            "AB13"
+          ]
+        },
+        {
+          "config": "state-reset-and-kv",
+          "packages": [
+            "AB09"
+          ]
+        },
+        {
+          "config": "runtime-and-evaluator",
+          "packages": [
+            "AB10",
+            "AB11"
+          ]
+        }
+      ],
+      "conditional_routes": [],
+      "alternative_routes": [
+        {
+          "id": "projected-embedding-cache",
+          "package": "AB13",
+          "selection": "unselected"
+        }
+      ],
+      "training_package": "AB14",
+      "central_package": "AB15"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "D01",
+      "title": "Cross-owner reconciliation",
+      "requires": [],
+      "packages": [
+        "AB15"
+      ],
+      "entry": "Review exact cumulative PR heads, pin equivalence, inherited HOLD and outstanding central work. No new local increment beyond 3/3.",
+      "exit": "Explicit bounded next-scope decision or defer; no implied acquisition, loader, schema, budget, publication or release authority.",
+      "owner": "Regia",
+      "status": "PENDING",
+      "authorization_ref": null
+    },
+    {
+      "id": "D02",
+      "title": "Pre-acquisition decision",
+      "requires": [
+        "D01"
+      ],
+      "packages": [
+        "AB01",
+        "AB02",
+        "AB03",
+        "AB04",
+        "AB06",
+        "AB10"
+      ],
+      "entry": "Per requested profile/file/phase only: selected immutable source paths and format, independently accepted expected lengths/hashes, rights/purpose, qualified private version custody and bounded opaque acquisition/reservation procedure. Future safe-loader feasibility and runtime resource plan reviewed; no actual bytes required for pre-acquisition decision.",
+      "exit": "Separate scoped acquisition authorization or HOLD/DENY. Only an explicit decision permits the selected acquisition action; no load/inference authority. Unknown expected length/hash or rights blocks.",
+      "owner": "Regia",
+      "status": "PENDING",
+      "authorization_ref": null
+    },
+    {
+      "id": "D03",
+      "title": "Retained-original and pre-load decision",
+      "requires": [
+        "D02"
+      ],
+      "packages": [
+        "AB03",
+        "AB04",
+        "AB05",
+        "AB06",
+        "AB07",
+        "AB08",
+        "AB10"
+      ],
+      "entry": "Only after authorized acquisition: exact retained original and readback match independent expectations; rights/current access valid, approved trusted local runtime, finite parser/resource bounds and independent expected schema/config, no untrusted deserialization or network. Applicable synthetic checks reviewed separately.",
+      "exit": "Separate authorization for bounded local parsing/initialization and inspection of selected inputs, or deny/unavailable; no inference. Actual effective configuration and complete load are later evidence, not pre-acquisition prerequisites.",
+      "owner": "Regia",
+      "status": "PENDING",
+      "authorization_ref": null
+    },
+    {
+      "id": "D04",
+      "title": "Pre-inference and bounded technical probe decision",
+      "requires": [
+        "D03"
+      ],
+      "packages": [
+        "AB05",
+        "AB06",
+        "AB07",
+        "AB08",
+        "AB09",
+        "AB10"
+      ],
+      "entry": "Require accepted format/tensor load, exact effective config, text/preprocessing/state preflight, resource/isolation envelope, complete applicable synthetic and permitted real pre-inference checks; current access rechecked. No assumption of completed inference-dependent acceptance.",
+      "exit": "Explicit narrowly authorized technical acceptance probe scope (if any), no physical control or scientific release. Inference-dependent tests run only after separate permission; technical result is not scientific equivalence.",
+      "owner": "Regia",
+      "status": "PENDING",
+      "authorization_ref": null
+    },
+    {
+      "id": "D05",
+      "title": "Independent evaluation decision",
+      "requires": [
+        "D04"
+      ],
+      "packages": [
+        "AB09",
+        "AB10",
+        "AB11",
+        "AB15"
+      ],
+      "entry": "Review applicable technical probe results, approved exact evaluator/protocol, task allocation, metrics and margins, independent scientific review and separate central canonical admission/authority when required. Recheck all selected-phase rights and scope.",
+      "exit": "Explicit evaluation-specific authorization or HOLD; no automatic publication, benchmark ranking or production release. Missing real evidence cannot be substituted by fixture results.",
+      "owner": "Regia",
+      "status": "PENDING",
+      "authorization_ref": null
+    },
+    {
+      "id": "D06",
+      "title": "Conditional-path or alternative decision",
+      "requires": [
+        "D01"
+      ],
+      "packages": [
+        "AB12",
+        "AB13"
+      ],
+      "entry": "Separate optional branch selection proposal only, not a prerequisite of base path. Independently review branch-specific manifest, rights, config and derivation; any actual artifact access/load/probe/evaluation follows applicable D02-D05 controls with separate authorized scope. For cache comparison prespecify complete paired denominator and thresholds before results.",
+      "exit": "Alternative remains unselected until explicitly approved and its required checks reviewed; no implied T5 removal or activation of Cosmos fallback. Proposal decision alone grants no real operation.",
+      "owner": "Regia",
+      "status": "PENDING",
+      "authorization_ref": null
+    },
+    {
+      "id": "D07",
+      "title": "Training and lineage decision",
+      "requires": [
+        "D01"
+      ],
+      "packages": [
+        "AB14"
+      ],
+      "entry": "Separate training-only request and exact data/split/provenance, rights and resources, independent allocation review. Any actual operations must pass applicable authorization/custody/runtime gates.",
+      "exit": "Training remains deferred; no change to base inference dependency closure, no dataset acquisition, generation or scientific training authorization from this register.",
+      "owner": "Regia",
+      "status": "PENDING",
+      "authorization_ref": null
+    }
+  ]
+}
