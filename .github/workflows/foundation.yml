@@ -32,3 +32,6 @@ jobs:
 
       - name: Artifact acquisition rights and loader readiness conformance
         run: python3 -X utf8 scripts/test_acquisition_readiness.py
+
+      - name: Effective configuration and offline loader design inventory conformance
+        run: python3 -X utf8 scripts/test_offline_acceptance_design.py
