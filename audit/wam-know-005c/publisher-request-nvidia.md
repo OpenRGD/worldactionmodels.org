@@ -1,0 +1,29 @@
+# Draft — NVIDIA / Cosmos Policy maintainers
+
+**UNSENT · FOR REGIA REVIEW ONLY.** Recipient identity, official contact channel, sender identity and final wording require explicit approval. This file is a draft, not correspondence, a support ticket, an agreement or a request for access to gated weights.
+
+**Proposed subject:** Cosmos Policy LIBERO Predict2 2B — release provenance and metadata for reproducible evaluation
+
+Dear Cosmos Policy maintainers,
+
+We are preparing an independent documentary review of World Action Model research and are evaluating the prerequisites for a possible future controlled, offline LIBERO study. We would appreciate your help identifying the exact published assembly and the applicable terms. At this stage we are requesting public or otherwise authorized documentary metadata only, not model files, private code, credentials or gated access.
+
+Our current documentary reference is the [LIBERO distribution at commit cb689ec0e3347c13667d70a78a3447388f5c3bb8](https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/tree/cb689ec0e3347c13667d70a78a3447388f5c3bb8) and the [LIBERO guide at code commit 18a2accadf4e7a3531e56754102af5a24d2316da](https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/LIBERO.md). We have not downloaded or evaluated the weights.
+
+**NV-01 — Exact checkpoint identity.** Can you confirm the immutable distribution revision and file path corresponding to the published LIBERO policy? For the selected revision, the public historical LFS metadata and the preceding file page suggest that `Cosmos-Policy-LIBERO-Predict2-2B.pt` has a length of 3913017345 bytes and SHA-256 `8818528d8c9150cda0ddf8c711b0f221b21dac8ac379bd26d5690235954d33e2`. These are provisional publisher declarations in our notes, not independently verified bytes. A revision-bound file pointer, immutable manifest, or explicit correction would be especially helpful. If a different release is intended for reproduction, please identify it separately rather than redirecting us to a moving branch.
+
+**NV-02 — Complete inference-only dependency list.** Could you provide or point to the exact release-pinned file list, roles, formats, integer byte lengths and SHA-256 values for the checkpoint, `config.json`, `libero_dataset_statistics.json`, `libero_t5_embeddings.pkl`, and the separately referenced `tokenizer/tokenizer.pth` in `nvidia/Cosmos-Predict2-2B-Video2World`? For the cache we found a publisher LFS declaration of 41957938 bytes and SHA-256 `8a03499676c6c196127c577144b9fd09bb02c30f9caf058adbcef09bb99ad8f5`; please confirm or correct its association with the selected release. Please identify other required configuration/runtime assets, distinguishing inference, evaluation, training-only and optional dependencies. We are not requesting gated files or access; for the VAE, a public immutable reference and metadata, if you may share them, are sufficient.
+
+**NV-03 — Code, weights and safe offline loading.** Which exact source commit, configuration and loader correspond to that distribution and the reported LIBERO evaluation? Could you clarify the checkpoint/EMA selection, expected tensor schema or documented intentional exclusions, effective configuration and compatible package/environment references? The historical card describes 40k training steps, while the guide includes a run-name label referring to 45000; we do not assume these identify the same checkpoint or a contradiction. Is there a supported way to use the exact checkpoint, VAE and complete text-conditioning cache offline without unrestricted deserialization, network fallback or modifying the retained cache? Please distinguish any converted or recomputed artifacts and their provenance from the original release. If a safe supported path is not available, an explicit statement is useful.
+
+**NV-04 — Evaluation correspondence.** Please identify any public immutable evaluator/protocol, LIBERO suite/initial-state assets, seed schedule and reported result configuration corresponding to this particular release, including the intended cache and preprocessing/normalization. We do not request evaluation data or a new benchmark run. If a published score belongs to a different checkpoint or configuration, please distinguish it.
+
+**NV-05 — Version-specific terms.** The historical card referred to base-model terms, while a later card declares NSCLv1; we also noticed a restrictive header in the referenced source configuration despite the repository's root Apache-2.0 license. Could you point us to the authoritative version-specific license/terms and clarify their scope for the exact policy, VAE, code/configuration, cached embeddings and relevant dependencies? In particular, we need to understand conditions on research/evaluation within an organization that may have commercial activities, internal retention, derived conversions, publication of evaluation results and redistribution (if any). We recognize that base-model terms and policy terms may differ. We are not asking to bypass the gate or to grant permission by silence. If a rights determination belongs to a licensing team, an official contact route would be sufficient.
+
+A short reply to these numbered questions, or immutable public links to existing material, would be greatly appreciated. For each file, a text table with repository, exact commit, path, format/role, integer size in bytes, SHA-256 of the file payload (distinct from a Git blob or Xet identifier), and the source of the declaration would be helpful. Please mark unknown/unavailable items explicitly. No model binaries, sensitive material or temporary download links are needed.
+
+Thank you for your work and for helping make the release reproducible.
+
+Kind regards,
+
+[Authorized sender / organization — to be confirmed by regia]

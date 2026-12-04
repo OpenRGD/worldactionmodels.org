@@ -16,3 +16,31 @@ jobs:
           node-version: "22"
       - run: node --version && python3 --version
       - run: npm test
+      - name: Verify consolidated source pins and public boundary
+        run: python3 -X utf8 scripts/sync_01a1_acceptance.py
+      - name: Coordinated transfer budget conformance
+        run: python3 -X utf8 contracts/transfer_budget_conformance.py
+
+      - name: Review primary-source and candidate identity delta
+        run: python3 -X utf8 scripts/test_candidate_review.py
+
+      - name: Artifact lineage and documentary readiness conformance
+        run: python3 -X utf8 scripts/test_lineage_review.py
+
+      - name: Exact artifact manifest requirements conformance
+        run: python3 -X utf8 scripts/test_manifest_requirements.py
+
+      - name: Artifact acquisition rights and loader readiness conformance
+        run: python3 -X utf8 scripts/test_acquisition_readiness.py
+
+      - name: Effective configuration and offline loader design inventory conformance
+        run: python3 -X utf8 scripts/test_offline_acceptance_design.py
+
+      - name: Acquisition blocker and cross-owner handoff inventory conformance
+        run: python3 -X utf8 scripts/test_acquisition_blocker_handoff.py
+
+      - name: Immutable source metadata delta conformance
+        run: python3 -X utf8 scripts/test_immutable_source_delta.py
+
+      - name: Release provenance and distribution correspondence inventory conformance
+        run: python3 -X utf8 scripts/test_distribution_correspondence.py

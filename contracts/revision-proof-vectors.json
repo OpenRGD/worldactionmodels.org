@@ -1,0 +1,282 @@
+{
+  "profile": "wam-proof-vectors-v1",
+  "synthetic": true,
+  "cases": [
+    {
+      "name": "historical-revision-1",
+      "expected_ref": {
+        "model_id": "wam:fixture-proof-alpha",
+        "registry_revision": "sha256:cc4c63a16aea0658afb9bc81ff565ac2964e346aa522b0768837c80cbac6abbf",
+        "canonical_url": "https://worldactionmodels.org/models/fixture-proof-alpha/"
+      },
+      "expected_export_sha256": "sha256:9bc1aaece82a0da712142720f5e64e57f80f53437fa05d008dea339547cea7a4",
+      "bundle": {
+        "profile": "wam-revision-content-proof-v1-candidate",
+        "snapshot": {
+          "profile": "wam-registry-snapshot-v1",
+          "registry_revision": "sha256:cc4c63a16aea0658afb9bc81ff565ac2964e346aa522b0768837c80cbac6abbf",
+          "members": [
+            {
+              "model_id": "wam:fixture-proof-alpha",
+              "revision": 1,
+              "revision_digest": "sha256:384e64ea7e4bfb0eeb118687e26fd292394732b7e45d0fea2a8e14d4a10fa7ea"
+            },
+            {
+              "model_id": "wam:fixture-proof-beta",
+              "revision": 1,
+              "revision_digest": "sha256:547c72ae897dd9826981488b047603aba0db5e964442198cc4d4c0fd79d4bd83"
+            }
+          ]
+        },
+        "revision": {
+          "model_id": "wam:fixture-proof-alpha",
+          "revision": 1,
+          "predecessor_revision": null,
+          "predecessor_digest": null,
+          "scope": "core",
+          "classification_revision": "git:1111111111111111111111111111111111111111",
+          "coupling": "joint",
+          "substrate": "video-latents",
+          "inference_mode": "joint-prediction",
+          "architecture_basis": "curator_inferred",
+          "architecture_summary": "Synthetic architecture: café",
+          "source_uri": "https://example.invalid/fixture",
+          "source_revision": "git:1111111111111111111111111111111111111111",
+          "source_locator": "section α",
+          "source_paper_id": "10000000-0000-4000-8000-000000000001",
+          "change_reason": "Initial fixture",
+          "artifact_refs": [
+            "sha256:0654ba41d1108488c766602bd2d27eb225fe4d6724c2422662d47251fced5322",
+            "sha256:07326f69762e1bec4dc4bb019ea63130de9e875fc3e0fed24d0b36d1f5fd8e7e",
+            "sha256:80a70e18acbb567522cc15bc4172dcc08b39183b4163e31e154838d74d1597a2"
+          ],
+          "revision_digest": "sha256:384e64ea7e4bfb0eeb118687e26fd292394732b7e45d0fea2a8e14d4a10fa7ea"
+        },
+        "assertions": [
+          {
+            "model_id": "wam:fixture-proof-alpha",
+            "artifact_kind": "weights",
+            "artifact_key": "checkpoint",
+            "origin_revision": null,
+            "availability": "unknown",
+            "locator": null,
+            "declared_sha256": null,
+            "license_statement": null,
+            "license_source_uri": null,
+            "license_source_revision": null,
+            "source_uri": "https://example.invalid/fixture",
+            "source_revision": "git:1111111111111111111111111111111111111111",
+            "source_locator": "section α",
+            "catalog_dataset_id": null,
+            "assertion_basis": "Synthetic declaration: é / 日本語",
+            "artifact_ref": "sha256:0654ba41d1108488c766602bd2d27eb225fe4d6724c2422662d47251fced5322"
+          },
+          {
+            "model_id": "wam:fixture-proof-alpha",
+            "artifact_kind": "code",
+            "artifact_key": "source",
+            "origin_revision": "git:1111111111111111111111111111111111111111",
+            "availability": "reported_available",
+            "locator": "https://example.invalid/code.tar",
+            "declared_sha256": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "license_statement": "MIT",
+            "license_source_uri": "https://example.invalid/license",
+            "license_source_revision": "git:1111111111111111111111111111111111111111",
+            "source_uri": "https://example.invalid/fixture",
+            "source_revision": "git:1111111111111111111111111111111111111111",
+            "source_locator": "section α",
+            "catalog_dataset_id": null,
+            "assertion_basis": "Synthetic declaration: é / 日本語",
+            "artifact_ref": "sha256:07326f69762e1bec4dc4bb019ea63130de9e875fc3e0fed24d0b36d1f5fd8e7e"
+          },
+          {
+            "model_id": "wam:fixture-proof-alpha",
+            "artifact_kind": "dataset",
+            "artifact_key": "training",
+            "origin_revision": null,
+            "availability": "unknown",
+            "locator": null,
+            "declared_sha256": null,
+            "license_statement": null,
+            "license_source_uri": null,
+            "license_source_revision": null,
+            "source_uri": "https://example.invalid/fixture",
+            "source_revision": "git:1111111111111111111111111111111111111111",
+            "source_locator": "section α",
+            "catalog_dataset_id": "10000000-0000-4000-8000-000000000002",
+            "assertion_basis": "Synthetic declaration: é / 日本語",
+            "artifact_ref": "sha256:80a70e18acbb567522cc15bc4172dcc08b39183b4163e31e154838d74d1597a2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "successor-revision-2",
+      "expected_ref": {
+        "model_id": "wam:fixture-proof-alpha",
+        "registry_revision": "sha256:7946f2d04f68a52bb9fcf134d30f8db00ce310191f0766f699ab8abe06c292f0",
+        "canonical_url": "https://worldactionmodels.org/models/fixture-proof-alpha/"
+      },
+      "expected_export_sha256": "sha256:a01cdb639aff28c3d24e3e6d736c1f27999690b87e38e319ea0d0f549124c8ea",
+      "bundle": {
+        "profile": "wam-revision-content-proof-v1-candidate",
+        "snapshot": {
+          "profile": "wam-registry-snapshot-v1",
+          "registry_revision": "sha256:7946f2d04f68a52bb9fcf134d30f8db00ce310191f0766f699ab8abe06c292f0",
+          "members": [
+            {
+              "model_id": "wam:fixture-proof-alpha",
+              "revision": 2,
+              "revision_digest": "sha256:a28cda9e1b24b47246a6f09c229a21c1150c570f243f21ea00d2e66931f5d43f"
+            },
+            {
+              "model_id": "wam:fixture-proof-beta",
+              "revision": 1,
+              "revision_digest": "sha256:547c72ae897dd9826981488b047603aba0db5e964442198cc4d4c0fd79d4bd83"
+            }
+          ]
+        },
+        "revision": {
+          "model_id": "wam:fixture-proof-alpha",
+          "revision": 2,
+          "predecessor_revision": 1,
+          "predecessor_digest": "sha256:384e64ea7e4bfb0eeb118687e26fd292394732b7e45d0fea2a8e14d4a10fa7ea",
+          "scope": "core",
+          "classification_revision": "git:1111111111111111111111111111111111111111",
+          "coupling": "joint",
+          "substrate": "video-latents",
+          "inference_mode": "joint-prediction",
+          "architecture_basis": "curator_inferred",
+          "architecture_summary": "Synthetic architecture: café",
+          "source_uri": "https://example.invalid/fixture",
+          "source_revision": "git:1111111111111111111111111111111111111111",
+          "source_locator": "section α",
+          "source_paper_id": "10000000-0000-4000-8000-000000000001",
+          "change_reason": "Correction",
+          "artifact_refs": [
+            "sha256:0654ba41d1108488c766602bd2d27eb225fe4d6724c2422662d47251fced5322",
+            "sha256:0f92e60812b5fb3ff0c0f5083f757706a0e0d776dd9f1e5d0a05640599958622",
+            "sha256:80a70e18acbb567522cc15bc4172dcc08b39183b4163e31e154838d74d1597a2"
+          ],
+          "revision_digest": "sha256:a28cda9e1b24b47246a6f09c229a21c1150c570f243f21ea00d2e66931f5d43f"
+        },
+        "assertions": [
+          {
+            "model_id": "wam:fixture-proof-alpha",
+            "artifact_kind": "weights",
+            "artifact_key": "checkpoint",
+            "origin_revision": null,
+            "availability": "unknown",
+            "locator": null,
+            "declared_sha256": null,
+            "license_statement": null,
+            "license_source_uri": null,
+            "license_source_revision": null,
+            "source_uri": "https://example.invalid/fixture",
+            "source_revision": "git:1111111111111111111111111111111111111111",
+            "source_locator": "section α",
+            "catalog_dataset_id": null,
+            "assertion_basis": "Synthetic declaration: é / 日本語",
+            "artifact_ref": "sha256:0654ba41d1108488c766602bd2d27eb225fe4d6724c2422662d47251fced5322"
+          },
+          {
+            "model_id": "wam:fixture-proof-alpha",
+            "artifact_kind": "code",
+            "artifact_key": "source",
+            "origin_revision": "git:1111111111111111111111111111111111111111",
+            "availability": "reported_available",
+            "locator": "https://example.invalid/code-v2.tar",
+            "declared_sha256": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+            "license_statement": "MIT",
+            "license_source_uri": "https://example.invalid/license",
+            "license_source_revision": "git:1111111111111111111111111111111111111111",
+            "source_uri": "https://example.invalid/fixture",
+            "source_revision": "git:1111111111111111111111111111111111111111",
+            "source_locator": "section α",
+            "catalog_dataset_id": null,
+            "assertion_basis": "Synthetic declaration: é / 日本語",
+            "artifact_ref": "sha256:0f92e60812b5fb3ff0c0f5083f757706a0e0d776dd9f1e5d0a05640599958622"
+          },
+          {
+            "model_id": "wam:fixture-proof-alpha",
+            "artifact_kind": "dataset",
+            "artifact_key": "training",
+            "origin_revision": null,
+            "availability": "unknown",
+            "locator": null,
+            "declared_sha256": null,
+            "license_statement": null,
+            "license_source_uri": null,
+            "license_source_revision": null,
+            "source_uri": "https://example.invalid/fixture",
+            "source_revision": "git:1111111111111111111111111111111111111111",
+            "source_locator": "section α",
+            "catalog_dataset_id": "10000000-0000-4000-8000-000000000002",
+            "assertion_basis": "Synthetic declaration: é / 日本語",
+            "artifact_ref": "sha256:80a70e18acbb567522cc15bc4172dcc08b39183b4163e31e154838d74d1597a2"
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty-manifest",
+      "expected_ref": {
+        "model_id": "wam:fixture-proof-beta",
+        "registry_revision": "sha256:7946f2d04f68a52bb9fcf134d30f8db00ce310191f0766f699ab8abe06c292f0",
+        "canonical_url": "https://worldactionmodels.org/models/fixture-proof-beta/"
+      },
+      "expected_export_sha256": "sha256:af7efbfc0cc858771ca38072690ce1362165838f586ff380330d5f361826dc75",
+      "bundle": {
+        "profile": "wam-revision-content-proof-v1-candidate",
+        "snapshot": {
+          "profile": "wam-registry-snapshot-v1",
+          "registry_revision": "sha256:7946f2d04f68a52bb9fcf134d30f8db00ce310191f0766f699ab8abe06c292f0",
+          "members": [
+            {
+              "model_id": "wam:fixture-proof-alpha",
+              "revision": 2,
+              "revision_digest": "sha256:a28cda9e1b24b47246a6f09c229a21c1150c570f243f21ea00d2e66931f5d43f"
+            },
+            {
+              "model_id": "wam:fixture-proof-beta",
+              "revision": 1,
+              "revision_digest": "sha256:547c72ae897dd9826981488b047603aba0db5e964442198cc4d4c0fd79d4bd83"
+            }
+          ]
+        },
+        "revision": {
+          "model_id": "wam:fixture-proof-beta",
+          "revision": 1,
+          "predecessor_revision": null,
+          "predecessor_digest": null,
+          "scope": "core",
+          "classification_revision": "git:1111111111111111111111111111111111111111",
+          "coupling": "joint",
+          "substrate": "video-latents",
+          "inference_mode": "joint-prediction",
+          "architecture_basis": "curator_inferred",
+          "architecture_summary": "Empty manifest, synthetic",
+          "source_uri": "https://example.invalid/fixture",
+          "source_revision": "git:1111111111111111111111111111111111111111",
+          "source_locator": "section α",
+          "source_paper_id": "10000000-0000-4000-8000-000000000001",
+          "change_reason": "Initial fixture",
+          "artifact_refs": [],
+          "revision_digest": "sha256:547c72ae897dd9826981488b047603aba0db5e964442198cc4d4c0fd79d4bd83"
+        },
+        "assertions": []
+      }
+    }
+  ],
+  "frame": {
+    "fields": [
+      "wam-proof-frame-test",
+      null,
+      "",
+      "é",
+      "a:b",
+      "日本語"
+    ],
+    "expected": "sha256:a7b4f777b0598b9b33aacbf8dc2265cb2c739bf3f16385ad7549342fa1505ca2"
+  }
+}

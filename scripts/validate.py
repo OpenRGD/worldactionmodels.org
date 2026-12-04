@@ -64,3 +64,15 @@ require('affiliated model must be disclosed' in (dist/'methodology/index.html').
 require((root/'contracts/model-ref.schema.json').is_file(),'Missing owner schema')
 require(not (root/'contracts/run-evidence.schema.json').exists(),'Foreign owner schema')
 print(f'PASS {host}: {len(seen)} owned pages, unique canonical/title/description/body, valid internal links, 2 peer references, noindex, standalone build, role boundaries.')
+
+import subprocess
+subprocess.run([sys.executable, '-X', 'utf8', str(root/'contracts/model_ref_conformance.py')], check=True)
+
+# Separate synthetic revision content proof; frozen snapshot contract remains unchanged.
+subprocess.run([sys.executable, '-X', 'utf8', str(root/'contracts/revision_proof_conformance.py')], check=True)
+
+# Independent runtime parity for the public fixed golden vectors.
+subprocess.run(['node', str(root/'contracts/revision-proof-golden.mjs')], check=True)
+
+# Separate local synthetic disclosure candidate.
+subprocess.run([sys.executable, '-X', 'utf8', str(root/'contracts/disclosure_conformance.py')], check=True)

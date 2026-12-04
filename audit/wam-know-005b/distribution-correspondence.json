@@ -1,0 +1,351 @@
+{
+  "format": "wam-knowledge-distribution-correspondence-local-v1",
+  "mode": "documentary-delta-only",
+  "review_date": "2026-12-04",
+  "baseline": {
+    "commit": "d572f188e27543819ad1bf7637a3c9c98f7c6913",
+    "metadata_delta_blob": "dd9401f75579252d22e4e588d81c1e44084c88a2"
+  },
+  "coordination": {
+    "checkpoint": "WAM-SYNC-03",
+    "local_increment": 2,
+    "limit": 3,
+    "D01": "central_reconciliation_recorded",
+    "D02_D07": "PENDING"
+  },
+  "scope": {
+    "blockers": [
+      "AB01",
+      "AB02"
+    ],
+    "status": "OPEN",
+    "profiles": "two_existing_profiles_only",
+    "other_profiles": "carry_forward_HOLD",
+    "shared_contract_impact": "NONE",
+    "authority_from_delta": false
+  },
+  "cosmos": {
+    "candidate_id": "wam:cosmos-policy",
+    "profile_id": "libero-predict2",
+    "prior_pointer_id": "cosmos-checkpoint",
+    "repository": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+    "path": "Cosmos-Policy-LIBERO-Predict2-2B.pt",
+    "selected_revision": "cb689ec0e3347c13667d70a78a3447388f5c3bb8",
+    "origin_revision": "336b538a4170e92e1039eb75a1426d34916af366",
+    "parent_edges": [
+      {
+        "revision": "cb689ec0e3347c13667d70a78a3447388f5c3bb8",
+        "parent": "509f48d3a51da7a82a22ffe6d08a463090921af3",
+        "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/commit/cb689ec0e3347c13667d70a78a3447388f5c3bb8",
+        "observation": "rendered_single_parent_and_changed_paths",
+        "changed_paths": [
+          "config.json"
+        ],
+        "note": "Rendered selected commit lists one changed path, tracking configuration addition; checkpoint not listed."
+      },
+      {
+        "revision": "509f48d3a51da7a82a22ffe6d08a463090921af3",
+        "parent": "915c22f5e59fe35a8308b751e9f686cf220f31ca",
+        "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/commit/509f48d3a51da7a82a22ffe6d08a463090921af3",
+        "observation": "rendered_single_parent_and_changed_paths",
+        "changed_paths": [
+          "README.md"
+        ],
+        "note": "White-paper link update only."
+      },
+      {
+        "revision": "915c22f5e59fe35a8308b751e9f686cf220f31ca",
+        "parent": "0af3fb305777bc52434b69b0348d025959647d00",
+        "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/commit/915c22f5e59fe35a8308b751e9f686cf220f31ca",
+        "observation": "rendered_single_parent_and_changed_paths",
+        "changed_paths": [
+          "README.md"
+        ],
+        "note": "Public release date declaration changed from January 12 to January 22 2026; no weight change listed."
+      },
+      {
+        "revision": "0af3fb305777bc52434b69b0348d025959647d00",
+        "parent": "537391c00b7d5dfb99190b9a0a7bf2c01fbfc6d0",
+        "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/commit/0af3fb305777bc52434b69b0348d025959647d00",
+        "observation": "rendered_single_parent_and_changed_paths",
+        "changed_paths": [
+          "README.md"
+        ],
+        "note": "Card replaced historical base-license reference with explicit NSCLv1; no weight change listed."
+      },
+      {
+        "revision": "537391c00b7d5dfb99190b9a0a7bf2c01fbfc6d0",
+        "parent": "843950f17acbffada856579b950fa0382c749c55",
+        "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/commit/537391c00b7d5dfb99190b9a0a7bf2c01fbfc6d0",
+        "observation": "rendered_single_parent_and_changed_paths",
+        "changed_paths": [
+          "libero_t5_embeddings.pkl"
+        ],
+        "note": "Cache addition and parent observed; no checkpoint change listed."
+      }
+    ],
+    "missing_edge": {
+      "from": "843950f17acbffada856579b950fa0382c749c55",
+      "to": "336b538a4170e92e1039eb75a1426d34916af366",
+      "from_tree_url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/tree/843950f17acbffada856579b950fa0382c749c55",
+      "to_tree_url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/tree/336b538a4170e92e1039eb75a1426d34916af366",
+      "commit_url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/commit/843950f17acbffada856579b950fa0382c749c55",
+      "observation": "both_trees_rendered_parent_diff_unavailable",
+      "note": "Both rendered trees list checkpoint with same last-change origin link and rounded size, but do not establish direct parent relation. History counts are not parent proofs. Exact statistics commit diff not retrieved; do not infer missing edge."
+    },
+    "pointer_pages": [
+      {
+        "revision": "509f48d3a51da7a82a22ffe6d08a463090921af3",
+        "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/blob/509f48d3a51da7a82a22ffe6d08a463090921af3/Cosmos-Policy-LIBERO-Predict2-2B.pt",
+        "last_change_commit": "336b538a4170e92e1039eb75a1426d34916af366",
+        "declared_sha256": "8818528d8c9150cda0ddf8c711b0f221b21dac8ac379bd26d5690235954d33e2",
+        "xet_hash": "c86c9427e3575b9b22048a0b5e202c7d01a0abf61ebdd6c09b203c67d28fa8d5",
+        "remote_size_label": "3.91 GB",
+        "observation": "rendered_revision_file_pointer"
+      },
+      {
+        "revision": "336b538a4170e92e1039eb75a1426d34916af366",
+        "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/blob/336b538a4170e92e1039eb75a1426d34916af366/Cosmos-Policy-LIBERO-Predict2-2B.pt",
+        "last_change_commit": "336b538a4170e92e1039eb75a1426d34916af366",
+        "declared_sha256": "8818528d8c9150cda0ddf8c711b0f221b21dac8ac379bd26d5690235954d33e2",
+        "xet_hash": "c86c9427e3575b9b22048a0b5e202c7d01a0abf61ebdd6c09b203c67d28fa8d5",
+        "remote_size_label": "3.91 GB",
+        "observation": "rendered_revision_file_pointer"
+      }
+    ],
+    "selected_tree_url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/tree/cb689ec0e3347c13667d70a78a3447388f5c3bb8",
+    "selected_file_url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/blob/cb689ec0e3347c13667d70a78a3447388f5c3bb8/Cosmos-Policy-LIBERO-Predict2-2B.pt",
+    "selected_file_observation": "not_retrieved",
+    "selected_direct_sha256": null,
+    "confidence": "publisher_parent_pointer_and_selected_diff_concordance",
+    "complete_origin_parent_chain": false,
+    "independent_git_membership_verified": false,
+    "derived_publisher_candidate": {
+      "sha256": "8818528d8c9150cda0ddf8c711b0f221b21dac8ac379bd26d5690235954d33e2",
+      "byte_length": 3913017345,
+      "basis": "prior_origin_lfs_and_immediate_parent_pointer_and_selected_diff",
+      "independently_approved": false
+    },
+    "release_note": {
+      "license_transition_commit": "0af3fb305777bc52434b69b0348d025959647d00",
+      "release_date_edit_commit": "915c22f5e59fe35a8308b751e9f686cf220f31ca",
+      "release_date_declarations": [
+        "2026-01-12",
+        "2026-01-22"
+      ],
+      "note": "Observed document history, not license clearance or actual first-public-availability evidence. Initial upload December 2025 is not equated to public release. Scope/version-specific rights decision belongs to AB03."
+    },
+    "code_link": {
+      "id": "cosmos-guide",
+      "repository": "https://github.com/NVlabs/cosmos-policy",
+      "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+      "path": "LIBERO.md",
+      "git_blob": "6640360c6b4d0fe5cedf8418212ba0946e0f7616",
+      "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/LIBERO.md",
+      "note": "Pinned guide points to same HF repository, statistics and cache by name, not immutable model release. Historical card reports 40000 training steps; guide run_id_note contains chkpt45000. A run label is not checkpoint training-step evidence."
+    },
+    "decision": "HOLD"
+  },
+  "parvulus": {
+    "candidate_id": "wam:parvulus",
+    "profile_id": "action-only-libero",
+    "repository": "https://huggingface.co/aasivas/Parvulus",
+    "code_sources": [
+      {
+        "id": "project-link",
+        "repository": "https://github.com/aasivas/Parvulus",
+        "revision": "f4aaecaf34d9da395494d40ffce9439f3cff8124",
+        "path": "docs/index.html",
+        "git_blob": "8e9852d4787342a600cf012bc14b578215564c90",
+        "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/docs/index.html",
+        "note": "Exact project page names HF repository as model weights destination; links arXiv and OpenReview. Explicit publisher project-level association only."
+      },
+      {
+        "id": "git-infer",
+        "repository": "https://github.com/aasivas/Parvulus",
+        "revision": "f4aaecaf34d9da395494d40ffce9439f3cff8124",
+        "path": "infer.py",
+        "git_blob": "f001d117d3185375052f07f47d1e94b04a0c8d47",
+        "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/infer.py",
+        "note": "Git CLI expects local .pt checkpoint, defaults to step_80000.pt, forwards checkpoint path."
+      },
+      {
+        "id": "git-policy",
+        "repository": "https://github.com/aasivas/Parvulus",
+        "revision": "f4aaecaf34d9da395494d40ffce9439f3cff8124",
+        "path": "policy.py",
+        "git_blob": "051bb91a12237ebe58aa15611d9c1ee801850ab5",
+        "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/policy.py",
+        "note": "Pinned Git wrapper uses ParvulusPolicy, disables auxiliary decoders; .pt/state_dict and permissive partial loading. No proof this is distributed HF wrapper."
+      },
+      {
+        "id": "git-benchmark",
+        "repository": "https://github.com/aasivas/Parvulus",
+        "revision": "f4aaecaf34d9da395494d40ffce9439f3cff8124",
+        "path": "scripts/evaluate_paper_benchmarks.sh",
+        "git_blob": "c1471e2dcb3a8aea1d1fea55c1b2803de4577adb",
+        "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/scripts/evaluate_paper_benchmarks.sh",
+        "note": "Git script default step_80000.pt and 10 trials/task (400 across 40 tasks); alternatives explicitly configurable. Not bound to indexed HF 6000-trial claim."
+      },
+      {
+        "id": "git-text",
+        "repository": "https://github.com/aasivas/Parvulus",
+        "revision": "f4aaecaf34d9da395494d40ffce9439f3cff8124",
+        "path": "src/text_encoder.py",
+        "git_blob": "f31aab3f35098f7f7dc6d7c0a23a60fafff45b9f",
+        "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/src/text_encoder.py",
+        "note": "Pinned code requests T5 model/revision and trainable projection. Does not verify trained projection pairing with distributed weights."
+      }
+    ],
+    "project_link": {
+      "target": "https://huggingface.co/aasivas/Parvulus",
+      "basis": "exact_git_project_page_link",
+      "git_source": "project-link",
+      "project_association_documented": true
+    },
+    "indexed_distribution": {
+      "url": "https://huggingface.co/aasivas/Parvulus",
+      "observation": "search_index_only",
+      "direct_card_retrieved": false,
+      "declared_path": "parvulus.safetensors",
+      "declared_alias": "model.safetensors",
+      "declared_entrypoint": "ParvulusInference",
+      "declared_format": "safetensors",
+      "declared_license": "Apache-2.0",
+      "declared_t5_repository": "https://huggingface.co/google-t5/t5-small",
+      "declared_t5_revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+      "note": "Indexed publisher card describes action-only bundle, distinct inference entrypoint, T5 dependency, full and auxiliary variants. Direct source files and immutable HF release not available; metadata claims not corroborated by inspected distribution bytes."
+    },
+    "distribution_revision": null,
+    "policy_sha256": null,
+    "policy_byte_length": null,
+    "alias_equivalence_verified": false,
+    "code_to_weights_correspondence_verified": false,
+    "projection_correspondence_verified": false,
+    "benchmark_correspondence_verified": false,
+    "decision": "HOLD",
+    "discrepancy": "Pinned Git CLI and policy class use local training .pt path; indexed HF card names a Safetensors bundle and ParvulusInference class. Shared project and T5 revision do not prove compatibility. Preserve selected action-only scope; no native, hybrid, full, auxiliary, alias or ONNX substitution."
+  },
+  "companion": {
+    "candidate_id": "wam:parvulus",
+    "profile_id": "action-only-libero",
+    "prior_source": "t5-tree",
+    "path": "tokenizer_config.json",
+    "repository": "https://huggingface.co/google-t5/t5-small",
+    "selected_revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+    "origin_revision": "ad26363d1dadacd02b8d1b627db00a2db488fcf7",
+    "origin_parent": "5bf53e1f76b1430d9302d735c613c5f5677e32a6",
+    "selected_tree_url": "https://huggingface.co/google-t5/t5-small/tree/df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+    "origin_diff_url": "https://huggingface.co/google-t5/t5-small/commit/ad26363d1dadacd02b8d1b627db00a2db488fcf7",
+    "origin_file_url": "https://huggingface.co/google-t5/t5-small/blob/ad26363d1dadacd02b8d1b627db00a2db488fcf7/tokenizer_config.json",
+    "selected_commit_url": "https://huggingface.co/google-t5/t5-small/commit/df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+    "observation": "selected_tree_last_change_and_origin_text_diff",
+    "declared_size_label": "2.32 kB",
+    "added_lines": 111,
+    "selected_commit_changed_paths": [
+      "onnx/decoder_model.onnx",
+      "onnx/decoder_model_merged.onnx",
+      "onnx/decoder_model_merged_quantized.onnx",
+      "onnx/decoder_model_quantized.onnx",
+      "onnx/decoder_with_past_model.onnx",
+      "onnx/decoder_with_past_model_quantized.onnx",
+      "onnx/encoder_model.onnx",
+      "onnx/encoder_model_quantized.onnx"
+    ],
+    "declared_max_length": 512,
+    "declared_extra_ids": 100,
+    "exact_byte_length": null,
+    "declared_sha256": null,
+    "decision": "HOLD",
+    "note": "Selected tree links original tokenizer config addition; origin rendered text/diff identifies tokenizer metadata, not exact raw bytes or loader selection. Selected commit lists only ONNX additions; those remain excluded. No complete ancestry proof, no length estimate from rendered lines and no tokenizer substitution."
+  },
+  "bounded_attempts": [
+    {
+      "id": "cosmos-selected-pointer",
+      "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/blob/cb689ec0e3347c13667d70a78a3447388f5c3bb8/Cosmos-Policy-LIBERO-Predict2-2B.pt?code=true",
+      "status": "not_retrieved"
+    },
+    {
+      "id": "cosmos-statistics-commit",
+      "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/commit/843950f17acbffada856579b950fa0382c749c55",
+      "status": "not_retrieved"
+    },
+    {
+      "id": "cosmos-statistics-parent-file",
+      "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/blob/509f48d3a51da7a82a22ffe6d08a463090921af3/libero_dataset_statistics.json",
+      "status": "not_retrieved"
+    },
+    {
+      "id": "cosmos-config-source",
+      "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/blob/cb689ec0e3347c13667d70a78a3447388f5c3bb8/config.json?code=true",
+      "status": "not_retrieved"
+    },
+    {
+      "id": "parvulus-card",
+      "url": "https://huggingface.co/aasivas/Parvulus",
+      "status": "not_retrieved"
+    },
+    {
+      "id": "parvulus-tree",
+      "url": "https://huggingface.co/aasivas/Parvulus/tree/main",
+      "status": "not_retrieved"
+    },
+    {
+      "id": "parvulus-api",
+      "url": "https://huggingface.co/api/models/aasivas/Parvulus?blobs=true",
+      "status": "not_retrieved"
+    },
+    {
+      "id": "parvulus-infer",
+      "url": "https://huggingface.co/aasivas/Parvulus/blob/main/infer.py",
+      "status": "not_retrieved"
+    },
+    {
+      "id": "parvulus-config",
+      "url": "https://huggingface.co/aasivas/Parvulus/blob/main/config.json",
+      "status": "not_retrieved"
+    },
+    {
+      "id": "t5-tree-api",
+      "url": "https://huggingface.co/api/models/google-t5/t5-small/tree/df1b051c49625cf57a3d0d8d3863ed4d13564fe4?expand=true",
+      "status": "not_retrieved"
+    },
+    {
+      "id": "t5-selected-tokenizer-config",
+      "url": "https://huggingface.co/google-t5/t5-small/blob/df1b051c49625cf57a3d0d8d3863ed4d13564fe4/tokenizer_config.json",
+      "status": "not_retrieved"
+    },
+    {
+      "id": "t5-selected-spiece",
+      "url": "https://huggingface.co/google-t5/t5-small/blob/df1b051c49625cf57a3d0d8d3863ed4d13564fe4/spiece.model",
+      "status": "not_retrieved"
+    }
+  ],
+  "residual": {
+    "prior_unknown_integer_file_refs": 9,
+    "new_integer_declarations": 0,
+    "new_direct_selected_digest_declarations": 0,
+    "carried_forward": "All 005A file refs and rights/size/hash observations unchanged; gated VAE still unqualified, no new metadata attempt implies access.",
+    "next_decision": "Request independent publisher/release metadata evidence through regia if public surface remains unavailable. Do not endlessly repeat search or create an alternative manifest."
+  },
+  "authority": {
+    "approved_expected_sha256": null,
+    "approved_expected_byte_length": null,
+    "observed_sha256": null,
+    "observed_byte_length": null,
+    "acquisition": false,
+    "custody": false,
+    "rights": false,
+    "loader": false,
+    "execution": false,
+    "publication": false
+  },
+  "phase_boundary": {
+    "AB12": "unselected",
+    "AB13": "unselected",
+    "AB14": "deferred",
+    "gates": "NOT_RUN",
+    "vectors": "NOT_RUN",
+    "decisions": "D02_D07_PENDING"
+  }
+}
