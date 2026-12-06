@@ -72,7 +72,7 @@ elements.scope.value='core';elements.coverage.value='detailed';handlers.change()
 assert.deepEqual(cards.map(x=>x.hidden),[false,true,true]);
 elements.search.value='missing';handlers.input();
 assert.equal(elements['no-results'].hidden,false);
-elements.search.value='';elements.scope.value='';elements.coverage.value='';handlers.reset();
+let resetPrevented=false;handlers.reset({preventDefault:()=>{resetPrevented=true}});assert.ok(resetPrevented);
 assert.deepEqual(cards.map(x=>x.hidden),[false,false,false]);
 let prevented=false;handlers.submit({preventDefault:()=>{prevented=true}});assert.ok(prevented);
 console.log('PASS local Explorer: 13 HTML pages, exact output list, 7 catalog identities, local links, filter behavior, preview isolation and deterministic rebuild; browser acceptance is a separate step');

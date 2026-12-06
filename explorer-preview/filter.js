@@ -47,7 +47,7 @@ if(form){
  readContext();form.hidden=false;
  form.addEventListener('submit',e=>{e.preventDefault();update()});
  form.addEventListener('input',update);form.addEventListener('change',update);
- form.addEventListener('reset',()=>queueMicrotask(update));
+ form.addEventListener('reset',event=>{event.preventDefault();q.value='';s.value='';c.value='';update();});
  if(liveBrowser){
   window.addEventListener('popstate',()=>{readContext();update()});
   window.addEventListener('pageshow',()=>{readContext();update()});
