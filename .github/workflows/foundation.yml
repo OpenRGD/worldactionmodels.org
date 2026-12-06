@@ -44,3 +44,8 @@ jobs:
 
       - name: Release provenance and distribution correspondence inventory conformance
         run: python3 -X utf8 scripts/test_distribution_correspondence.py
+
+      - name: Local registry read projection and isolated Explorer preview
+        run: |
+          python3 -X utf8 scripts/test_registry_read_model.py
+          node scripts/test_registry_explorer.mjs
