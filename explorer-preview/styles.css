@@ -17,3 +17,27 @@ button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visi
 .table-wrap{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:8px;margin:.7rem 0}table{border-collapse:collapse;width:100%;font-size:.86rem;background:var(--panel);text-align:left}th,td{padding:.75rem;vertical-align:top;min-width:90px;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}thead th{background:#edf4f2;color:var(--ink);font-weight:650}tbody th{font-weight:600;min-width:140px}td code,th code{overflow-wrap:anywhere;word-break:break-word}td ul{margin:0;padding-left:1rem}tr:last-child td,tr:last-child th{border-bottom:0}td{max-width:380px}.empty{padding:1rem;background:#edf4f2;border-radius:8px;color:var(--muted)}code{overflow-wrap:anywhere}
 @media(max-width:850px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}}
 @media(max-width:550px){.filters{grid-template-columns:1fr}.title-row{align-items:flex-start;flex-wrap:wrap}.mini{grid-template-columns:90px 1fr}.profile summary{align-items:flex-start}.profile-body{padding:.65rem}}
+
+/* READ-01B: readable phase and evidence cards, preserve semantics and reflow. */
+.provenance{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:1rem 0}
+.back-catalog,.jump-links a,.detail-link{display:inline-flex;align-items:center;min-height:44px}
+.profile-index,.component-grid,.file-grid,.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:.8rem;margin:1rem 0;min-width:0}
+.profile-jump{display:grid;gap:.25rem;padding:1rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-decoration:none;min-width:0;overflow-wrap:anywhere}
+.profile-jump strong{text-decoration:underline;text-underline-offset:.2em}
+.profile-jump span{color:var(--muted)}
+.phase-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:.6rem;margin:1rem 0}
+.phase-summary a{display:grid;gap:.2rem;padding:.75rem;border:1px solid var(--line);border-radius:8px;min-width:0}
+.phase-summary strong{font-size:1.25rem}.phase-summary span{font-size:.86rem}
+.subpanel{border:1px solid var(--line);border-radius:8px;margin:.75rem 0;min-width:0;background:var(--panel)}
+.subpanel>summary{display:list-item;padding:.8rem;cursor:pointer;min-height:44px;overflow-wrap:anywhere;font-weight:650}
+.subpanel[open]>summary{border-bottom:1px solid var(--line)}
+.subpanel-body{padding:.75rem;min-width:0}
+.component-card,.file-card,.evidence-card{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:1rem;min-width:0;overflow-wrap:anywhere}
+.component-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem}.component-card h4,.file-card h4,.evidence-card h3{margin:0 0 .4rem;line-height:1.4;font-size:1rem}
+.file-card .facts{display:block;font-size:.86rem;margin:.75rem 0}.facts dt{font-weight:650;margin-top:.7rem}.facts dd{margin:.2rem 0 0;overflow-wrap:anywhere}
+.file-card code,.evidence-card code,.component-card code{overflow-wrap:anywhere;word-break:break-word}
+.verification-note{font-size:.85rem;border-top:1px solid var(--line);padding-top:.75rem;margin:.75rem 0 0}
+.jump-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem}.evidence-tools{display:flex;align-items:end;gap:1rem;flex-wrap:wrap;margin:1rem 0}.evidence-tools label{display:grid;gap:.4rem;font-size:.85rem;font-weight:650;flex:1;min-width:0}.evidence-tools input{width:100%}.evidence-tools p{margin:0}
+[id]{scroll-margin-top:1rem}.profile-body,.profile,.table-wrap,.card,.metric,.grid>*{min-width:0}
+.tabs a,summary,button{min-height:44px}.tabs a{display:inline-flex;align-items:center}
+@media(max-width:550px){.profile-index,.component-grid,.file-grid,.evidence-grid{grid-template-columns:minmax(0,1fr)}.phase-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-body,.subpanel-body{padding:.55rem}.component-card,.file-card,.evidence-card{padding:.75rem}.profile>summary{flex-wrap:wrap;gap:.4rem}.profile>summary>span:first-child{min-width:0}.filters{padding:.8rem}.evidence-tools{display:grid;grid-template-columns:minmax(0,1fr)}.metric strong{overflow-wrap:anywhere}.tabs{gap:.4rem .8rem}}

@@ -43,6 +43,9 @@ const cosmos=readFileSync(new URL('models/cosmos-policy/index.html',preview),'ut
 assert.ok(cosmos.includes('Historical declaration (not selected pin)')&&cosmos.includes('t5-cache-miss-path')&&cosmos.includes('base-visual-tokenizer'));
 const par=readFileSync(new URL('models/parvulus/index.html',preview),'utf8');
 assert.ok(par.includes('projected-embedding-cache')&&par.includes('No admitted model revision'));
+assert.ok(catalog.includes('data-catalog-context')&&catalog.includes('Pending rights scopes'));
+assert.ok(cosmos.includes('phase-libero-predict2-inference')&&cosmos.includes('files-libero-predict2')&&cosmos.includes('rights-libero-predict2-cosmos-policy'));
+assert.ok(par.includes('id="evidence-search"')&&par.includes('data-catalog-context'));
 const historical=readFileSync(new URL('revision-lab/historical-revision-1/index.html',preview),'utf8');
 assert.ok(historical.includes('Synthetic content membership verified')&&!historical.includes('example.invalid'));
 assert.equal(readFileSync(new URL('robots.txt',preview),'utf8'),'User-agent: *\nDisallow: /\n');
@@ -72,4 +75,4 @@ assert.equal(elements['no-results'].hidden,false);
 elements.search.value='';elements.scope.value='';elements.coverage.value='';handlers.reset();
 assert.deepEqual(cards.map(x=>x.hidden),[false,false,false]);
 let prevented=false;handlers.submit({preventDefault:()=>{prevented=true}});assert.ok(prevented);
-console.log('PASS local Explorer: 13 HTML pages, exact output list, 7 catalog identities, local links, filter behavior, preview isolation and deterministic rebuild; browser acceptance not run');
+console.log('PASS local Explorer: 13 HTML pages, exact output list, 7 catalog identities, local links, filter behavior, preview isolation and deterministic rebuild; browser acceptance is a separate step');

@@ -49,3 +49,6 @@ jobs:
         run: |
           python3 -X utf8 scripts/test_registry_read_model.py
           node scripts/test_registry_explorer.mjs
+
+      - name: Real browser Registry Explorer UX acceptance (installed Chromium)
+        run: node scripts/test_registry_explorer_browser.mjs
