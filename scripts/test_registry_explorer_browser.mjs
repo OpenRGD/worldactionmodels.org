@@ -89,7 +89,7 @@ async function click(selector){
  await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:pos.x,y:pos.y,button:'left',clickCount:1});
 }
 async function key(key,code,vk){
- await call('Input.dispatchKeyEvent',{type:'keyDown',key,code,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk});
+ await call('Input.dispatchKeyEvent',{type:'keyDown',key,code,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk,...(key==='Enter'?{text:'\r',unmodifiedText:'\r'}:key===' '?{text:' ',unmodifiedText:' '}: {})});
  await call('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk});
 }
 async function input(id,text){
@@ -196,7 +196,8 @@ try{
  check('native summary closes by pointer',await value('!document.getElementById("profile-libero-predict2").open'));
  await value('document.querySelector("#profile-libero-predict2 > summary").focus()');
  await key('Enter','Enter',13);
- check('native summary opens by keyboard',await value('document.getElementById("profile-libero-predict2").open'));
+ await wait('document.getElementById("profile-libero-predict2").open','native keyboard activation');
+ check('native summary opens by keyboard',true);
  await click('a[href="#files-libero-predict2"]');
  await wait('document.getElementById("files-libero-predict2").open','nested file fragment');
  check('file evidence reveals all 14 exact references',await value('document.querySelectorAll("#files-libero-predict2 .file-card").length===14'));
