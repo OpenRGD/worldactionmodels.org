@@ -74,10 +74,10 @@ async function wait(expression,reason,timeout=6500){
  while(Date.now()<until){if(await value(expression))return;await sleep(75);}
  throw Error('Browser readiness: '+reason);
 }
-async function go(path){
- const expected=origin+path;
- const r=await call('Page.navigate',{url:expected});
- assert.ok(!r.errorText,r.errorText);
+async function go(path,normalized=path){
+ const expected=origin+normalized;
+ const r=await call('Page.navigate',{url:origin+path});
+ assert.ok(!r.errorText,path+': '+r.errorText);
  await wait('location.href === '+JSON.stringify(expected)+' && document.readyState === "complete"','navigate '+path);
  // Hash targets and page scripts can settle on the next animation frame.
  await value('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))');
@@ -110,7 +110,7 @@ async function layout(name){
  }
 }
 try{
- chrome=spawn(executable,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--disable-component-update','--disable-sync','--disable-extensions','--no-first-run','--no-default-browser-check','--metrics-recording-only','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost','--user-data-dir='+temp,'--remote-debugging-pipe','about:blank'],{stdio:['ignore','ignore','pipe','pipe','pipe']});
+ chrome=spawn(executable,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--disable-component-update','--disable-sync','--disable-extensions','--no-first-run','--no-default-browser-check','--metrics-recording-only','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost','--user-data-dir='+temp,'--remote-debugging-pipe','about:blank'],{stdio:['ignore','ignore','pipe','pipe','pipe']});
  chrome.stderr.resume();
  chrome.on('error',failPending);chrome.on('exit',()=>failPending(Error('Browser exited')));
  chrome.stdio[4].on('data',chunk=>{
@@ -184,7 +184,7 @@ try{
  await click('button[type="reset"]');
  await wait('document.getElementById("result-count").textContent==="7 of 7 records"','reset');
  check('reset clears local query',await value('location.search===""'));
- await go('/models/?scope=invalid&coverage=wrong&extra=ignore');
+ await go('/models/?scope=invalid&coverage=wrong&extra=ignore','/models/');
  await wait('location.search===""','invalid params removed');
  check('invalid filter values safely normalized',await value('document.querySelectorAll(".model-card:not([hidden])").length===7'));
 
