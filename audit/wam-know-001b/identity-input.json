@@ -1,0 +1,912 @@
+{
+  "format": "wam-identity-review-input-v1",
+  "mode": "offline_fixture_only",
+  "source_audit": {
+    "commit": "8461b9344f1e30024be68cca067ad67d4d3aa99f",
+    "blob": "2ba58d84cac0e82f84306198e96a76f0ec947983"
+  },
+  "date": "2026-12-03",
+  "families": [
+    {
+      "candidate_id": "wam:unipi",
+      "paper": {
+        "title": "Learning Universal Policies via Text-Guided Video Generation",
+        "arxiv": "2302.00111",
+        "observed_version": 3,
+        "observation": "abstract_read",
+        "dois": [
+          "10.52202/075280-0403"
+        ]
+      },
+      "family_aliases": [
+        "UniPi"
+      ],
+      "family_urls": [
+        "https://universal-policy.github.io/unipi/",
+        "https://research.google/blog/unipi-learning-universal-policies-via-text-guided-video-generation/"
+      ],
+      "paper_urls": [
+        "https://arxiv.org/abs/2302.00111",
+        "https://proceedings.neurips.cc/paper_files/paper/2023/hash/1d5b9233ad716a43be5c0d3023cb82d0-Abstract-Conference.html",
+        "https://doi.org/10.52202/075280-0403"
+      ],
+      "artifact_urls": [],
+      "related_only_urls": [
+        "https://github.com/flow-diffusion/AVDC"
+      ],
+      "nodes": [
+        {
+          "key": "original-method",
+          "kind": "member_candidate",
+          "label": "Original UniPi method",
+          "relation": "candidate_member_of",
+          "parent": null,
+          "source": {
+            "url": "https://arxiv.org/abs/2302.00111v3",
+            "revision": null,
+            "observation": "public_metadata"
+          },
+          "note": "Architecture-level candidate; not an executable release.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "avdc",
+          "kind": "related_work",
+          "label": "AVDC",
+          "relation": "related_work",
+          "parent": null,
+          "source": {
+            "url": "https://universal-policy.github.io/unipi/",
+            "revision": null,
+            "observation": "public_metadata"
+          },
+          "note": "Linked related code is not an alias or proof of original UniPi artifact identity.",
+          "identity_status": "not_reviewed"
+        }
+      ]
+    },
+    {
+      "candidate_id": "wam:vpp",
+      "paper": {
+        "title": "Video Prediction Policy: A Generalist Robot Policy with Predictive Visual Representations",
+        "arxiv": "2412.14803",
+        "observed_version": 2,
+        "observation": "abstract_read",
+        "dois": []
+      },
+      "family_aliases": [
+        "VPP",
+        "Video Prediction Policy"
+      ],
+      "family_urls": [
+        "https://video-prediction-policy.github.io/",
+        "https://github.com/roboterax/video-prediction-policy"
+      ],
+      "paper_urls": [
+        "https://arxiv.org/abs/2412.14803",
+        "https://proceedings.mlr.press/v267/hu25g.html"
+      ],
+      "artifact_urls": [
+        "https://huggingface.co/yjguo/svd-robot",
+        "https://huggingface.co/yjguo/svd-robot-calvin-ft",
+        "https://huggingface.co/yjguo/dp-calvin"
+      ],
+      "related_only_urls": [
+        "https://arxiv.org/abs/2610.10270",
+        "https://github.com/roboterax/video-prediction-policy-2",
+        "https://robert-gyj.github.io/video-prediction-policy-2/"
+      ],
+      "nodes": [
+        {
+          "key": "original-method",
+          "kind": "member_candidate",
+          "label": "Original VPP method",
+          "relation": "candidate_member_of",
+          "parent": null,
+          "source": {
+            "url": "https://arxiv.org/abs/2412.14803v2",
+            "revision": null,
+            "observation": "public_metadata"
+          },
+          "note": "Architecture candidate; exact trained instances separate.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "svd-robot",
+          "kind": "component",
+          "label": "SVD robot video predictor",
+          "relation": "component_of",
+          "parent": "original-method",
+          "source": {
+            "url": "https://github.com/roboterax/video-prediction-policy/blob/75cf37ad0f537627e1a3aa9a04bab70324ec27ff/README.md",
+            "revision": "git:75cf37ad0f537627e1a3aa9a04bab70324ec27ff",
+            "observation": "public_metadata"
+          },
+          "note": "Reported predictive checkpoint, not a complete action policy.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "svd-robot-calvin",
+          "kind": "component",
+          "label": "CALVIN video predictor",
+          "relation": "component_of",
+          "parent": "original-method",
+          "source": {
+            "url": "https://github.com/roboterax/video-prediction-policy/blob/75cf37ad0f537627e1a3aa9a04bab70324ec27ff/README.md",
+            "revision": "git:75cf37ad0f537627e1a3aa9a04bab70324ec27ff",
+            "observation": "public_metadata"
+          },
+          "note": "Separate predictive component.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "dp-calvin",
+          "kind": "component",
+          "label": "CALVIN action model",
+          "relation": "component_of",
+          "parent": "original-method",
+          "source": {
+            "url": "https://github.com/roboterax/video-prediction-policy/blob/75cf37ad0f537627e1a3aa9a04bab70324ec27ff/README.md",
+            "revision": "git:75cf37ad0f537627e1a3aa9a04bab70324ec27ff",
+            "observation": "public_metadata"
+          },
+          "note": "Reported action checkpoint, needs matching video/text components.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "calvin-assembly",
+          "kind": "configuration",
+          "label": "CALVIN policy assembly",
+          "relation": "configuration_of",
+          "parent": "original-method",
+          "source": {
+            "url": "https://github.com/roboterax/video-prediction-policy/blob/75cf37ad0f537627e1a3aa9a04bab70324ec27ff/README.md",
+            "revision": "git:75cf37ad0f537627e1a3aa9a04bab70324ec27ff",
+            "observation": "public_metadata"
+          },
+          "note": "Assembly of video/action/text components; no byte-verified manifest.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "metaworld",
+          "kind": "evaluation_context",
+          "label": "MetaWorld",
+          "relation": "evaluation_of",
+          "parent": "original-method",
+          "source": {
+            "url": "https://video-prediction-policy.github.io/",
+            "revision": null,
+            "observation": "public_metadata"
+          },
+          "note": "Benchmark context, not identity.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "panda",
+          "kind": "evaluation_context",
+          "label": "Panda",
+          "relation": "evaluation_of",
+          "parent": "original-method",
+          "source": {
+            "url": "https://video-prediction-policy.github.io/",
+            "revision": null,
+            "observation": "public_metadata"
+          },
+          "note": "Embodiment/evaluation context.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "xhand",
+          "kind": "evaluation_context",
+          "label": "XHand",
+          "relation": "evaluation_of",
+          "parent": "original-method",
+          "source": {
+            "url": "https://video-prediction-policy.github.io/",
+            "revision": null,
+            "observation": "public_metadata"
+          },
+          "note": "Embodiment/evaluation context.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "vpp2",
+          "kind": "related_work",
+          "label": "Video Prediction Policy 2",
+          "relation": "possible_successor",
+          "parent": null,
+          "source": {
+            "url": "https://arxiv.org/abs/2610.10270",
+            "revision": null,
+            "observation": "public_metadata"
+          },
+          "note": "Independent paper and reported altered architecture; family lineage needs review, not an alias, revision, or eighth admission.",
+          "identity_status": "not_reviewed"
+        }
+      ]
+    },
+    {
+      "candidate_id": "wam:dreamzero",
+      "paper": {
+        "title": "World Action Models are Zero-shot Policies",
+        "arxiv": "2602.15922",
+        "observed_version": 1,
+        "observation": "abstract_read",
+        "dois": []
+      },
+      "family_aliases": [
+        "DreamZero"
+      ],
+      "family_urls": [
+        "https://dreamzero0.github.io/",
+        "https://github.com/dreamzero0/dreamzero"
+      ],
+      "paper_urls": [
+        "https://arxiv.org/abs/2602.15922"
+      ],
+      "artifact_urls": [
+        "https://huggingface.co/GEAR-Dreams/DreamZero-DROID",
+        "https://huggingface.co/GEAR-Dreams/DreamZero-AgiBot"
+      ],
+      "related_only_urls": [],
+      "nodes": [
+        {
+          "key": "joint-policy",
+          "kind": "member_candidate",
+          "label": "Joint predictive policy method",
+          "relation": "candidate_member_of",
+          "parent": null,
+          "source": {
+            "url": "https://arxiv.org/abs/2602.15922",
+            "revision": null,
+            "observation": "public_metadata"
+          },
+          "note": "Potential member boundary; no approved member key.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "droid",
+          "kind": "checkpoint_candidate",
+          "label": "DreamZero-DROID",
+          "relation": "checkpoint_of",
+          "parent": "joint-policy",
+          "source": {
+            "url": "https://huggingface.co/GEAR-Dreams/DreamZero-DROID",
+            "revision": null,
+            "observation": "public_metadata"
+          },
+          "note": "Distinct reported trained checkpoint; do not inherit terms from AgiBot.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "agibot",
+          "kind": "checkpoint_candidate",
+          "label": "DreamZero-AgiBot",
+          "relation": "checkpoint_of",
+          "parent": "joint-policy",
+          "source": {
+            "url": "https://huggingface.co/GEAR-Dreams/DreamZero-AgiBot",
+            "revision": null,
+            "observation": "prior_audit"
+          },
+          "note": "Distinct card listing; no identity equivalence established.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "yam-adaptation",
+          "kind": "unresolved_variant",
+          "label": "YAM adaptation",
+          "relation": "variant_review_of",
+          "parent": "joint-policy",
+          "source": {
+            "url": "https://dreamzero0.github.io/",
+            "revision": null,
+            "observation": "prior_audit"
+          },
+          "note": "Adaptation reported; exact checkpoint and interface unresolved.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "flash",
+          "kind": "configuration",
+          "label": "DreamZero-Flash",
+          "relation": "configuration_of",
+          "parent": "joint-policy",
+          "source": {
+            "url": "https://huggingface.co/GEAR-Dreams/DreamZero-DROID",
+            "revision": null,
+            "observation": "public_metadata"
+          },
+          "note": "Reported model/system optimization; determine whether changed weights or architecture before identity decision.",
+          "identity_status": "not_reviewed"
+        }
+      ]
+    },
+    {
+      "candidate_id": "wam:cosmos-policy",
+      "paper": {
+        "title": "Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning",
+        "arxiv": "2601.16163",
+        "observed_version": 1,
+        "observation": "abstract_read",
+        "dois": []
+      },
+      "family_aliases": [
+        "Cosmos Policy"
+      ],
+      "family_urls": [
+        "https://research.nvidia.com/labs/cosmos-lab/cosmos-policy/",
+        "https://research.nvidia.com/labs/dir/cosmos-policy/",
+        "https://github.com/NVlabs/cosmos-policy"
+      ],
+      "paper_urls": [
+        "https://arxiv.org/abs/2601.16163"
+      ],
+      "artifact_urls": [
+        "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+        "https://huggingface.co/nvidia/Cosmos-Policy-RoboCasa-Predict2-2B",
+        "https://huggingface.co/nvidia/Cosmos-Policy-ALOHA-Predict2-2B",
+        "https://huggingface.co/nvidia/Cosmos-Policy-ALOHA-Planning-Model-Predict2-2B"
+      ],
+      "related_only_urls": [],
+      "nodes": [
+        {
+          "key": "predict2-policy",
+          "kind": "member_candidate",
+          "label": "Predict2-based policy",
+          "relation": "candidate_member_of",
+          "parent": null,
+          "source": {
+            "url": "https://arxiv.org/abs/2601.16163",
+            "revision": null,
+            "observation": "public_metadata"
+          },
+          "note": "Candidate member; original policy architecture.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "libero-predict2",
+          "kind": "checkpoint_candidate",
+          "label": "LIBERO Predict2 2B",
+          "relation": "checkpoint_of",
+          "parent": "predict2-policy",
+          "source": {
+            "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+            "revision": null,
+            "observation": "collection_listed"
+          },
+          "note": "Publisher collection lists this checkpoint; exact bytes and compatibility unknown.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "robocasa-predict2",
+          "kind": "checkpoint_candidate",
+          "label": "RoboCasa Predict2 2B",
+          "relation": "checkpoint_of",
+          "parent": "predict2-policy",
+          "source": {
+            "url": "https://huggingface.co/nvidia/Cosmos-Policy-RoboCasa-Predict2-2B",
+            "revision": null,
+            "observation": "collection_listed"
+          },
+          "note": "Publisher collection lists this checkpoint; exact bytes and compatibility unknown.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "aloha-predict2",
+          "kind": "checkpoint_candidate",
+          "label": "ALOHA Predict2 2B",
+          "relation": "checkpoint_of",
+          "parent": "predict2-policy",
+          "source": {
+            "url": "https://huggingface.co/nvidia/Cosmos-Policy-ALOHA-Predict2-2B",
+            "revision": null,
+            "observation": "collection_listed"
+          },
+          "note": "Publisher collection lists this checkpoint; exact bytes and compatibility unknown.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "aloha-planner",
+          "kind": "component",
+          "label": "ALOHA planning model",
+          "relation": "component_of",
+          "parent": "predict2-policy",
+          "source": {
+            "url": "https://huggingface.co/nvidia/Cosmos-Policy-ALOHA-Planning-Model-Predict2-2B",
+            "revision": null,
+            "observation": "collection_listed"
+          },
+          "note": "Planner checkpoint is separately listed; not an alias of policy.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "predict25",
+          "kind": "unresolved_variant",
+          "label": "Predict2.5-derived policy",
+          "relation": "variant_review_of",
+          "parent": null,
+          "source": {
+            "url": "https://nvidia-cosmos.github.io/cosmos-cookbook/recipes/post_training/predict2/cosmos_policy/post_training.html",
+            "revision": null,
+            "observation": "prior_audit"
+          },
+          "note": "Backbone change may warrant separate member; independent source and lineage review needed.",
+          "identity_status": "not_reviewed"
+        }
+      ]
+    },
+    {
+      "candidate_id": "wam:mimic-video",
+      "paper": {
+        "title": "mimic-video: Video-Action Models for Generalizable Robot Control Beyond VLAs",
+        "arxiv": "2512.15692",
+        "observed_version": 2,
+        "observation": "abstract_read",
+        "dois": []
+      },
+      "family_aliases": [
+        "mimic-video"
+      ],
+      "family_urls": [
+        "https://mimic-video.github.io/",
+        "https://github.com/mimic-video/mimic-video"
+      ],
+      "paper_urls": [
+        "https://arxiv.org/abs/2512.15692"
+      ],
+      "artifact_urls": [
+        "https://huggingface.co/jonpai/mimic-video"
+      ],
+      "related_only_urls": [],
+      "nodes": [
+        {
+          "key": "video-action-method",
+          "kind": "member_candidate",
+          "label": "Video-action method",
+          "relation": "candidate_member_of",
+          "parent": null,
+          "source": {
+            "url": "https://arxiv.org/abs/2512.15692v2",
+            "revision": null,
+            "observation": "public_metadata"
+          },
+          "note": "Candidate architecture.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "bridge",
+          "kind": "checkpoint_candidate",
+          "label": "Bridge",
+          "relation": "checkpoint_of",
+          "parent": "video-action-method",
+          "source": {
+            "url": "https://huggingface.co/jonpai/mimic-video/tree/main",
+            "revision": null,
+            "observation": "prior_audit"
+          },
+          "note": "Named artifact group; release and identity unreviewed.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "libero",
+          "kind": "checkpoint_candidate",
+          "label": "LIBERO",
+          "relation": "checkpoint_of",
+          "parent": "video-action-method",
+          "source": {
+            "url": "https://huggingface.co/jonpai/mimic-video/tree/main",
+            "revision": null,
+            "observation": "prior_audit"
+          },
+          "note": "Named artifact group; not the canonical benchmark itself.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "simpler",
+          "kind": "evaluation_context",
+          "label": "SIMPLER",
+          "relation": "evaluation_of",
+          "parent": "video-action-method",
+          "source": {
+            "url": "https://mimic-video.github.io/",
+            "revision": null,
+            "observation": "prior_audit"
+          },
+          "note": "Evaluation setting, not identity.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "bimanual",
+          "kind": "evaluation_context",
+          "label": "Bimanual real setup",
+          "relation": "evaluation_of",
+          "parent": "video-action-method",
+          "source": {
+            "url": "https://mimic-video.github.io/",
+            "revision": null,
+            "observation": "prior_audit"
+          },
+          "note": "Embodiment/setting, separate checkpoint status unknown.",
+          "identity_status": "not_reviewed"
+        }
+      ]
+    },
+    {
+      "candidate_id": "wam:dreamdojo",
+      "paper": {
+        "title": "DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos",
+        "arxiv": "2602.06949",
+        "observed_version": 1,
+        "observation": "abstract_read",
+        "dois": []
+      },
+      "family_aliases": [
+        "DreamDojo"
+      ],
+      "family_urls": [
+        "https://dreamdojo-world.github.io/",
+        "https://github.com/NVIDIA/DreamDojo"
+      ],
+      "paper_urls": [
+        "https://arxiv.org/abs/2602.06949",
+        "https://proceedings.mlr.press/v306/gao26q.html"
+      ],
+      "artifact_urls": [
+        "https://huggingface.co/nvidia/DreamDojo"
+      ],
+      "related_only_urls": [],
+      "nodes": [
+        {
+          "key": "world-2b",
+          "kind": "member_candidate",
+          "label": "DreamDojo 2B architecture",
+          "relation": "candidate_member_of",
+          "parent": null,
+          "source": {
+            "url": "https://huggingface.co/nvidia/DreamDojo/tree/main",
+            "revision": null,
+            "observation": "public_metadata"
+          },
+          "note": "Capacity candidate; enabling world model, not proven action policy.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "2b-pretrain",
+          "kind": "checkpoint_candidate",
+          "label": "2B pretrain",
+          "relation": "checkpoint_of",
+          "parent": "world-2b",
+          "source": {
+            "url": "https://huggingface.co/nvidia/DreamDojo/tree/main/2B_pretrain",
+            "revision": null,
+            "observation": "collection_listed"
+          },
+          "note": "Directory listed, exact revision and binary not verified.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "2b-agibot",
+          "kind": "checkpoint_candidate",
+          "label": "2B AgiBot",
+          "relation": "checkpoint_of",
+          "parent": "world-2b",
+          "source": {
+            "url": "https://huggingface.co/nvidia/DreamDojo/tree/main/2B_AgiBot_post-train",
+            "revision": null,
+            "observation": "collection_listed"
+          },
+          "note": "Directory listed, exact revision and binary not verified.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "2b-g1",
+          "kind": "checkpoint_candidate",
+          "label": "2B G1",
+          "relation": "checkpoint_of",
+          "parent": "world-2b",
+          "source": {
+            "url": "https://huggingface.co/nvidia/DreamDojo/tree/main/2B_G1_post-train",
+            "revision": null,
+            "observation": "collection_listed"
+          },
+          "note": "Directory listed, exact revision and binary not verified.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "2b-gr1",
+          "kind": "checkpoint_candidate",
+          "label": "2B GR1",
+          "relation": "checkpoint_of",
+          "parent": "world-2b",
+          "source": {
+            "url": "https://huggingface.co/nvidia/DreamDojo/tree/main/2B_GR1_post-train",
+            "revision": null,
+            "observation": "collection_listed"
+          },
+          "note": "Directory listed, exact revision and binary not verified.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "2b-yam",
+          "kind": "checkpoint_candidate",
+          "label": "2B YAM",
+          "relation": "checkpoint_of",
+          "parent": "world-2b",
+          "source": {
+            "url": "https://huggingface.co/nvidia/DreamDojo/tree/main/2B_YAM_post-train",
+            "revision": null,
+            "observation": "collection_listed"
+          },
+          "note": "Directory listed, exact revision and binary not verified.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "world-14b",
+          "kind": "member_candidate",
+          "label": "DreamDojo 14B architecture",
+          "relation": "candidate_member_of",
+          "parent": null,
+          "source": {
+            "url": "https://huggingface.co/nvidia/DreamDojo/tree/main",
+            "revision": null,
+            "observation": "public_metadata"
+          },
+          "note": "Capacity candidate; enabling world model, not proven action policy.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "14b-pretrain",
+          "kind": "checkpoint_candidate",
+          "label": "14B pretrain",
+          "relation": "checkpoint_of",
+          "parent": "world-14b",
+          "source": {
+            "url": "https://huggingface.co/nvidia/DreamDojo/tree/main/14B_pretrain",
+            "revision": null,
+            "observation": "collection_listed"
+          },
+          "note": "Directory listed, exact revision and binary not verified.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "14b-agibot",
+          "kind": "checkpoint_candidate",
+          "label": "14B AgiBot",
+          "relation": "checkpoint_of",
+          "parent": "world-14b",
+          "source": {
+            "url": "https://huggingface.co/nvidia/DreamDojo/tree/main/14B_AgiBot_post-train",
+            "revision": null,
+            "observation": "collection_listed"
+          },
+          "note": "Directory listed, exact revision and binary not verified.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "14b-g1",
+          "kind": "checkpoint_candidate",
+          "label": "14B G1",
+          "relation": "checkpoint_of",
+          "parent": "world-14b",
+          "source": {
+            "url": "https://huggingface.co/nvidia/DreamDojo/tree/main/14B_G1_post-train",
+            "revision": null,
+            "observation": "collection_listed"
+          },
+          "note": "Directory listed, exact revision and binary not verified.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "14b-gr1",
+          "kind": "checkpoint_candidate",
+          "label": "14B GR1",
+          "relation": "checkpoint_of",
+          "parent": "world-14b",
+          "source": {
+            "url": "https://huggingface.co/nvidia/DreamDojo/tree/main/14B_GR1_post-train",
+            "revision": null,
+            "observation": "collection_listed"
+          },
+          "note": "Directory listed, exact revision and binary not verified.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "14b-yam",
+          "kind": "checkpoint_candidate",
+          "label": "14B YAM",
+          "relation": "checkpoint_of",
+          "parent": "world-14b",
+          "source": {
+            "url": "https://huggingface.co/nvidia/DreamDojo/tree/main/14B_YAM_post-train",
+            "revision": null,
+            "observation": "collection_listed"
+          },
+          "note": "Directory listed, exact revision and binary not verified.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "lam",
+          "kind": "component",
+          "label": "Latent action model",
+          "relation": "related_component",
+          "parent": null,
+          "source": {
+            "url": "https://huggingface.co/nvidia/DreamDojo/tree/main",
+            "revision": null,
+            "observation": "public_metadata"
+          },
+          "note": "LAM_400k.ckpt listed; separate component, not policy.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "distillation",
+          "kind": "unresolved_variant",
+          "label": "Distilled prediction mode",
+          "relation": "variant_review_of",
+          "parent": null,
+          "source": {
+            "url": "https://dreamdojo-world.github.io/",
+            "revision": null,
+            "observation": "prior_audit"
+          },
+          "note": "Distillation lineage and exact architecture unresolved.",
+          "identity_status": "not_reviewed"
+        }
+      ]
+    },
+    {
+      "candidate_id": "wam:parvulus",
+      "paper": {
+        "title": "Parvulus: A 10M-Scale World Action Model for Robot Manipulation",
+        "arxiv": "2611.37870",
+        "observed_version": null,
+        "observation": "prior_audit_paper_refresh_failed",
+        "dois": []
+      },
+      "family_aliases": [
+        "Parvulus"
+      ],
+      "family_urls": [
+        "https://github.com/aasivas/Parvulus",
+        "https://aasivas.github.io/Parvulus/"
+      ],
+      "paper_urls": [
+        "https://arxiv.org/abs/2611.37870",
+        "https://openreview.net/forum?id=VcS0dE1Aoz"
+      ],
+      "artifact_urls": [
+        "https://huggingface.co/aasivas/Parvulus"
+      ],
+      "related_only_urls": [],
+      "nodes": [
+        {
+          "key": "policy-method",
+          "kind": "member_candidate",
+          "label": "Parvulus policy method",
+          "relation": "candidate_member_of",
+          "parent": null,
+          "source": {
+            "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/README.md",
+            "revision": "git:f4aaecaf34d9da395494d40ffce9439f3cff8124",
+            "observation": "git_text_read"
+          },
+          "note": "Training auxiliary decoders detach at test time per pinned README; boundary scope remains.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "action-only",
+          "kind": "checkpoint_candidate",
+          "label": "Action-only bundle",
+          "relation": "checkpoint_of",
+          "parent": "policy-method",
+          "source": {
+            "url": "https://huggingface.co/aasivas/Parvulus",
+            "revision": null,
+            "observation": "prior_audit"
+          },
+          "note": "Reported card from previous audit; card could not be refreshed this turn.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "full",
+          "kind": "checkpoint_candidate",
+          "label": "Full bundle",
+          "relation": "checkpoint_of",
+          "parent": "policy-method",
+          "source": {
+            "url": "https://huggingface.co/aasivas/Parvulus",
+            "revision": null,
+            "observation": "prior_audit"
+          },
+          "note": "Full bundle does not establish a separate architecture.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "auxiliary",
+          "kind": "component",
+          "label": "Auxiliary heads",
+          "relation": "component_of",
+          "parent": "policy-method",
+          "source": {
+            "url": "https://huggingface.co/aasivas/Parvulus",
+            "revision": null,
+            "observation": "prior_audit"
+          },
+          "note": "Auxiliary bundle alone not an action policy.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "action-inference",
+          "kind": "inference_mode",
+          "label": "Action-only inference",
+          "relation": "mode_of",
+          "parent": "policy-method",
+          "source": {
+            "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/README.md",
+            "revision": "git:f4aaecaf34d9da395494d40ffce9439f3cff8124",
+            "observation": "git_text_read"
+          },
+          "note": "Auxiliary prediction not in default action path.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "self-rollout",
+          "kind": "inference_mode",
+          "label": "Optional self-rollout",
+          "relation": "mode_of",
+          "parent": "policy-method",
+          "source": {
+            "url": "https://huggingface.co/aasivas/Parvulus",
+            "revision": null,
+            "observation": "prior_audit"
+          },
+          "note": "Previous card observation; inference-time dependence not established.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "pytorch",
+          "kind": "configuration",
+          "label": "pytorch",
+          "relation": "configuration_of",
+          "parent": "policy-method",
+          "source": {
+            "url": "https://github.com/aasivas/Parvulus",
+            "revision": null,
+            "observation": "prior_audit"
+          },
+          "note": "Backend/configuration, not automatically a new member.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "cpp-cuda",
+          "kind": "configuration",
+          "label": "cpp-cuda",
+          "relation": "configuration_of",
+          "parent": "policy-method",
+          "source": {
+            "url": "https://github.com/aasivas/Parvulus",
+            "revision": null,
+            "observation": "prior_audit"
+          },
+          "note": "Backend/configuration, not automatically a new member.",
+          "identity_status": "not_reviewed"
+        },
+        {
+          "key": "hybrid",
+          "kind": "configuration",
+          "label": "hybrid",
+          "relation": "configuration_of",
+          "parent": "policy-method",
+          "source": {
+            "url": "https://github.com/aasivas/Parvulus",
+            "revision": null,
+            "observation": "prior_audit"
+          },
+          "note": "Backend/configuration, not automatically a new member.",
+          "identity_status": "not_reviewed"
+        }
+      ]
+    }
+  ]
+}
