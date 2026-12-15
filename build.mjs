@@ -1,17 +1,241 @@
-import {readFileSync} from 'node:fs';
 import {site,esc} from './site.mjs';
-const data=JSON.parse(readFileSync(new URL('./registry.json',import.meta.url),'utf8'));
-const {page:render,put,finish}=site({key:'knowledge',dir:import.meta.url,nav:[['/what-is-a-world-action-model/','Guide'],['/models/','Models'],['/taxonomy/','Taxonomy'],['/research/','Literature'],['/methodology/','Methodology']]});
-// Keep existing content builder calls while using the shared page shell.
-function page(path,title,description,content){render(path,title,description,content);return null}
-function write(path,value){if(value!==null)put(path,value)}
-const cards=data.models.map(m=>`<article class="card"><p class="tag">${esc(m.scope)} · ${m.year??'Date pending review'}</p><h2><a href="/models/${esc(m.slug)}/">${esc(m.name)}</a></h2><p>${esc(m.summary)}</p></article>`).join('');
-write('index.html',page('/','World Action Models','An evidence-first reference for predictive robot policies.',`<p class="eyebrow">Foundation / 01</p><h1>Understand how intelligence predicts and acts.</h1><p>An evidence-first research reference for World Action Models, predictive robot policies and their enabling methods.</p><p class="notice">Early editorial preview. This is a curated seed, not a complete survey or leaderboard. See our <a href="/methodology/">affiliation and methodology policy</a>.</p><div class="grid"><article class="card"><h2><a href="/models/">Model registry</a></h2><p>${data.models.length} initial records, with source links, scope and artifact status.</p></article><article class="card"><h2><a href="/taxonomy/">Taxonomy</a></h2><p>Understand the boundaries between reactive policies, world models and predictive action generation.</p></article><article class="card"><h2><a href="/research/">Research library</a></h2><p>Foundational literature and clearly attributed sources.</p></article></div>`));
-write('models/index.html',page('/models/','Model registry','Source-linked model records.',`<p class="eyebrow">Registry v0.1</p><h1>Model registry</h1><p>Core models, enabling world models and boundary candidates are intentionally separated.</p><div class="grid">${cards}</div>`));
-for(const m of data.models)write(`models/${m.slug}/index.html`,page(`/models/${m.slug}/`,m.name,m.summary,`<p class="eyebrow">${esc(m.scope)} / ${m.year??'Date pending review'}</p><h1>${esc(m.name)}</h1><p>${esc(m.summary)}</p><dl>${Object.entries({Identifier:m.id,Coupling:m.coupling,Substrate:m.substrate,Inference:m.inference,'Code license':m.code_license,'Weights license':m.weights_license,'Artifact status':m.availability,'Reviewed':data.review_date}).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><h2>Primary sources</h2><ul>${m.sources.map(s=>`<li><a href="${esc(s)}">${esc(s)}</a></li>`).join('')}</ul><p class="notice">Editorial classification only. No independent replication or license clearance.</p>`));
-write('taxonomy/index.html',page('/taxonomy/','Taxonomy','Provisional multidimensional classification.',`<p class="eyebrow">Taxonomy / 0.1</p><h1>Prediction meets action.</h1><p>Our core WAM scope covers policies that use an explicit predictive state, future representation or predictive model in the action path. A VLA and WAM can overlap. An action-conditioned simulator without an action policy is enabling infrastructure. Training-only auxiliary prediction is a boundary candidate until its role is established.</p><div class="grid"><article class="card"><h2>Action coupling</h2><p>Cascaded inverse dynamics; joint prediction; feature-conditioned actions; candidate evaluation and planning.</p></article><article class="card"><h2>Predictive substrate</h2><p>Pixels, video latents, state, geometry, affordances or other structured features.</p></article><article class="card"><h2>Execution</h2><p>Render-and-decode, representation-only, joint generation, planning or training-only.</p></article></div><p>See <a href="/research/">the underlying literature</a>. This working taxonomy is not a community standard.</p>`));
-const papers=[['World Action Models: The Next Frontier in Embodied AI','https://arxiv.org/abs/2605.12090'],['The Rise of World-Action Models','https://developer.nvidia.com/blog/?p=117282'],['From World Models to World Action Models: A Concise Tutorial for Robotics','https://arxiv.org/abs/2607.00836'],['World-Action Models for Robot Learning and Control: A Survey','https://arxiv.org/abs/2609.16074'],['World Action Models: A Survey','https://world-action-models.github.io/']];
-write('research/index.html',page('/research/','Foundational research','Primary literature and technical references.',`<p class="eyebrow">Literature / 01</p><h1>Foundational research</h1><p>A starting bibliography, not a systematic review.</p><ol>${papers.map(([t,u])=>`<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ol>`));
-write('methodology/index.html',page('/methodology/','Editorial methodology','Transparent evidence and classification.',`<p class="eyebrow">Editorial policy / 0.1</p><h1>Evidence before claims.</h1><p>Record model identity, source, artifact version, code license, weight license and evidence provenance independently. Missing fields mean not verified, not unavailable. Do not rank results across different tasks, embodiments, datasets or protocols. Report author claims as such; distinguish independent replication and local execution. No physical deployment is certified by this registry.</p><p>The registry is the canonical source for our curated scientific records, not an authority over primary research. The execution project may reference its stable model identifiers without republishing model profiles. We are associated with the proposed original WAM research initiative at <a href="https://worldactionmodel.org/governance/">WorldActionModel.org</a>; no independent institutional status is claimed. Any future affiliated model must be disclosed, evaluated by the same published criteria and separated from independently reproduced results. No paid placement or preferential model ranking is part of this foundation.</p><p><a href="/registry.json">Download the provisional registry JSON.</a></p>`));
-page('/what-is-a-world-action-model/','What is a World Action Model?','An introduction to predictive world representations and robot action generation.',`<p class="eyebrow">GUIDE / FOUNDATIONAL CONCEPTS</p><h1>What is a World Action Model?</h1><p>A working definition: a predictive robot policy or system that connects a model of future world states or representations to the generation or selection of actions. Literature definitions vary; VLA and WAM categories may overlap.</p><h2>World models, VLA and WAM</h2><p>A world model predicts state or observations under actions. A vision-language-action policy maps observations and goals to actions. A WAM may combine predictive representations and action generation in several ways, including cascaded, joint and feature-conditioned architectures.</p><p>See <a href="/taxonomy/">our provisional taxonomy</a>, <a href="/research/">the source bibliography</a> and <a href="/models/">model records</a>. This is a general knowledge page, not a claim about our own research model.</p>`);
-put('registry.json',JSON.stringify(data,null,2));finish();
+const config = {
+  "key": "knowledge",
+  "nav": [
+    [
+      "/what-is-a-world-action-model/",
+      "Guide"
+    ],
+    [
+      "/models/",
+      "Models"
+    ],
+    [
+      "/taxonomy/",
+      "Taxonomy"
+    ],
+    [
+      "/research/",
+      "Literature"
+    ],
+    [
+      "/articles/",
+      "Articles"
+    ]
+  ],
+  "home": {
+    "title": "World Action Models: models, taxonomy and research",
+    "desc": "An evidence-first guide to World Action Models, predictive policies, world models and scientific comparisons.",
+    "eyebrow": "KNOWLEDGE",
+    "headline": "World Action Models",
+    "lead": "A scientific reference for predictive action selection, world representations and embodied AI. Explore definitions, model families and the evidence needed to compare them.",
+    "cta": [
+      [
+        "/what-is-a-world-action-model/",
+        "What is a WAM?"
+      ],
+      [
+        "/taxonomy/",
+        "Taxonomy"
+      ]
+    ],
+    "status": "Editorial reference · v0.1",
+    "boundary": "A working research reference, not a leaderboard. Model eligibility, source rights and independent replication require separate evidence.",
+    "diagram": [
+      "Define",
+      "Classify",
+      "Compare"
+    ],
+    "section": "Models, methods and research",
+    "cards": [
+      [
+        "/what-is-a-world-action-model/",
+        "What is a World Action Model?",
+        "Understand the working definition and how it relates to world models and VLA policies."
+      ],
+      [
+        "/models/",
+        "Model registry",
+        "Learn which evidence belongs in a model record and how status should be interpreted."
+      ],
+      [
+        "/articles/",
+        "Articles & insights",
+        "Articles and analysis on predictive models and embodied AI."
+      ]
+    ]
+  },
+  "pages": [
+    [
+      "/what-is-a-world-action-model/",
+      "What is a World Action Model?",
+      "A working definition of World Action Models and the distinction between predictive models and action policies.",
+      "Guide / working definition",
+      "What is a World Action Model?",
+      "A World Action Model is a working research term for a system in which an explicit prediction of possible futures informs action generation or selection.",
+      [
+        [
+          "World model",
+          "A model of how an environment may evolve under actions can support planning. A simulator alone does not necessarily provide a policy that selects actions."
+        ],
+        [
+          "Action policy",
+          "A policy maps available information to actions. A direct policy can make decisions without exposing or using an explicit future-state representation at inference."
+        ],
+        [
+          "Predictive action",
+          "A system may predict future states, latent features or outcomes to inform a choice. The representation and the action coupling should be examined rather than inferred from the name of a model."
+        ],
+        [
+          "VLA relationship",
+          "Vision-language-action and predictive action approaches can overlap. Modalities, training objectives and inference paths are different classification dimensions."
+        ]
+      ],
+      "/taxonomy/",
+      "Explore the classification"
+    ],
+    [
+      "/models/",
+      "Model registry",
+      "How World Action Models can be catalogued with exact sources, scope, provenance and qualification status.",
+      "Models / registry",
+      "Model registry",
+      "A useful registry records model identity and documented capabilities without claiming that every referenced artifact is accessible or approved for use.",
+      [
+        [
+          "Model records",
+          "A record should identify the exact model and version, documented architecture, inputs, outputs, source references and declared status."
+        ],
+        [
+          "Artifact distinctions",
+          "Code, weights, data and documentation can have different rights and provenance. A paper or repository link alone is not a license grant."
+        ],
+        [
+          "Public admission",
+          "Individual model records are not yet published. This registry will describe documented architectures, sources and artifact status; it is not a model download service."
+        ]
+      ],
+      "/methodology/",
+      "How records are reviewed"
+    ],
+    [
+      "/taxonomy/",
+      "World Action Model taxonomy",
+      "A working taxonomy of predictive action coupling, representations and inference paths.",
+      "Taxonomy / proposal",
+      "Taxonomy of World Action Models",
+      "Our working classification separates what a model predicts from how that prediction contributes to action.",
+      [
+        [
+          "Action coupling",
+          "A system may use predicted outcomes for planning, joint generation, feature-conditioned selection or other inference patterns. The actual documented path determines the classification."
+        ],
+        [
+          "Representation",
+          "Predictions may use structured state, latent features, visual representations or other quantities. The representation is a separate dimension from the action space."
+        ],
+        [
+          "Scope and limits",
+          "Enabling world models, direct policies and predictive policies should not be collapsed into one leaderboard. Training-only auxiliary prediction is distinct from inference-time use."
+        ],
+        [
+          "Comparability",
+          "A fair comparison requires compatible tasks, data, metrics, resource accounting and evaluation scope. Our taxonomy is a proposal, not a community standard."
+        ]
+      ],
+      "/research/",
+      "Explore literature methodology"
+    ],
+    [
+      "/research/",
+      "World Action Model literature",
+      "How to read research on predictive action, world models and embodied AI critically.",
+      "Literature / reading guide",
+      "Scientific literature",
+      "Scientific reports are most useful when their claims can be traced to methods, evaluation conditions and limitations.",
+      [
+        [
+          "Read the task",
+          "Identify the environment, observation history, actions, goals and measures of success. Results on distinct tasks are not automatically comparable."
+        ],
+        [
+          "Read the baseline",
+          "Check comparator strength, training exposure, selection opportunities, resource caps and how failures enter the reported metric."
+        ],
+        [
+          "Read the evidence",
+          "Distinguish a reported result, a reproducible procedure and an independent reproduction. Missing artifact access does not prove a claim false."
+        ],
+        [
+          "Source review",
+          "The literature catalogue is being prepared. Source references will be published after editorial review."
+        ]
+      ],
+      "/articles/",
+      "Browse the publication policy"
+    ],
+    [
+      "/articles/",
+      "Articles and analysis",
+      "The versioned editorial reading room for World Action Models articles and scientific insights.",
+      "Articles / v0.1",
+      "Articles and analysis",
+      "Articles should expose the reasoning and sources behind definitions, comparisons and scientific claims.",
+      [
+        [
+          "Current edition",
+          "The first articles are in preparation; no articles have been published here yet."
+        ],
+        [
+          "Review labels",
+          "First public editions may be marked v0.1, open for review and not independently peer-reviewed. The labels must reflect actual review status."
+        ],
+        [
+          "Corrections and sources",
+          "Each publication will include its sources, authorship, version, rights and review status."
+        ]
+      ],
+      "/methodology/",
+      "Read our editorial methodology"
+    ],
+    [
+      "/methodology/",
+      "Editorial methodology",
+      "The editorial methodology for classification, attribution, source rights and evaluation of World Action Models.",
+      "Methodology",
+      "Editorial methodology",
+      "The reference aims to be useful without implying independent qualification or endorsement of the models it describes.",
+      [
+        [
+          "Source priority",
+          "Prefer original papers, official documentation and exact releases for attributed technical claims. Separate source statements from editorial interpretations."
+        ],
+        [
+          "Conflicts",
+          "An affiliated model must be disclosed. The presence of a model or paper in a future catalogue is not an endorsement or proof of replication."
+        ],
+        [
+          "Rights and access",
+          "Check the actual artifact and operation-specific terms before acquisition or use. Distinguish publicly readable references from authorized redistribution."
+        ],
+        [
+          "Versioning",
+          "Separate historical reports, editorial corrections and independent observations. A changed record should identify the affected edition and preserve the prior evidence."
+        ]
+      ],
+      "/models/",
+      "Read the registry boundary"
+    ]
+  ]
+};
+const {page,finish}=site({key:config.key,dir:import.meta.url,nav:config.nav});
+const a=(href,label,cls='')=>'<a'+(cls?' class="'+cls+'"':'')+' href="'+esc(href)+'">'+esc(label)+'</a>';
+const h=config.home;
+const diagram='<div class="diagram" aria-label="Conceptual three-step research framework"><p class="diagram-caption">Conceptual illustration</p><svg aria-hidden="true" viewBox="0 0 320 142" fill="none"><path d="M40 104 117 44 203 89 280 25" stroke="#7086a5" stroke-dasharray="4 5" stroke-width="2"/><path d="M40 104 117 44 203 89M117 44 203 25 280 25M117 44 203 124 280 80" stroke="var(--signal)" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="40" cy="104" r="14" fill="#17283f" stroke="var(--signal)" stroke-width="3"/><circle cx="117" cy="44" r="18" fill="#17283f" stroke="var(--signal)" stroke-width="3"/><circle cx="203" cy="89" r="15" fill="#17283f" stroke="var(--signal)" stroke-width="3"/><circle cx="203" cy="25" r="6" fill="var(--signal)"/><circle cx="203" cy="124" r="6" fill="var(--signal)"/><circle cx="280" cy="25" r="7" fill="var(--signal)"/><circle cx="280" cy="80" r="7" fill="var(--signal)"/></svg><ol>'+h.diagram.map((label,i)=>'<li>0'+(i+1)+'<strong>'+esc(label)+'</strong></li>').join('')+'</ol></div>';
+const home='<section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">'+esc(h.eyebrow)+'</p><h1>'+esc(h.headline)+'</h1><p class="lead">'+esc(h.lead)+'</p><div class="actions">'+h.cta.map(([href,label],i)=>a(href,label,i?'button secondary':'button')).join('')+'</div></div>'+diagram+'</div></section><div class="status"><div class="wrap"><strong>'+esc(h.status)+'</strong><p>'+esc(h.boundary)+'</p></div></div><section class="section wrap"><h2>'+esc(h.section)+'</h2><div class="grid">'+h.cards.map(([href,title,desc],i)=>'<a class="card" href="'+esc(href)+'"><span class="index">0'+(i+1)+'</span><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p><span class="more">View page →</span></a>').join('')+'</div></section>';
+page('/',h.title,h.desc,home);
+for(const [path,title,desc,eyebrow,heading,lead,sections,next,nextLabel] of config.pages){
+ const body='<div class="content-head"><div class="wrap"><p class="eyebrow">'+esc(eyebrow)+'</p><h1>'+esc(heading)+'</h1><p class="lead">'+esc(lead)+'</p></div></div><div class="wrap article-layout"><article class="article-body">'+sections.map(([t,p],i)=>'<section id="section-'+(i+1)+'"><h2>'+esc(t)+'</h2><p>'+esc(p)+'</p></section>').join('')+'</article><aside class="aside"><h2>On this page</h2><ul>'+sections.map(([t],i)=>'<li>'+a('#section-'+(i+1),t)+'</li>').join('')+'</ul><h2>Continue exploring</h2><p>'+a(next,nextLabel)+'</p><p>'+a('/','Return to overview')+'</p><p>Edition v0.1</p></aside></div>';
+ page(path,title,desc,body);
+}
+finish();
