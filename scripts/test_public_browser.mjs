@@ -55,7 +55,7 @@ async function capture(label,w,h){
 }
 try{
  assert.ok(chromeBin,'Installed Chromium required, no download fallback');
- chrome=spawn(chromeBin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--disable-background-networking','--no-first-run','--no-default-browser-check','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--user-data-dir='+temp,'about:blank'],{stdio:'ignore'});
+ chrome=spawn(chromeBin,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--disable-background-networking','--no-first-run','--no-default-browser-check','--no-proxy-server','--remote-debugging-address=127.0.0.1','--remote-debugging-port=0','--user-data-dir='+temp,'about:blank'],{stdio:'ignore'});
  chrome.once('error',e=>{wsFailure=e});
  const port=await waitFor(async()=>{try{return (await readFile(join(temp,'DevToolsActivePort'),'utf8')).split('\n')[0]}catch{return null}},'Chromium port');
  const pages=await (await fetch('http://127.0.0.1:'+port+'/json/list',{signal:AbortSignal.timeout(5000)})).json();
@@ -83,7 +83,7 @@ try{
   for(const path of policy.owned_routes){
    const url=origin+path;
    const nav=await cdp('Page.navigate',{url});
-   assert.ok(!nav.errorText,path+' navigation failed');
+   assert.ok(!nav.errorText,path+' navigation failed: '+(nav.errorText||''));
    await waitFor(()=>val('location.href === '+JSON.stringify(url)+' && document.readyState === "complete"'),'route '+path);
    await val('document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))))');
    const m=await val('(()=>{const q=s=>[...document.querySelectorAll(s)];const rect=e=>e.getBoundingClientRect();const content=document.querySelector("main");const styles=getComputedStyle(document.body);return {h1:q("h1").length,viewport:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,css:document.styleSheets.length,robots:document.querySelector("meta[name=robots]")?.content,nav:q(".nav a").length,overflow:q("main h1,main h2,main h3,main p,main .card,main .button, .masthead a, .ecosystem-bar a, main li").filter(e=>{const r=rect(e);return r.width>0&&(r.left < -1 || r.right > innerWidth+1)}).map(e=>e.textContent.slice(0,55)),height:rect(content).height,color:styles.color,bodyFont:styles.fontSize,fragmentErrors:q("a[href^=\\"#\\"]").filter(e=>!document.getElementById(e.getAttribute("href").slice(1))).length}})()');
