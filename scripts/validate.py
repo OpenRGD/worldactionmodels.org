@@ -83,4 +83,26 @@ require(not (dist/'registry.json').exists(),'Unadmitted registry exposed')
 require('affiliated model must be disclosed' in (dist/'methodology/index.html').read_text(),'Affiliation disclosure missing')
 require((root/'contracts/model-ref.schema.json').is_file(),'Missing owner schema')
 require(not (root/'contracts/run-evidence.schema.json').exists(),'Foreign owner schema')
+# WAM-KNOW-PUBLIC-02A: preserve editorial and registry admission boundaries.
+require(indexable=={'/','/what-is-a-world-action-model/','/taxonomy/','/methodology/'},'Unapproved index expansion')
+require(seen=={'/','/what-is-a-world-action-model/','/taxonomy/','/methodology/','/models/','/research/','/articles/'},'Unapproved route expansion')
+for path in ('/models/','/research/','/articles/'):
+ f=dist/path.strip('/')/'index.html'; p=Page();p.feed(f.read_text())
+ require(p.robots==['noindex,follow'],f'Unadmitted hub indexable {path}')
+for path in ('/','/what-is-a-world-action-model/','/taxonomy/','/methodology/'):
+ f=dist/path.strip('/')/'index.html'; raw=f.read_text()
+ body=raw.split('<main id="content">',1)[1].split('</main>',1)[0]
+ words=re.findall(r"\b[\w]+(?:[-'][\w]+)*\b",re.sub(r'<[^>]+>',' ',body))
+ require(len(words)>=220,f'Orientation page lacks substantive content {path}')
+ print(f'PASS orientation content {path}: {len(words)} main-body word tokens')
+for path,links in {
+ '/what-is-a-world-action-model/': ['https://arxiv.org/abs/1803.10122v4','https://arxiv.org/abs/2406.09246v3','https://proceedings.mlr.press/v267/hu25g.html','https://arxiv.org/abs/2603.16666v2'],
+ '/taxonomy/':['https://arxiv.org/abs/2601.16163v1'],
+ '/methodology/':['https://arxiv.org/abs/2306.03310'],
+}.items():
+ p=Page();p.feed((dist/path.strip('/')/'index.html').read_text())
+ require(set(links)<=set(p.links),f'Primary sources absent {path}')
+for f in dist.rglob('*.html'):
+ raw=f.read_text()
+ require(not any(x in raw for x in ('docs/wam/editorial/','publisher-request-','wam:cosmos-policy','wam:parvulus','SUPABASE_','service_role','api.github.com/repos/italiarobotica/italiarobotica')),f'Private editorial or operational reference leaked {f}')
 print(f'PASS {host}: {len(seen)} owned pages, {len(indexable) if indexing else 0} indexable, exact sitemap, security policy, valid links, role boundaries.')
