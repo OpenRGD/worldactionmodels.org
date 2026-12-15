@@ -24,11 +24,11 @@ const config = {
     ]
   ],
   "home": {
-    "title": "World Action Models: models, taxonomy and research",
+    "title": "World Action Models — Models and taxonomy",
     "desc": "An evidence-first guide to World Action Models, predictive policies, world models and scientific comparisons.",
-    "eyebrow": "KNOWLEDGE",
+    "eyebrow": "SCIENTIFIC REFERENCE",
     "headline": "World Action Models",
-    "lead": "A scientific reference for predictive action selection, world representations and embodied AI. Explore definitions, model families and the evidence needed to compare them.",
+    "lead": "A reference for predictive action models: how they represent the future, how predictions influence actions, and how they relate to world models and vision-language-action policies.",
     "cta": [
       [
         "/what-is-a-world-action-model/",
@@ -39,29 +39,29 @@ const config = {
         "Taxonomy"
       ]
     ],
-    "status": "Editorial reference · v0.1",
-    "boundary": "A working research reference, not a leaderboard. Model eligibility, source rights and independent replication require separate evidence.",
+    "status": "Editorial edition · v0.1",
+    "boundary": "A working taxonomy and reference guide. Individual model records and articles are in preparation.",
     "diagram": [
       "Define",
       "Classify",
       "Compare"
     ],
-    "section": "Models, methods and research",
+    "section": "Reference",
     "cards": [
       [
         "/what-is-a-world-action-model/",
         "What is a World Action Model?",
-        "Understand the working definition and how it relates to world models and VLA policies."
+        "Definitions, world models and VLA policies."
       ],
       [
-        "/models/",
-        "Model registry",
-        "Learn which evidence belongs in a model record and how status should be interpreted."
+        "/taxonomy/",
+        "Taxonomy",
+        "Classify models by representation and action coupling."
       ],
       [
-        "/articles/",
-        "Articles & insights",
-        "Articles and analysis on predictive models and embodied AI."
+        "/methodology/",
+        "Editorial standards",
+        "Sources, attribution and model comparisons."
       ]
     ]
   },
@@ -69,50 +69,50 @@ const config = {
     [
       "/what-is-a-world-action-model/",
       "What is a World Action Model?",
-      "A working definition of World Action Models and the distinction between predictive models and action policies.",
-      "Guide / working definition",
+      "We use World Action Model as a working term for systems in which a prediction of possible futures contributes explicitly to action generation or selection.",
+      "DEFINITION",
       "What is a World Action Model?",
-      "A World Action Model is a working research term for a system in which an explicit prediction of possible futures informs action generation or selection.",
+      "We use World Action Model as a working term for systems in which a prediction of possible futures contributes explicitly to action generation or selection.",
       [
         [
-          "World model",
-          "A model of how an environment may evolve under actions can support planning. A simulator alone does not necessarily provide a policy that selects actions."
+          "World models",
+          "A world model predicts how an environment may evolve, often conditioned on an action. A simulator can provide those predictions without selecting the actions itself."
         ],
         [
-          "Action policy",
-          "A policy maps available information to actions. A direct policy can make decisions without exposing or using an explicit future-state representation at inference."
+          "Action policies",
+          "A policy maps available information to an action or action sequence. A direct policy may learn effective decisions without using an explicit future-state representation during inference."
         ],
         [
-          "Predictive action",
-          "A system may predict future states, latent features or outcomes to inform a choice. The representation and the action coupling should be examined rather than inferred from the name of a model."
+          "Predictive action models",
+          "The defining question is how predicted states, visual latents or outcomes influence the action path. A model that predicts video is not necessarily a predictive action policy."
         ],
         [
-          "VLA relationship",
-          "Vision-language-action and predictive action approaches can overlap. Modalities, training objectives and inference paths are different classification dimensions."
+          "Relationship to VLA",
+          "Vision-language-action (VLA) describes a family of models that use visual and language inputs to produce actions. Predictive action and VLA are not mutually exclusive: their overlap depends on the inference architecture."
         ]
       ],
       "/taxonomy/",
-      "Explore the classification"
+      "Taxonomy"
     ],
     [
       "/models/",
       "Model registry",
-      "How World Action Models can be catalogued with exact sources, scope, provenance and qualification status.",
-      "Models / registry",
+      "The registry will distinguish predictive action models, enabling world models and related approaches.",
+      "CATALOGUE",
       "Model registry",
-      "A useful registry records model identity and documented capabilities without claiming that every referenced artifact is accessible or approved for use.",
+      "The registry will distinguish predictive action models, enabling world models and related approaches.",
       [
         [
-          "Model records",
-          "A record should identify the exact model and version, documented architecture, inputs, outputs, source references and declared status."
+          "Availability",
+          "Individual model records are not yet published."
         ],
         [
-          "Artifact distinctions",
-          "Code, weights, data and documentation can have different rights and provenance. A paper or repository link alone is not a license grant."
+          "Record structure",
+          "Each record will identify the model version, documented architecture, inputs, outputs, sources and artifact status."
         ],
         [
-          "Public admission",
-          "Individual model records are not yet published. This registry will describe documented architectures, sources and artifact status; it is not a model download service."
+          "Artifacts",
+          "Code, model weights and datasets can have different license terms and availability."
         ]
       ],
       "/methodology/",
@@ -121,110 +121,98 @@ const config = {
     [
       "/taxonomy/",
       "World Action Model taxonomy",
-      "A working taxonomy of predictive action coupling, representations and inference paths.",
-      "Taxonomy / proposal",
-      "Taxonomy of World Action Models",
-      "Our working classification separates what a model predicts from how that prediction contributes to action.",
+      "The working taxonomy describes predictive systems along independent dimensions rather than ranking them by a single model label.",
+      "CLASSIFICATION",
+      "World Action Model taxonomy",
+      "The working taxonomy describes predictive systems along independent dimensions rather than ranking them by a single model label.",
       [
         [
           "Action coupling",
-          "A system may use predicted outcomes for planning, joint generation, feature-conditioned selection or other inference patterns. The actual documented path determines the classification."
+          "A model can generate predictions and actions jointly, condition an action decoder on predicted features or evaluate several candidate actions through a world model. The classification depends on the documented inference mechanism."
         ],
         [
-          "Representation",
-          "Predictions may use structured state, latent features, visual representations or other quantities. The representation is a separate dimension from the action space."
+          "Predictive representation",
+          "A prediction may concern structured physical state, images, latent features, geometry or expected outcomes. The representation and the action space need not have the same form."
         ],
         [
-          "Scope and limits",
-          "Enabling world models, direct policies and predictive policies should not be collapsed into one leaderboard. Training-only auxiliary prediction is distinct from inference-time use."
+          "Training versus inference",
+          "A policy trained with an auxiliary prediction objective is not necessarily using predictions explicitly at inference. Separate training objectives from the deployed computation path."
         ],
         [
-          "Comparability",
-          "A fair comparison requires compatible tasks, data, metrics, resource accounting and evaluation scope. Our taxonomy is a proposal, not a community standard."
+          "Comparison",
+          "Compare systems only in a specified task and evaluation setting. Training data, hardware, sampling strategy and failure accounting can affect apparent performance. This taxonomy is a working proposal, not an industry standard."
         ]
       ],
       "/research/",
-      "Explore literature methodology"
+      "Scientific literature"
     ],
     [
       "/research/",
-      "World Action Model literature",
-      "How to read research on predictive action, world models and embodied AI critically.",
-      "Literature / reading guide",
       "Scientific literature",
-      "Scientific reports are most useful when their claims can be traced to methods, evaluation conditions and limitations.",
+      "A bibliography of primary research on predictive action, world models and embodied AI is in preparation.",
+      "LITERATURE",
+      "Scientific literature",
+      "A bibliography of primary research on predictive action, world models and embodied AI is in preparation.",
       [
         [
-          "Read the task",
-          "Identify the environment, observation history, actions, goals and measures of success. Results on distinct tasks are not automatically comparable."
+          "Scope",
+          "The catalogue will distinguish research papers, technical reports and original implementation documentation."
         ],
         [
-          "Read the baseline",
-          "Check comparator strength, training exposure, selection opportunities, resource caps and how failures enter the reported metric."
-        ],
-        [
-          "Read the evidence",
-          "Distinguish a reported result, a reproducible procedure and an independent reproduction. Missing artifact access does not prove a claim false."
-        ],
-        [
-          "Source review",
-          "The literature catalogue is being prepared. Source references will be published after editorial review."
+          "Evaluation",
+          "When describing a result, identify its task, baseline, metrics and the evidence available for reproduction."
         ]
       ],
       "/articles/",
-      "Browse the publication policy"
+      "Articles"
     ],
     [
       "/articles/",
       "Articles and analysis",
-      "The versioned editorial reading room for World Action Models articles and scientific insights.",
-      "Articles / v0.1",
+      "Long-form articles will examine model architectures, terminology and scientific comparisons.",
+      "PUBLICATIONS",
       "Articles and analysis",
-      "Articles should expose the reasoning and sources behind definitions, comparisons and scientific claims.",
+      "Long-form articles will examine model architectures, terminology and scientific comparisons.",
       [
         [
-          "Current edition",
-          "The first articles are in preparation; no articles have been published here yet."
+          "Availability",
+          "The first articles are in preparation."
         ],
         [
-          "Review labels",
-          "First public editions may be marked v0.1, open for review and not independently peer-reviewed. The labels must reflect actual review status."
-        ],
-        [
-          "Corrections and sources",
-          "Each publication will include its sources, authorship, version, rights and review status."
+          "Editions",
+          "Publications will identify their version, author, sources, rights and review status."
         ]
       ],
       "/methodology/",
-      "Read our editorial methodology"
+      "Editorial standards"
     ],
     [
       "/methodology/",
-      "Editorial methodology",
-      "The editorial methodology for classification, attribution, source rights and evaluation of World Action Models.",
-      "Methodology",
-      "Editorial methodology",
-      "The reference aims to be useful without implying independent qualification or endorsement of the models it describes.",
+      "Editorial standards",
+      "The reference uses primary sources where available and distinguishes documented facts from editorial interpretation.",
+      "METHODOLOGY",
+      "Editorial standards",
+      "The reference uses primary sources where available and distinguishes documented facts from editorial interpretation.",
       [
         [
-          "Source priority",
-          "Prefer original papers, official documentation and exact releases for attributed technical claims. Separate source statements from editorial interpretations."
+          "Sources",
+          "Prefer original papers, official documentation and exact release references. Record the scope and date of a technical observation."
         ],
         [
-          "Conflicts",
-          "An affiliated model must be disclosed. The presence of a model or paper in a future catalogue is not an endorsement or proof of replication."
+          "Affiliation",
+          "An affiliated model must be disclosed. Catalogue inclusion is not an endorsement or evidence of replication."
         ],
         [
-          "Rights and access",
-          "Check the actual artifact and operation-specific terms before acquisition or use. Distinguish publicly readable references from authorized redistribution."
+          "Licenses",
+          "A paper's license does not establish the terms for model weights or datasets. Artifact availability and permitted operations must be checked separately."
         ],
         [
-          "Versioning",
-          "Separate historical reports, editorial corrections and independent observations. A changed record should identify the affected edition and preserve the prior evidence."
+          "Revisions",
+          "Separate corrections to an editorial record from changes in the underlying model or evidence. Preserve the meaning and attribution of historical observations."
         ]
       ],
       "/models/",
-      "Read the registry boundary"
+      "Model registry"
     ]
   ]
 };
