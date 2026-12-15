@@ -24,19 +24,19 @@ const config = {
     ]
   ],
   "home": {
-    "title": "World Action Models — research reference",
+    "title": "World Action Models: models, taxonomy and research",
     "desc": "An evidence-first guide to World Action Models, predictive policies, world models and scientific comparisons.",
-    "eyebrow": "02 / UNDERSTAND",
-    "headline": "Understand the models behind intelligent action.",
+    "eyebrow": "KNOWLEDGE",
+    "headline": "World Action Models",
     "lead": "A scientific reference for predictive action selection, world representations and embodied AI. Explore definitions, model families and the evidence needed to compare them.",
     "cta": [
       [
         "/what-is-a-world-action-model/",
-        "Start with the guide"
+        "What is a WAM?"
       ],
       [
         "/taxonomy/",
-        "Explore the taxonomy"
+        "Taxonomy"
       ]
     ],
     "status": "Editorial reference · v0.1",
@@ -46,7 +46,7 @@ const config = {
       "Classify",
       "Compare"
     ],
-    "section": "A guide to a developing field",
+    "section": "Models, methods and research",
     "cards": [
       [
         "/what-is-a-world-action-model/",
@@ -61,7 +61,7 @@ const config = {
       [
         "/articles/",
         "Articles & insights",
-        "Discover the planned versioned editorial reading room."
+        "Articles and analysis on predictive models and embodied AI."
       ]
     ]
   },
@@ -71,7 +71,7 @@ const config = {
       "What is a World Action Model?",
       "A working definition of World Action Models and the distinction between predictive models and action policies.",
       "Guide / working definition",
-      "Prediction in the action path.",
+      "What is a World Action Model?",
       "A World Action Model is a working research term for a system in which an explicit prediction of possible futures informs action generation or selection.",
       [
         [
@@ -96,10 +96,10 @@ const config = {
     ],
     [
       "/models/",
-      "Model registry methodology",
+      "Model registry",
       "How World Action Models can be catalogued with exact sources, scope, provenance and qualification status.",
       "Models / registry",
-      "A catalogue built on evidence.",
+      "Model registry",
       "A useful registry records model identity and documented capabilities without claiming that every referenced artifact is accessible or approved for use.",
       [
         [
@@ -112,7 +112,7 @@ const config = {
         ],
         [
           "Public admission",
-          "No individual model record is admitted to this candidate public edition. The historical seed remains outside the public build pending review; this page is not an operational registry or model acquisition service."
+          "Individual model records are not yet published. This registry will describe documented architectures, sources and artifact status; it is not a model download service."
         ]
       ],
       "/methodology/",
@@ -123,7 +123,7 @@ const config = {
       "World Action Model taxonomy",
       "A working taxonomy of predictive action coupling, representations and inference paths.",
       "Taxonomy / proposal",
-      "Classify by mechanism, not by label.",
+      "Taxonomy of World Action Models",
       "Our working classification separates what a model predicts from how that prediction contributes to action.",
       [
         [
@@ -148,10 +148,10 @@ const config = {
     ],
     [
       "/research/",
-      "World Action Model literature guide",
+      "World Action Model literature",
       "How to read research on predictive action, world models and embodied AI critically.",
       "Literature / reading guide",
-      "Read the method, not just the headline.",
+      "Scientific literature",
       "Scientific reports are most useful when their claims can be traced to methods, evaluation conditions and limitations.",
       [
         [
@@ -168,7 +168,7 @@ const config = {
         ],
         [
           "Source review",
-          "Individual literature and model records will be admitted following source and rights review. No unreviewed bibliography is rendered by this candidate."
+          "The literature catalogue is being prepared. Source references will be published after editorial review."
         ]
       ],
       "/articles/",
@@ -176,15 +176,15 @@ const config = {
     ],
     [
       "/articles/",
-      "Articles and scientific insights",
+      "Articles and analysis",
       "The versioned editorial reading room for World Action Models articles and scientific insights.",
       "Articles / v0.1",
-      "A reading room for careful research.",
+      "Articles and analysis",
       "Articles should expose the reasoning and sources behind definitions, comparisons and scientific claims.",
       [
         [
           "Current edition",
-          "No article is admitted to this candidate public edition. The shared editorial CMS will provide approved exact-version publications once its delivery and release gates are satisfied."
+          "The first articles are in preparation; no articles have been published here yet."
         ],
         [
           "Review labels",
@@ -192,7 +192,7 @@ const config = {
         ],
         [
           "Corrections and sources",
-          "Each publication should preserve exact source references, disclose affiliations, state rights and distinguish substantive revision from presentation changes."
+          "Each publication will include its sources, authorship, version, rights and review status."
         ]
       ],
       "/methodology/",
@@ -203,7 +203,7 @@ const config = {
       "Editorial methodology",
       "The editorial methodology for classification, attribution, source rights and evaluation of World Action Models.",
       "Methodology",
-      "Evidence first, with transparent attribution.",
+      "Editorial methodology",
       "The reference aims to be useful without implying independent qualification or endorsement of the models it describes.",
       [
         [
@@ -231,11 +231,11 @@ const config = {
 const {page,finish}=site({key:config.key,dir:import.meta.url,nav:config.nav});
 const a=(href,label,cls='')=>'<a'+(cls?' class="'+cls+'"':'')+' href="'+esc(href)+'">'+esc(label)+'</a>';
 const h=config.home;
-const diagram='<div class="diagram" aria-label="Conceptual three-step research framework"><p class="diagram-caption">Conceptual flow · not an execution trace</p><svg aria-hidden="true" viewBox="0 0 320 142" fill="none"><path d="M40 104 117 44 203 89 280 25" stroke="#7086a5" stroke-dasharray="4 5" stroke-width="2"/><path d="M40 104 117 44 203 89M117 44 203 25 280 25M117 44 203 124 280 80" stroke="var(--signal)" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="40" cy="104" r="14" fill="#17283f" stroke="var(--signal)" stroke-width="3"/><circle cx="117" cy="44" r="18" fill="#17283f" stroke="var(--signal)" stroke-width="3"/><circle cx="203" cy="89" r="15" fill="#17283f" stroke="var(--signal)" stroke-width="3"/><circle cx="203" cy="25" r="6" fill="var(--signal)"/><circle cx="203" cy="124" r="6" fill="var(--signal)"/><circle cx="280" cy="25" r="7" fill="var(--signal)"/><circle cx="280" cy="80" r="7" fill="var(--signal)"/></svg><ol>'+h.diagram.map((label,i)=>'<li>0'+(i+1)+'<strong>'+esc(label)+'</strong></li>').join('')+'</ol></div>';
-const home='<section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">'+esc(h.eyebrow)+'</p><h1>'+esc(h.headline)+'</h1><p class="lead">'+esc(h.lead)+'</p><div class="actions">'+h.cta.map(([href,label],i)=>a(href,label,i?'button secondary':'button')).join('')+'</div></div>'+diagram+'</div></section><div class="status"><div class="wrap"><strong>'+esc(h.status)+'</strong><p>'+esc(h.boundary)+'</p></div></div><section class="section wrap"><p class="eyebrow">Explore / 01</p><h2>'+esc(h.section)+'</h2><div class="grid">'+h.cards.map(([href,title,desc],i)=>'<a class="card" href="'+esc(href)+'"><span class="index">0'+(i+1)+'</span><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p><span class="more">Read more →</span></a>').join('')+'</div></section>';
+const diagram='<div class="diagram" aria-label="Conceptual three-step research framework"><p class="diagram-caption">Conceptual illustration</p><svg aria-hidden="true" viewBox="0 0 320 142" fill="none"><path d="M40 104 117 44 203 89 280 25" stroke="#7086a5" stroke-dasharray="4 5" stroke-width="2"/><path d="M40 104 117 44 203 89M117 44 203 25 280 25M117 44 203 124 280 80" stroke="var(--signal)" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="40" cy="104" r="14" fill="#17283f" stroke="var(--signal)" stroke-width="3"/><circle cx="117" cy="44" r="18" fill="#17283f" stroke="var(--signal)" stroke-width="3"/><circle cx="203" cy="89" r="15" fill="#17283f" stroke="var(--signal)" stroke-width="3"/><circle cx="203" cy="25" r="6" fill="var(--signal)"/><circle cx="203" cy="124" r="6" fill="var(--signal)"/><circle cx="280" cy="25" r="7" fill="var(--signal)"/><circle cx="280" cy="80" r="7" fill="var(--signal)"/></svg><ol>'+h.diagram.map((label,i)=>'<li>0'+(i+1)+'<strong>'+esc(label)+'</strong></li>').join('')+'</ol></div>';
+const home='<section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">'+esc(h.eyebrow)+'</p><h1>'+esc(h.headline)+'</h1><p class="lead">'+esc(h.lead)+'</p><div class="actions">'+h.cta.map(([href,label],i)=>a(href,label,i?'button secondary':'button')).join('')+'</div></div>'+diagram+'</div></section><div class="status"><div class="wrap"><strong>'+esc(h.status)+'</strong><p>'+esc(h.boundary)+'</p></div></div><section class="section wrap"><h2>'+esc(h.section)+'</h2><div class="grid">'+h.cards.map(([href,title,desc],i)=>'<a class="card" href="'+esc(href)+'"><span class="index">0'+(i+1)+'</span><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p><span class="more">View page →</span></a>').join('')+'</div></section>';
 page('/',h.title,h.desc,home);
 for(const [path,title,desc,eyebrow,heading,lead,sections,next,nextLabel] of config.pages){
- const body='<div class="content-head"><div class="wrap"><p class="eyebrow">'+esc(eyebrow)+'</p><h1>'+esc(heading)+'</h1><p class="lead">'+esc(lead)+'</p></div></div><div class="wrap article-layout"><article class="article-body">'+sections.map(([t,p],i)=>'<section id="section-'+(i+1)+'"><h2>'+esc(t)+'</h2><p>'+esc(p)+'</p></section>').join('')+'</article><aside class="aside"><h2>On this page</h2><ul>'+sections.map(([t],i)=>'<li>'+a('#section-'+(i+1),t)+'</li>').join('')+'</ul><h2>Continue exploring</h2><p>'+a(next,nextLabel)+'</p><p>'+a('/','Return to overview')+'</p><p>Version v0.1 · candidate information only.</p></aside></div>';
+ const body='<div class="content-head"><div class="wrap"><p class="eyebrow">'+esc(eyebrow)+'</p><h1>'+esc(heading)+'</h1><p class="lead">'+esc(lead)+'</p></div></div><div class="wrap article-layout"><article class="article-body">'+sections.map(([t,p],i)=>'<section id="section-'+(i+1)+'"><h2>'+esc(t)+'</h2><p>'+esc(p)+'</p></section>').join('')+'</article><aside class="aside"><h2>On this page</h2><ul>'+sections.map(([t],i)=>'<li>'+a('#section-'+(i+1),t)+'</li>').join('')+'</ul><h2>Continue exploring</h2><p>'+a(next,nextLabel)+'</p><p>'+a('/','Return to overview')+'</p><p>Edition v0.1</p></aside></div>';
  page(path,title,desc,body);
 }
 finish();
