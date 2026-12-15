@@ -92,8 +92,9 @@ for path in ('/models/','/research/','/articles/'):
 for path in ('/','/what-is-a-world-action-model/','/taxonomy/','/methodology/'):
  f=dist/path.strip('/')/'index.html'; raw=f.read_text()
  body=raw.split('<main id="content">',1)[1].split('</main>',1)[0]
- words=re.findall(r"\\b[\\w]+(?:[-'][\\w]+)*\\b",re.sub(r'<[^>]+>',' ',body))
+ words=re.findall(r"\b[\w]+(?:[-'][\w]+)*\b",re.sub(r'<[^>]+>',' ',body))
  require(len(words)>=220,f'Orientation page lacks substantive content {path}')
+ print(f'PASS orientation content {path}: {len(words)} main-body word tokens')
 for path,links in {
  '/what-is-a-world-action-model/': ['https://arxiv.org/abs/1803.10122v4','https://arxiv.org/abs/2406.09246v3','https://proceedings.mlr.press/v267/hu25g.html','https://arxiv.org/abs/2603.16666v2'],
  '/taxonomy/':['https://arxiv.org/abs/2601.16163v1'],
