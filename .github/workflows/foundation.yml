@@ -16,3 +16,8 @@ jobs:
           node-version: "22"
       - run: node --version && python3 --version
       - run: npm test
+      - name: Real browser public reference acceptance
+        timeout-minutes: 3
+        env:
+          WAM_VISUAL_CAPTURE: ${{ github.event_name == 'pull_request' && github.head_ref == 'wam-know-public-02a' && '1' || '0' }}
+        run: node scripts/test_public_browser.mjs
