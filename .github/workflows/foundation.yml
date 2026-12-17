@@ -11,39 +11,26 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          fetch-depth: 0 # Exact historical Git objects; no fallback or repin.
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
+      - name: Require retained history for the isolated presentation checks
+        run: git merge-base --is-ancestor 6f471ea218b3f20298a243af0fa631409c6828a7 HEAD
       - run: node --version && python3 --version
       - run: npm test
-      - name: Verify consolidated source pins and public boundary
-        run: python3 -X utf8 scripts/sync_01a1_acceptance.py
+      - name: Real browser public reference acceptance
+        timeout-minutes: 3
+        env:
+          WAM_VISUAL_CAPTURE: ${{ github.event_name == 'pull_request' && github.head_ref == 'wam-know-public-02a' && '1' || '0' }}
+        run: node scripts/test_public_browser.mjs
+      - name: Historical SYNC-01A.1 replay (separate disposable context)
+        run: python3 -X utf8 scripts/test_historical_acceptance.py
       - name: Coordinated transfer budget conformance
         run: python3 -X utf8 contracts/transfer_budget_conformance.py
 
-      - name: Review primary-source and candidate identity delta
-        run: python3 -X utf8 scripts/test_candidate_review.py
-
-      - name: Artifact lineage and documentary readiness conformance
-        run: python3 -X utf8 scripts/test_lineage_review.py
-
-      - name: Exact artifact manifest requirements conformance
-        run: python3 -X utf8 scripts/test_manifest_requirements.py
-
-      - name: Artifact acquisition rights and loader readiness conformance
-        run: python3 -X utf8 scripts/test_acquisition_readiness.py
-
-      - name: Effective configuration and offline loader design inventory conformance
-        run: python3 -X utf8 scripts/test_offline_acceptance_design.py
-
-      - name: Acquisition blocker and cross-owner handoff inventory conformance
-        run: python3 -X utf8 scripts/test_acquisition_blocker_handoff.py
-
-      - name: Immutable source metadata delta conformance
-        run: python3 -X utf8 scripts/test_immutable_source_delta.py
-
-      - name: Release provenance and distribution correspondence inventory conformance
-        run: python3 -X utf8 scripts/test_distribution_correspondence.py
+      - name: Current candidate audit, identity and eight registry reviews in isolation
+        run: python3 -X utf8 scripts/test_current_registry_audits.py
 
       - name: Local registry read projection and isolated Explorer preview
         run: |
@@ -52,3 +39,11 @@ jobs:
 
       - name: Real browser Registry Explorer UX acceptance (installed Chromium)
         run: node scripts/test_registry_explorer_browser.mjs
+      - name: Clean public build after isolated Explorer
+        run: |
+          set -euo pipefail
+          before="$(find dist -type f -print0 | sort -z | xargs -0 sha256sum)"
+          env -u VERCEL_ENV -u VERCEL_GIT_COMMIT_REF -u WAM_INDEXNOW_KEY node build.mjs
+          env -u VERCEL_ENV -u VERCEL_GIT_COMMIT_REF -u WAM_INDEXNOW_KEY python3 -X utf8 scripts/validate.py
+          after="$(find dist -type f -print0 | sort -z | xargs -0 sha256sum)"
+          test "$before" = "$after"

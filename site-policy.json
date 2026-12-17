@@ -5,23 +5,23 @@
   "vercel_project": "worldactionmodels",
   "owned_routes": [
     "/",
-    "/models/",
     "/what-is-a-world-action-model/",
+    "/models/",
     "/taxonomy/",
     "/research/",
-    "/methodology/",
-    "/models/unipi/",
-    "/models/vpp/",
-    "/models/dreamzero/",
-    "/models/cosmos-policy/",
-    "/models/mimic-video/",
-    "/models/dreamdojo/",
-    "/models/parvulus/"
+    "/articles/",
+    "/methodology/"
   ],
   "peer_hosts": [
     "worldactionmodel.org",
     "wam.run"
   ],
-  "release_state": "foundation-preview",
-  "indexing": false
+  "release_state": "public-informational-v0.1-seo",
+  "indexing": true,
+  "indexable_routes": [
+    "/",
+    "/what-is-a-world-action-model/",
+    "/taxonomy/",
+    "/methodology/"
+  ]
 }

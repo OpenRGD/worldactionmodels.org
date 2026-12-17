@@ -2,9 +2,21 @@
 import {spawnSync} from 'node:child_process';
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,lstatSync,existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {site,esc} from '../site.mjs';
+import {createHash} from 'node:crypto';
 
 const root=new URL('../',import.meta.url);
+// The public site.mjs now owns seven public routes, discovery and feeds.
+// Reuse the exact historical shell only for this offline Explorer; do not
+// copy the current public policy or broaden its route/asset allowlist.
+const legacyBlob='e8e0180e2d957687b122510ed34054ea05a38712';
+const legacy=spawnSync('git',['cat-file','blob',legacyBlob],{
+ cwd:fileURLToPath(root),timeout:15000,maxBuffer:128*1024,
+ env:{...process.env,GIT_NO_LAZY_FETCH:'1',GIT_NO_REPLACE_OBJECTS:'1',GIT_ALLOW_PROTOCOL:'',GIT_TERMINAL_PROMPT:'0'}
+});
+if(legacy.error||legacy.status!==0)throw Error('Historical Explorer renderer unavailable locally');
+const legacyHash=createHash('sha1').update('blob '+legacy.stdout.length+'\0','ascii').update(legacy.stdout).digest('hex');
+if(legacyHash!==legacyBlob)throw Error('Historical Explorer renderer drift');
+const {site,esc}=await import('data:text/javascript;base64,'+legacy.stdout.toString('base64'));
 const preview=new URL('.registry-explorer-preview/',root);
 const out=new URL('dist/',preview);
 function runProjection(){

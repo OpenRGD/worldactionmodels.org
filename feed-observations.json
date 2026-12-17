@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "origin": "https://worldactionmodels.org",
+  "checkpoint_at": "2026-12-17T10:16:00Z",
+  "entries": [
+    {
+      "url": "https://worldactionmodels.org/",
+      "content_sha256": "af5f67e4d647349f000255b4918cc88b9a7348b28f1f09045fea02a486ab3a89",
+      "catalogued_at": "2026-12-17T10:16:00Z"
+    },
+    {
+      "url": "https://worldactionmodels.org/what-is-a-world-action-model/",
+      "content_sha256": "95b561cf0050cee2f13666e9915d242c468b3403d88b4fdb962e0df98ec21565",
+      "catalogued_at": "2026-12-17T10:16:00Z"
+    },
+    {
+      "url": "https://worldactionmodels.org/taxonomy/",
+      "content_sha256": "ba06058962199b6df08dcf859e13c14fc571649994b517f43dcd36d3c0ca3773",
+      "catalogued_at": "2026-12-17T10:16:00Z"
+    },
+    {
+      "url": "https://worldactionmodels.org/methodology/",
+      "content_sha256": "e3436be7cf150494ae7735521c2f4d923a6ec371012a19704fca683eb28e3918",
+      "catalogued_at": "2026-12-17T10:16:00Z"
+    }
+  ]
+}

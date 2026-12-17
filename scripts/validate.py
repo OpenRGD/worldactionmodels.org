@@ -1,5 +1,6 @@
 """Standalone acceptance: no network or other repository needed."""
-import hashlib,json,re,sys
+import hashlib,json,re,sys,os
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse
@@ -30,9 +31,91 @@ def local(path):
  require(not any(x=='..' for x in path.split('/')),f'Unsafe path: {path}')
  p=dist/path.lstrip('/');return (p/'index.html').is_file() if path.endswith('/') else p.is_file()
 config=json.loads((root/'vercel.json').read_text())
+indexing=policy['indexing'] is True and os.environ.get('VERCEL_ENV')=='production' and os.environ.get('VERCEL_GIT_COMMIT_REF')=='main'
+indexable=set(policy['indexable_routes'])
+require(bool(indexable) and len(indexable)==len(policy['indexable_routes']) and indexable<=set(policy['owned_routes']),'Invalid indexable allowlist')
 require(config['outputDirectory']=='dist' and not config.get('redirects') and not config.get('rewrites'),'Independent static deploy')
-require(any(h['key']=='X-Robots-Tag' and 'noindex' in h['value'] for rule in config['headers'] for h in rule['headers']),'Missing noindex header')
-require(not (dist/'sitemap.xml').exists(),'No sitemap before release')
+require(any(h['key']=='X-Robots-Tag' and 'noindex' in h['value'] and rule.get('missing')==[{'type':'host','value':'^'+host.replace('.','\\.')+'$'}] for rule in config['headers'] for h in rule['headers']),'Missing noncanonical-host noindex')
+required_headers={'Content-Security-Policy','X-Content-Type-Options','X-Frame-Options','Referrer-Policy','Permissions-Policy'}
+require(required_headers<={h['key'] for rule in config['headers'] if not rule.get('missing') for h in rule['headers']},'Missing security headers')
+require((dist/'sitemap.xml').is_file()==indexing,'Sitemap build environment mismatch')
+robots=(dist/'robots.txt').read_text()
+require(('Sitemap: https://'+host+'/sitemap.xml' in robots)==indexing,'Robots sitemap mismatch')
+search_agents=('Googlebot','bingbot','OAI-SearchBot','ChatGPT-User','Claude-SearchBot','Claude-User','PerplexityBot','Perplexity-User')
+expected_robots='User-agent: *\nAllow: /\n'+(('\n# Search and retrieval\n'+'\n'.join('User-agent: '+a for a in search_agents)+'\nAllow: /\n\nSitemap: https://'+host+'/sitemap.xml\n') if indexing else '')
+require(robots==expected_robots,'Unexpected crawler policy or training preference')
+require((dist/'llms.txt').is_file()==indexing and (dist/'discovery.json').is_file()==indexing,'Discovery release environment mismatch')
+if indexing:
+ discovery=json.loads((dist/'discovery.json').read_text())
+ require(set(discovery)=={'schema_version','origin','role','language','documents'} and discovery['schema_version']==1 and discovery['origin']=='https://'+host and discovery['role']==key and discovery['language']=='en','Discovery manifest identity mismatch')
+ require([d['url'] for d in discovery['documents']]==['https://'+host+p for p in policy['indexable_routes']],'Discovery route inventory mismatch')
+ require(all(set(d)=={'url','title','description','type'} and d['type']=='informational' for d in discovery['documents']),'Unexpected discovery metadata')
+ docs_by_url={d['url']:d for d in discovery['documents']}
+ llms=(dist/'llms.txt').read_text()
+ require(llms.startswith('# ') and '\n## Public pages\n' in llms,'Invalid llms format')
+ require(re.findall(r'\]\((https://[^)]+)\)',llms)==['https://'+host+p for p in policy['indexable_routes']],'llms route inventory mismatch')
+if indexing:
+ ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+ locs=[e.text for e in ET.parse(dist/'sitemap.xml').findall('s:url/s:loc',ns)]
+ require(len(locs)==len(indexable) and set(locs)=={'https://'+host+p for p in indexable},'Sitemap must match exact indexable routes')
+require(all((dist/name).is_file()==indexing for name in ('rss.xml','atom.xml','distribution.json')),'Distribution release environment mismatch')
+feed_docs={}
+if indexing:
+ inventory=json.loads((dist/'distribution.json').read_text())
+ receipt=json.loads((root/'feed-observations.json').read_text())
+ require(set(inventory)=={'schema_version','origin','checkpoint_at','documents'} and inventory['schema_version']==1 and inventory['origin']=='https://'+host and inventory['checkpoint_at']==receipt['checkpoint_at'],'Distribution identity')
+ require([d['url'] for d in inventory['documents']]==['https://'+host+p for p in policy['indexable_routes']],'Distribution inventory differs from sitemap')
+ observed={r['url']:r for r in receipt['entries']}
+ for d in inventory['documents']:
+  require(set(d)=={'url','content_sha256','catalogued_at'} and re.fullmatch(r'[a-f0-9]{64}',d['content_sha256']),'Invalid distribution record')
+  old=observed.get(d['url'])
+  require(d['catalogued_at']==(old['catalogued_at'] if old and old['content_sha256']==d['content_sha256'] else None),'Stale catalogue receipt')
+  feed_docs[d['url']]=d
+ atom_ns={'a':'http://www.w3.org/2005/Atom'}
+ rss=ET.parse(dist/'rss.xml').getroot()
+ atom=ET.parse(dist/'atom.xml').getroot()
+ require(rss.tag=='rss' and rss.attrib=={'version':'2.0'} and atom.tag=='{http://www.w3.org/2005/Atom}feed','RSS or Atom format')
+ require(atom.findtext('a:id',namespaces=atom_ns)=='https://'+host+'/atom.xml' and atom.findtext('a:updated',namespaces=atom_ns)==receipt['checkpoint_at'],'Atom identity/date')
+ items=rss.findall('channel/item')
+ entries=atom.findall('a:entry',atom_ns)
+ expected_feed={u:d for u,d in feed_docs.items() if d['catalogued_at'] is not None}
+ require(len(items)==len(entries)==len(expected_feed),'Feed entry count')
+ require({e.findtext('link') for e in items}=={e.findtext('a:id',namespaces=atom_ns) for e in entries}==set(expected_feed),'Feed URL inventory')
+ for e in items:
+  u=e.findtext('link');d=docs_by_url[u]
+  require(e.findtext('guid')==u and e.findtext('title')==d['title'] and e.findtext('description')==d['description'] and e.find('pubDate') is None,'RSS metadata or false publication date')
+ for e in entries:
+  u=e.findtext('a:id',namespaces=atom_ns);d=docs_by_url[u]
+  require(e.findtext('a:title',namespaces=atom_ns)==d['title'] and e.findtext('a:summary',namespaces=atom_ns)==d['description'] and e.findtext('a:updated',namespaces=atom_ns)==expected_feed[u]['catalogued_at'] and e.find('a:published',atom_ns) is None,'Atom metadata or false publication date')
+require(policy['indexing'] is True,'Missing explicit index policy')
+require((dist/'favicon.svg').is_file() and (dist/'robots.txt').is_file(),'Missing local identity assets')
+require(all(f.suffix in ('.html','.css','.svg','.txt','.xml','.json','.jsonld') for f in dist.rglob('*') if f.is_file()),'Unexpected public file type')
+expected_assets={'styles.css','favicon.svg','robots.txt'}|({'sitemap.xml','llms.txt','discovery.json','entities.jsonld','rss.xml','atom.xml','distribution.json'} if indexing else set())
+proof_key=os.environ.get('WAM_INDEXNOW_KEY','') if indexing else ''
+if proof_key:
+ require(re.fullmatch(r'[A-Za-z0-9-]{8,128}',proof_key) is not None,'Invalid IndexNow proof configuration')
+ proof_file=proof_key+'.txt'
+ expected_assets.add(proof_file)
+ require((dist/proof_file).is_file() and (dist/proof_file).read_bytes()==proof_key.encode('ascii'),'Missing or incorrect IndexNow proof')
+require({f.relative_to(dist).as_posix() for f in dist.rglob('*') if f.is_file() and f.suffix!='.html'}==expected_assets,'Unexpected public assets')
+project_url='https://italiarobotica.it/ricerca/wam'
+project_id=project_url+'#project'
+website_id='https://'+host+'/#website'
+site_names={'research':'World Action Model','knowledge':'World Action Models','run':'wam.run'}
+project_node={'@id':project_id,'@type':'ResearchProject','name':'World Action Models','alternateName':'WAM','url':project_url,'subjectOf':[{'@id':u+'#webpage'} for u in ('https://worldactionmodel.org/','https://worldactionmodels.org/','https://wam.run/',project_url)]}
+website_node={'@id':website_id,'@type':'WebSite','url':'https://'+host+'/','name':site_names[key],'inLanguage':'en','about':{'@id':project_id}}
+def entity_page(url,title,description):
+ return {'@id':url+'#webpage','@type':'WebPage','url':url,'name':title,'description':description,'inLanguage':'en','isPartOf':{'@id':website_id},'about':{'@id':project_id}}
+def graph(nodes):
+ return {'@context':'https://schema.org','@graph':nodes}
+require((dist/'entities.jsonld').is_file()==indexing,'Entity graph release environment mismatch')
+if indexing:
+ entities=json.loads((dist/'entities.jsonld').read_text())
+ expected_graph=graph([project_node,website_node]+[entity_page(d['url'],d['title'],d['description']) for d in discovery['documents']])
+ require(entities==expected_graph,'Aggregate entity graph differs from admitted metadata')
+entity_block=re.compile(r'<script type="application/ld\+json">([^<]*)</script>')
+require(all('property="og:url"' in f.read_text() for f in dist.rglob('*.html')),'Missing canonical social metadata')
+require(all(not any(marker in x.read_text() for marker in ('public frontend candidate','candidate public surface','this preview','shared editorial CMS','candidate information only')) for x in dist.rglob('*.html')),'Internal release wording in public output')
 require((dist/'styles.css').is_file(),'Local styles missing')
 require(not (root/'apps').exists() and not (root/'packages').exists(),'Old monorepo structure')
 pkg=json.loads((root/'package.json').read_text());require(not pkg.get('dependencies') and not pkg.get('devDependencies') and not pkg.get('workspaces'),'No npm workspace or package dependency')
@@ -40,7 +123,23 @@ files=sorted(dist.rglob('*.html'));seen=set();titles=set();descriptions=set();bo
 for f in files:
  raw=f.read_text();p=Page();p.feed(raw);path=route(f);canonical='https://'+host+path
  require(p.canonical==[canonical],f'Wrong canonical {f}: {p.canonical}')
- require(p.robots==['noindex,follow'] and p.h1==1 and len(p.desc)==1 and bool(p.desc[0]) and bool(p.title),f'Page metadata {f}')
+ require(('<link rel="alternate" type="application/rss+xml" href="/rss.xml">' in raw)==(indexing and path in indexable) and ('<link rel="alternate" type="application/atom+xml" href="/atom.xml">' in raw)==(indexing and path in indexable),'Feed autodiscovery mismatch')
+ if indexing and path in indexable:
+  main_body=re.search(r'<main id="content"(?: tabindex="-1")?>([\s\S]*?)</main>',raw).group(1)
+  digest=hashlib.sha256(json.dumps([p.title,p.desc[0],main_body],ensure_ascii=False,separators=(',',':')).encode('utf-8')).hexdigest()
+  require(feed_docs[canonical]['content_sha256']==digest,'Distribution content digest mismatch')
+ blocks=entity_block.findall(raw)
+ admitted=indexing and path in indexable
+ require(len(blocks)==int(admitted),'Unexpected or missing JSON-LD')
+ require(('<link rel="describedby" type="application/ld+json" href="/entities.jsonld">' in raw)==admitted,'Entity graph link mismatch')
+ if admitted:
+  require(entity_block.search(raw.split('</head>',1)[0]) is not None,'JSON-LD not in head')
+  require(json.loads(blocks[0])==graph([project_node,website_node,entity_page(canonical,p.title,p.desc[0])]),'Page graph differs from visible metadata')
+ require(not re.search(r'<(?:script|iframe|object|embed|form)\b|<[^>]+\s(?:on[a-z]+|style)\s*=',entity_block.sub('',raw),re.I),'Executable or inline content not admitted')
+ require(('<link rel="describedby" href="/llms.txt">' in raw)==(indexing and path in indexable),'llms discovery link mismatch')
+ if indexing and path in indexable:
+  require(docs_by_url[canonical]['title']==p.title and docs_by_url[canonical]['description']==p.desc[0],'Discovery metadata differs from HTML')
+ require(p.robots==['index,follow' if indexing and path in indexable else 'noindex,follow'] and p.h1==1 and len(p.desc)==1 and bool(p.desc[0]) and bool(p.title),f'Page metadata {f}')
  require('content' in p.ids and 'lang="en"' in raw and p.css==['/styles.css'],f'Shell {f}')
  body=hashlib.sha256(raw.split('<main id="content">',1)[1].split('</main>',1)[0].encode()).hexdigest()
  require(path not in seen and p.title not in titles and p.desc[0] not in descriptions and body not in bodies,f'Duplicate page {f}')
@@ -58,21 +157,31 @@ require(cross==set(policy['peer_hosts']),'Missing peer reference')
 registry=json.loads((root/'registry.json').read_text());models=registry['models'];ids=[m['id'] for m in models]
 require(len(models)==7 and len(ids)==len(set(ids)) and len({m['slug'] for m in models})==len(ids),'Duplicate or missing model')
 require(all(m['id']=='wam:'+m['slug'] and m['sources'] and all(s.startswith('https://') for s in m['sources']) and 'weights_license' in m and 'code_license' in m for m in models),'Model record')
-require(all('/models/'+m['slug']+'/' in seen for m in models),'Missing model route')
-require(json.loads((dist/'registry.json').read_text())==registry,'Published registry differs')
+require(all('/models/'+m['slug']+'/' not in seen for m in models),'Unadmitted model route exposed')
+require(not (dist/'registry.json').exists(),'Unadmitted registry exposed')
 require('affiliated model must be disclosed' in (dist/'methodology/index.html').read_text(),'Affiliation disclosure missing')
 require((root/'contracts/model-ref.schema.json').is_file(),'Missing owner schema')
 require(not (root/'contracts/run-evidence.schema.json').exists(),'Foreign owner schema')
-print(f'PASS {host}: {len(seen)} owned pages, unique canonical/title/description/body, valid internal links, 2 peer references, noindex, standalone build, role boundaries.')
-
-import subprocess
-subprocess.run([sys.executable, '-X', 'utf8', str(root/'contracts/model_ref_conformance.py')], check=True)
-
-# Separate synthetic revision content proof; frozen snapshot contract remains unchanged.
-subprocess.run([sys.executable, '-X', 'utf8', str(root/'contracts/revision_proof_conformance.py')], check=True)
-
-# Independent runtime parity for the public fixed golden vectors.
-subprocess.run(['node', str(root/'contracts/revision-proof-golden.mjs')], check=True)
-
-# Separate local synthetic disclosure candidate.
-subprocess.run([sys.executable, '-X', 'utf8', str(root/'contracts/disclosure_conformance.py')], check=True)
+# WAM-KNOW-PUBLIC-02A: preserve editorial and registry admission boundaries.
+require(indexable=={'/','/what-is-a-world-action-model/','/taxonomy/','/methodology/'},'Unapproved index expansion')
+require(seen=={'/','/what-is-a-world-action-model/','/taxonomy/','/methodology/','/models/','/research/','/articles/'},'Unapproved route expansion')
+for path in ('/models/','/research/','/articles/'):
+ f=dist/path.strip('/')/'index.html'; p=Page();p.feed(f.read_text())
+ require(p.robots==['noindex,follow'],f'Unadmitted hub indexable {path}')
+for path in ('/','/what-is-a-world-action-model/','/taxonomy/','/methodology/'):
+ f=dist/path.strip('/')/'index.html'; raw=f.read_text()
+ body=raw.split('<main id="content">',1)[1].split('</main>',1)[0]
+ words=re.findall(r"\b[\w]+(?:[-'][\w]+)*\b",re.sub(r'<[^>]+>',' ',body))
+ require(len(words)>=220,f'Orientation page lacks substantive content {path}')
+ print(f'PASS orientation content {path}: {len(words)} main-body word tokens')
+for path,links in {
+ '/what-is-a-world-action-model/': ['https://arxiv.org/abs/1803.10122v4','https://arxiv.org/abs/2406.09246v3','https://proceedings.mlr.press/v267/hu25g.html','https://arxiv.org/abs/2603.16666v2'],
+ '/taxonomy/':['https://arxiv.org/abs/2601.16163v1'],
+ '/methodology/':['https://arxiv.org/abs/2306.03310'],
+}.items():
+ p=Page();p.feed((dist/path.strip('/')/'index.html').read_text())
+ require(set(links)<=set(p.links),f'Primary sources absent {path}')
+for f in dist.rglob('*.html'):
+ raw=f.read_text()
+ require(not any(x in raw for x in ('docs/wam/editorial/','publisher-request-','wam:cosmos-policy','wam:parvulus','SUPABASE_','service_role','api.github.com/repos/italiarobotica/italiarobotica')),f'Private editorial or operational reference leaked {f}')
+print(f'PASS {host}: {len(seen)} owned pages, {len(indexable) if indexing else 0} indexable, exact sitemap, security policy, valid links, role boundaries.')
