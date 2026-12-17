@@ -78,7 +78,15 @@ page('/models/','Model catalog','Read-only catalog of the existing editorial see
 function fileCard(f,p){
  const lf=f.lf_declaration;
  let length=f.exact_length_metadata==null?'Not established':number(f.exact_length_metadata)+' B · '+human(f.size_basis);
- if(lf)length=number(lf.length)+' B · LFS publisher declaration';
+ if(lf){
+  // Attribution belongs to the visible length, not only the collapsed digest.
+  const basis=lf.basis==='publisher_parent_pointer_and_selected_diff_concordance'
+    ?'Historical LFS publisher declaration · Parent-pointer concordance; selected-revision length not established'
+    :lf.basis==='selected_pointer_digest_and_last_change'
+      ?'LFS publisher declaration · Origin length; selected-revision digest concordant'
+      :'LFS publisher origin declaration · '+human(lf.basis);
+  length=number(lf.length)+' B · '+basis;
+ }
  else if(f.exact_length_metadata==null&&f.publisher_size_label)length+=' · Publisher rounded size: '+E(f.publisher_size_label);
  let digest=f.publisher_sha256_candidate?code(f.publisher_sha256_candidate)+'<br><span class="small">Selected revision publisher declaration</span>':'No selected-revision digest';
  if(lf&&!f.publisher_sha256_candidate)digest+=disclosure('Historical declaration (not selected pin)',code(lf.sha256)+'<p class="small">'+human(lf.basis)+'</p>');

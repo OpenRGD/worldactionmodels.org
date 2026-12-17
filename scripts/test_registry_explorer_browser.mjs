@@ -201,6 +201,22 @@ try{
  await click('a[href="#files-libero-predict2"]');
  await wait('document.getElementById("files-libero-predict2").open','nested file fragment');
  check('file evidence reveals all 14 exact references',await value('document.querySelectorAll("#files-libero-predict2 .file-card").length===14'));
+ check('READ-01G Cosmos historical length visible with digest closed; cache distinct and two unknown lengths preserved',await value(`(()=>{
+  const cards=[...document.querySelectorAll("#files-libero-predict2 .file-card")];
+  const field=(c,name)=>[...c.querySelectorAll("dl.facts > dt")].find(e=>e.textContent===name)?.nextElementSibling;
+  const find=(path,source)=>cards.filter(c=>c.querySelector("h4").textContent===path&&
+    c.querySelector("p").textContent==="https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B"&&
+    field(c,"Source observation")?.textContent.startsWith(source+" · "));
+  const cp=find("Cosmos-Policy-LIBERO-Predict2-2B.pt","libero-tree"), cache=find("libero_t5_embeddings.pkl","cache-pointer");
+  if(cp.length!==1||cache.length!==1)return false;
+  const cl=field(cp[0],"Length evidence"), cd=field(cp[0],"Digest evidence"), ld=field(cache[0],"Length evidence");
+  return cl?.getClientRects().length>0&&cl.innerText==="3,913,017,345 B · Historical LFS publisher declaration · Parent-pointer concordance; selected-revision length not established"&&
+    cd?.querySelector("details")?.open===false&&cd.innerText.includes("No selected-revision digest")&&
+    ld?.getClientRects().length>0&&ld.innerText==="41,957,938 B · LFS publisher declaration · Origin length; selected-revision digest concordant"&&
+    field(cache[0],"Digest evidence")?.innerText.includes("Selected revision publisher declaration")&&
+    [cp[0],cache[0]].every(c=>c.querySelector(".verification-note")?.innerText==="Not byte-verified. No independently approved expected pin."&&field(c,"Rights scope")?.innerText.endsWith("· Pending"))&&
+    cards.filter(c=>field(c,"Length evidence")?.innerText.startsWith("Not established")).length===2;
+ })()`));
  await layout('Cosmos expanded file evidence at 390');
  await click('#files-libero-predict2 .file-card a[href="#rights-libero-predict2-cosmos-policy"]');
  await wait('document.getElementById("rights-libero-predict2").open','rights ancestor');
@@ -209,6 +225,22 @@ try{
  await go('/models/parvulus/#files-action-only-libero');
  await wait('document.getElementById("files-action-only-libero").open','Parvulus nested fragment');
  check('Parvulus same path different source, no merged records',await value('(()=>{const x=[...document.querySelectorAll("#files-action-only-libero .file-card")].filter(e=>e.querySelector("h4").textContent==="config.json");return x.length===2&&x[0].querySelector("p").textContent!==x[1].querySelector("p").textContent})()'));
+ check('READ-01G T5 origin length retains selected digest concordance; seven unknown lengths preserved',await value(`(()=>{
+  const cards=[...document.querySelectorAll("#files-action-only-libero .file-card")];
+  const field=(c,name)=>[...c.querySelectorAll("dl.facts > dt")].find(e=>e.textContent===name)?.nextElementSibling;
+  const t5=cards.filter(c=>c.querySelector("h4").textContent==="model.safetensors"&&
+    c.querySelector("p").textContent==="https://huggingface.co/google-t5/t5-small"&&
+    field(c,"Source observation")?.textContent.startsWith("t5-pointer · "));
+  if(t5.length!==1)return false;
+  const len=field(t5[0],"Length evidence");
+  const configs=cards.filter(c=>c.querySelector("h4").textContent==="config.json");
+  return len?.getClientRects().length>0&&len.innerText==="242,043,056 B · LFS publisher declaration · Origin length; selected-revision digest concordant"&&
+    field(t5[0],"Digest evidence")?.innerText.includes("Selected revision publisher declaration")&&
+    t5[0].querySelector(".verification-note")?.innerText==="Not byte-verified. No independently approved expected pin."&&
+    field(t5[0],"Rights scope")?.innerText.endsWith("· Pending")&&
+    cards.filter(c=>field(c,"Length evidence")?.innerText.startsWith("Not established")).length===7&&
+    configs.length===2&&configs.every(c=>field(c,"Length evidence")?.innerText.startsWith("Not established"));
+ })()`));
  await layout('Parvulus expanded at 390');
  await viewport(320,720,true);await layout('Parvulus expanded at 320');
  await go('/models/cosmos-policy/#evidence');
