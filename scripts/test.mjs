@@ -1,4 +1,5 @@
 import {spawnSync} from 'node:child_process';
+import {writeFileSync,rmSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {indexNowProof} from './indexnow-proof.mjs';
 const fixtureKey='0123456789abcdef0123456789abcdef';
@@ -21,3 +22,22 @@ for(const [name,target,ref] of [['production-main','production','main'],['produc
  if(target)env.VERCEL_ENV=target;if(ref)env.VERCEL_GIT_COMMIT_REF=ref;
  console.log('Validating '+name);run(process.execPath,['build.mjs'],env);run(python[0],[...python.slice(1),'-X','utf8','scripts/validate.py'],env)
 }
+
+// Negative public-boundary regression: a leaked registry file must fail the
+// existing public allowlist. Only a disposable sentinel, never the seed.
+const localEnv={...process.env};
+for(const name of ['VERCEL_ENV','VERCEL_GIT_COMMIT_REF','WAM_INDEXNOW_KEY'])delete localEnv[name];
+const leak=new URL('../dist/registry.json',import.meta.url);
+writeFileSync(leak,'{}\n',{flag:'wx'});
+try{
+ const denied=spawnSync(python[0],[...python.slice(1),'-X','utf8','scripts/validate.py'],
+  {cwd,env:localEnv,encoding:'utf8'});
+ assert.equal(denied.status,1,'Registry leak did not fail validation');
+ assert.match(denied.stderr,/AssertionError: Unexpected public assets/);
+}finally{rmSync(leak)}
+// Current contracts run once. Audit and identity use an isolated registry build.
+// Historical npm test and acceptance run separately on the immutable archive.
+for(const script of ['contracts/model_ref_conformance.py','contracts/revision_proof_conformance.py'])
+ run(python[0],[...python.slice(1),'-X','utf8',script],localEnv);
+run(process.execPath,['contracts/revision-proof-golden.mjs'],localEnv);
+run(python[0],[...python.slice(1),'-X','utf8','contracts/disclosure_conformance.py'],localEnv);

@@ -1,6 +1,7 @@
 // Public informational frontend: installed Chromium, loopback-only static build.
 import assert from 'node:assert/strict';
 import {spawn,spawnSync} from 'node:child_process';
+import {once} from 'node:events';
 import {createServer} from 'node:http';
 import {readFile,mkdtemp,rm} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
@@ -31,6 +32,17 @@ let chrome,ws;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const pending=new Map(),external=[],errors=[];
 let seq=0,wsFailure;
+async function stopChrome(child){
+ if(!child?.pid)return;
+ for(const signal of ['SIGTERM','SIGKILL']){
+  if(child.exitCode!==null||child.signalCode!==null)return;
+  const exited=once(child,'exit',{signal:AbortSignal.timeout(2000)});
+  child.kill(signal);
+  try{await exited;return}
+  catch(error){if(error.name!=='AbortError')throw error}
+ }
+ throw Error('Chromium exit not observed during cleanup');
+}
 async function waitFor(fn,reason,timeout=15000){
  const until=Date.now()+timeout;
  while(Date.now()<until){if(wsFailure)throw wsFailure;const x=await fn();if(x)return x;await sleep(80)}
@@ -114,10 +126,12 @@ try{
  await cdp('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
  await waitFor(()=>val('location.hash === "#content"'),'skip destination');
  assert.deepEqual(errors,[],'Runtime exceptions');assert.deepEqual(external,[],'External page requests');
- console.log('PASS PUBLIC_VISUAL: 28 route/viewport layouts, preview noindex, local styles, fragment links, keyboard skip, zero external requests/runtime exceptions');
 }finally{
  for(const p of pending.values()){clearTimeout(p.timer);p.reject(Error('Closing visual acceptance'))}pending.clear();
  if(ws)ws.close();
- if(chrome&&chrome.exitCode===null){chrome.kill('SIGTERM');await Promise.race([new Promise(r=>chrome.once('exit',r)),sleep(2000)]);if(chrome.exitCode===null)chrome.kill('SIGKILL')}
- server.closeAllConnections();await new Promise(r=>server.close(r));await rm(temp,{recursive:true,force:true});
+ try{await stopChrome(chrome)}
+ finally{server.closeAllConnections();await new Promise(r=>server.close(r))}
+ // Chromium helpers may finish writing the profile just after the parent exits.
+ await rm(temp,{recursive:true,force:true,maxRetries:5,retryDelay:100});
 }
+console.log('PASS PUBLIC_VISUAL: 28 route/viewport layouts, preview noindex, local styles, fragment links, keyboard skip, zero external requests/runtime exceptions');

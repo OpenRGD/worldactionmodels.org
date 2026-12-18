@@ -1,0 +1,1083 @@
+{
+  "format": "wam-knowledge-offline-loader-acceptance-design-local-v1",
+  "mode": "design-only",
+  "baseline": {
+    "commit": "0f94a7b23152ee685d9dd1172eb8d86a5fe81177",
+    "readiness_blob": "82fb0b6492a0eaee692b510b31adeb5162a8a205"
+  },
+  "review_date": "2026-12-04",
+  "plans": [
+    {
+      "candidate_id": "wam:cosmos-policy",
+      "profile_id": "libero-predict2",
+      "decision": "HOLD",
+      "sources": [
+        {
+          "id": "config-router",
+          "repository": "https://github.com/NVlabs/cosmos-policy",
+          "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+          "path": "cosmos_policy/config/config.py",
+          "git_blob": "5c4844ae0592ed2b05e616a2a478a93c437d3f50",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/cosmos_policy/config/config.py",
+          "note": "Routes via COSMOS_VERSION default v2. File has restrictive proprietary/confidential header despite repository root Apache declaration; documentary rights conflict, no legal resolution or copied source."
+        },
+        {
+          "id": "config-v2",
+          "repository": "https://github.com/NVlabs/cosmos-policy",
+          "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+          "path": "cosmos_policy/config/config_v2.py",
+          "git_blob": "28ed9fa46a64c12f6493b342cdf296ab1599fcf2",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/cosmos_policy/config/config_v2.py",
+          "note": "Default groups and registered config hierarchy, time interpolation and checkpoint backend; exact effective resolution requires reviewed configuration/runtime."
+        },
+        {
+          "id": "platform-constants",
+          "repository": "https://github.com/NVlabs/cosmos-policy",
+          "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+          "path": "cosmos_policy/constants.py",
+          "git_blob": "5aa60db1cca6817870dbd52f2bb496d4c6ba18c0",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/cosmos_policy/constants.py",
+          "note": "Inspected constants: LIBERO chunk 16, action dimension 7, proprio dimension 9. Platform detected from sys.argv with default LIBERO; no runtime validation."
+        },
+        {
+          "id": "image-preprocessing",
+          "repository": "https://github.com/NVlabs/cosmos-policy",
+          "revision": "18a2accadf4e7a3531e56754102af5a24d2316da",
+          "path": "cosmos_policy/experiments/robot/libero/libero_utils.py",
+          "git_blob": "9d7dd6a6a4b2d66e77f5e546f5541441a28d30ba",
+          "url": "https://github.com/NVlabs/cosmos-policy/blob/18a2accadf4e7a3531e56754102af5a24d2316da/cosmos_policy/experiments/robot/libero/libero_utils.py",
+          "note": "Camera extraction and optional vertical flip; no rendering, image or simulator asset acquired."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "router-and-overrides",
+          "evidence": [
+            "new:config-router",
+            "new:config-v2",
+            "manifest:experiment-config",
+            "review:model-loader"
+          ],
+          "declared": "COSMOS_VERSION defaults v2; inference-only config inherits LIBERO experiment; loader imports config module, applies experiment/options, checkpoint/EMA overrides, validates/freezes, then adjusts FSDP and backend state.",
+          "required": "Record ordered config sources and exact approved options, resolver/interpolation inputs and final post-initialization values; treat executable config as reviewed code, not received data; no unresolved interpolation or unreviewed backend.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        },
+        {
+          "id": "release-and-tokenizer",
+          "evidence": [
+            "manifest:libero-tree",
+            "manifest:tokenizer-config",
+            "manifest:tokenizer-loader",
+            "manifest:checkpoint-resolver",
+            "review:model-loader"
+          ],
+          "declared": "Policy and independent visual tokenizer/VAE; load_mean_std false in documented tokenizer default; actual policy file exact digest unresolved.",
+          "required": "Bind exact local checkpoint, VAE and configuration; independently select weight/EMA branch and any required mean/std assets; no base-model/adapter or remote substitution.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        },
+        {
+          "id": "tensor-and-sampling",
+          "evidence": [
+            "new:platform-constants",
+            "manifest:experiment-config",
+            "manifest:eval-script",
+            "review:model-loader"
+          ],
+          "declared": "LIBERO 16-action chunk, 7 actions, 9 proprio; config state_t=9 and tokenizer chunk_duration=33; inference-only sigma min/max 4/80. Defaults action denoise 5; future/value denoise settings are conditional on autoregressive flags.",
+          "required": "Bind full schema, effective sampling schedule, precision/EMA/FSDP and conditional flags; no claimed complete tensor list. Validate all required parameter keys including intended exclusions.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        },
+        {
+          "id": "camera-and-scale",
+          "evidence": [
+            "new:image-preprocessing",
+            "manifest:cosmos-utils",
+            "manifest:eval-script"
+          ],
+          "declared": "Primary and wrist RGB, vertical flip, env resolution default 256, JPEG option, normalized proprio and unnormalized action defaults; stats file not read.",
+          "required": "Seal observation keys/order, codec/resize/augmentation and finite stats vectors, action/proprio units/axes; test exact prepared inputs and denormalization; no unreviewed default.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        },
+        {
+          "id": "text-cache",
+          "evidence": [
+            "manifest:cache-pointer",
+            "manifest:cosmos-utils",
+            "manifest:t5-fallback"
+          ],
+          "declared": "Code documents cache values as shape (1,512,1024), pickle load and T5-11B compute-on-miss with cache write; actual values/layout and task coverage unknown.",
+          "required": "Require approved safe representation or separately reviewed derived conversion, exact independently selected task keys and schema, original read-only; cache miss/corruption stops, never invokes T5 fallback.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        },
+        {
+          "id": "rng-and-initial-states",
+          "evidence": [
+            "manifest:guide",
+            "manifest:eval-script",
+            "review:model-loader"
+          ],
+          "declared": "Guide seeds 195/196/197; dataclass seed default 7; loader default seed 0/by-rank, deterministic step can reset RNG to 0; optional deterministic reset and DEFAULT/custom initial state selection alter evaluation.",
+          "required": "Seal actual model-init, sampling, episode/reset and per-rank seed schedule and state assets; record cuDNN/TF32/precision effects; custom initial-state skipping changes denominator and requires Research decision.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        },
+        {
+          "id": "planning-and-state",
+          "evidence": [
+            "manifest:eval-script",
+            "manifest:guide"
+          ],
+          "declared": "Default best-of-N=1, no parallel inference; action chunk/open-loop defaults 16, optional planning model, ensembles and autoregressive prediction paths.",
+          "required": "Only base LIBERO documented candidate; no planner, parallel or alternate branch selected. Bind exact action queue reset and query cadence; prove disabled branches not entered.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        },
+        {
+          "id": "runtime-and-rights",
+          "evidence": [
+            "manifest:lock",
+            "manifest:dockerfile",
+            "manifest:dependencies",
+            "review:policy-card",
+            "review:base-terms",
+            "new:config-router"
+          ],
+          "declared": "Publisher LIBERO group Python 3.10, cu128/Torch 2.7.0 and MuJoCo 3.3.2; image tag, wheel set and device not qualified. Restrictive config.py header conflicts with root Apache label; policy NSCLv1 and gated VAE remain separate.",
+          "required": "Resolve exact package/image/driver/hardware/renderer and file-specific source/license terms. No rights inferred, no network/telemetry, no resource commitment or actual installation.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        }
+      ],
+      "coverage": [
+        {
+          "phase": "inference",
+          "component": "code",
+          "gates": [
+            "L01",
+            "L02",
+            "L03",
+            "L04",
+            "L05",
+            "L10"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "inference",
+          "component": "libero",
+          "gates": [
+            "L01",
+            "L04",
+            "L05",
+            "L12"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "inference",
+          "component": "libero-config",
+          "gates": [
+            "L01",
+            "L02",
+            "L05",
+            "L07",
+            "L08"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "inference",
+          "component": "libero-stats",
+          "gates": [
+            "L01",
+            "L04",
+            "L07",
+            "L12"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "inference",
+          "component": "libero-t5",
+          "gates": [
+            "L01",
+            "L03",
+            "L04",
+            "L06",
+            "L12"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "inference",
+          "component": "libero-runtime",
+          "gates": [
+            "L01",
+            "L02",
+            "L03",
+            "L10"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "evaluation",
+          "component": "libero-env",
+          "gates": [
+            "L01",
+            "L07",
+            "L08",
+            "L10",
+            "L11"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "training_lineage",
+          "component": "libero-train",
+          "gates": [
+            "L01",
+            "L11",
+            "L12"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "inference",
+          "component": "base-visual-tokenizer",
+          "gates": [
+            "L01",
+            "L02",
+            "L03",
+            "L04",
+            "L05",
+            "L12"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "conditional",
+          "component": "t5-cache-miss-path",
+          "gates": [
+            "L01",
+            "L03",
+            "L06",
+            "L12"
+          ],
+          "status": "HOLD"
+        }
+      ],
+      "alternatives": [],
+      "notes": "All inherited selected components and prior rights pending. No new effective values, no source modification. Training lineage not inference acquisition. Conditional T5-11B is unselected; no implicit activation. No physical commands."
+    },
+    {
+      "candidate_id": "wam:parvulus",
+      "profile_id": "action-only-libero",
+      "decision": "HOLD",
+      "sources": [
+        {
+          "id": "model-definition",
+          "repository": "https://github.com/aasivas/Parvulus",
+          "revision": "f4aaecaf34d9da395494d40ffce9439f3cff8124",
+          "path": "src/models/parvulus.py",
+          "git_blob": "093e79157df0eae3b16a340d63f06e5bf2207aa1",
+          "url": "https://github.com/aasivas/Parvulus/blob/f4aaecaf34d9da395494d40ffce9439f3cff8124/src/models/parvulus.py",
+          "note": "ParvulusFlowModel accepts optional text_encoder default None; predicts from random initial noise; optimized KV path accepts optional z0. Static code, no tensor inspection or execution."
+        }
+      ],
+      "configuration": [
+        {
+          "id": "release-and-loader",
+          "evidence": [
+            "manifest:policy-code",
+            "review:par-index",
+            "review:par-tree-failed",
+            "new:model-definition"
+          ],
+          "declared": "Git wrapper defaults .pt checkpoint path with torch.load(weights_only=False), fallback paths and strict=False; no exact mapping to HF action-only safetensors.",
+          "required": "Require exact immutable action-only release, selected compatible reviewed loader, no suffix-only format selection or alternative path/alias. Do not equate Git training checkpoint and HF distribution.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        },
+        {
+          "id": "architecture-and-noise",
+          "evidence": [
+            "manifest:policy-code",
+            "new:model-definition"
+          ],
+          "declared": "Wrapper base_channels 48, channel mults 1/2/2/4, one residual block, condition width 256, action dimension 7, chunk 8, three aux decoders off. Flow starts from random noise; KV path optionally receives z0.",
+          "required": "Require exact tensor schema and complete trained parameter load; explicitly bind architecture, device/dtype, ODE count and noise source. KV/non-KV paths are different configurations until reviewed.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        },
+        {
+          "id": "wrapper-and-device",
+          "evidence": [
+            "manifest:policy-code"
+          ],
+          "declared": "Defaults replan stride 8, ODE steps 10, resolution 256, flip true, KV true; auto selects CUDA then XPU then CPU.",
+          "required": "No auto fallback; explicitly select hardware, precision, wrapper flags, exact effective input/output schema and deterministic settings. No alternate native/hybrid/ONNX claim.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        },
+        {
+          "id": "camera-and-scale",
+          "evidence": [
+            "manifest:policy-code",
+            "manifest:scale-code",
+            "review:scale-loader"
+          ],
+          "declared": "Agent/wrist order, both-axis flip, resize bilinear, RGB uint8 to normalized [-1,1] six channels. Scale loader falls back to fixed bounds if selected file absent; 7 action axes.",
+          "required": "Bind exact source scale file and units/order; reject missing/invalid scale, degenerate bounds, wrong dtype/shape/order; test preprocessing and normalized/physical transform separately.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        },
+        {
+          "id": "t5-and-projection",
+          "evidence": [
+            "manifest:encoder-code",
+            "manifest:policy-code",
+            "review:t5-config",
+            "new:model-definition"
+          ],
+          "declared": "T5-small fixed requested revision, raw width 512 and projected 256. Wrapper creates policy model without text_encoder (default None); projection copy conditional on model text encoder present; no explicit proof of trained projection restoration.",
+          "required": "Bind exact tokenizer and encoder weights, truncation/padding/pooling/precision and learned projection parameters to exact policy release. If projection provenance missing or randomly initialized, HOLD; not proof that all distribution variants are affected.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        },
+        {
+          "id": "projected-cache",
+          "evidence": [
+            "manifest:policy-code",
+            "review:t5-utils"
+          ],
+          "declared": "Git tree identifies projected_embeddings_libero_40.json, cache-first path; errors can be swallowed, raw/projected keys accepted by helper and base64 float32 decoding without explicit width validation.",
+          "required": "Existing T5 dependency stays required. Separate unselected alternative: exact derived provenance, rights, complete task key coverage, strict encoding, 256 finite float32 values with explicit endianness; no mixed 512-wide raw vectors, no fallback on cache miss.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        },
+        {
+          "id": "state-reset-and-kv",
+          "evidence": [
+            "manifest:policy-code",
+            "new:model-definition"
+          ],
+          "declared": "reset clears action queue but retains existing text when task_description omitted; step resets from new text only if no prior embedding; predict_chunk updates text if provided. KV and queue behavior require review.",
+          "required": "Specify episode and task boundary; changing task must invalidate text, action queue and relevant KV/visual state; missing instruction cannot reuse stale context. Pair exact noise and reset sequence for comparisons; fail closed on ambiguity.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        },
+        {
+          "id": "runtime-and-evaluator",
+          "evidence": [
+            "manifest:environment",
+            "manifest:requirements",
+            "manifest:reproducibility",
+            "manifest:readme"
+          ],
+          "declared": "Python 3.10.14, MuJoCo 2.3.7, NumPy 1.26.4 and Robosuite 1.4.1 declarations; publisher reports rendering sensitivity; actual environment and 400/6000 claims not reconciled.",
+          "required": "Bind exact Torch/Transformers/wheels/native runtime and simulator/renderer/assets/evaluator, independent Research protocol and seed schedule; no installation or benchmark.",
+          "selected_expected": null,
+          "observed_effective": null,
+          "status": "HOLD"
+        }
+      ],
+      "coverage": [
+        {
+          "phase": "inference",
+          "component": "code",
+          "gates": [
+            "L01",
+            "L02",
+            "L03",
+            "L04",
+            "L05",
+            "L08",
+            "L10"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "inference",
+          "component": "action-only",
+          "gates": [
+            "L01",
+            "L04",
+            "L05",
+            "L12"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "inference",
+          "component": "config",
+          "gates": [
+            "L01",
+            "L02",
+            "L05",
+            "L07",
+            "L08"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "inference",
+          "component": "runtime",
+          "gates": [
+            "L01",
+            "L02",
+            "L03",
+            "L10"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "inference",
+          "component": "scale",
+          "gates": [
+            "L01",
+            "L04",
+            "L07",
+            "L12"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "inference",
+          "component": "t5",
+          "gates": [
+            "L01",
+            "L03",
+            "L04",
+            "L05",
+            "L06",
+            "L08",
+            "L12"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "evaluation",
+          "component": "libero-env",
+          "gates": [
+            "L01",
+            "L07",
+            "L08",
+            "L10",
+            "L11"
+          ],
+          "status": "HOLD"
+        },
+        {
+          "phase": "training_lineage",
+          "component": "train",
+          "gates": [
+            "L01",
+            "L11",
+            "L12"
+          ],
+          "status": "HOLD"
+        }
+      ],
+      "alternatives": [
+        {
+          "id": "projected-embedding-cache",
+          "prior_selection": "unselected",
+          "phase": "conditional",
+          "selection": "unselected",
+          "gates": [
+            "L01",
+            "L04",
+            "L05",
+            "L06",
+            "L08",
+            "L09",
+            "L10",
+            "L12"
+          ],
+          "status": "HOLD"
+        }
+      ],
+      "notes": "No model identity or new admitted profile. The cache-only idea is a comparison proposal, not proof of equivalence or an adopted T5 replacement. Core policy parameter claim excludes external dependencies; do not estimate speedup from file size."
+    }
+  ],
+  "gates": [
+    {
+      "id": "L01",
+      "title": "Independent selection and rights",
+      "review_owner": "Knowledge + regia",
+      "criterion": "Before artifact access, bind exact reviewed source/variant/file list, format, size, expected hash and authorized purpose/access/custody. Resolve file-specific license conflicts; no inference of rights from root license or prior receipt.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "L02",
+      "title": "Effective configuration",
+      "review_owner": "Knowledge + future Execution review",
+      "criterion": "Resolve exact trusted source, default/override precedence, interpolations, environment and actual post-init state. Compare against independent expected configuration before inference; no auto-device, default path, latest or unapproved override.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "L03",
+      "title": "Local-only dependency boundary",
+      "review_owner": "Execution + regia",
+      "criterion": "Use independently selected reviewed local runtime and read-only input objects; fail closed on missing inputs. Disable network at isolation boundary, credentials, telemetry, dynamic imports of untrusted artifacts and remote fallback. Library offline flags are defense in depth, not isolation.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "L04",
+      "title": "Format and bounded parsing",
+      "review_owner": "Knowledge + Execution",
+      "criterion": "Reviewed format and pinned parser; verify complete original length/hash before parsing, bounded header/metadata/count/rank/dimensions, checked arithmetic and offsets, exact non-overlapping data spans and approved allocation limits. No unrestricted pickle or unsafe fallback; no parser selected solely by filename.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "L05",
+      "title": "Tensor/architecture correspondence",
+      "review_owner": "Knowledge + Execution",
+      "criterion": "Independent tensor schema from selected reviewed architecture and exact release mapping; exact required keys, shapes, dtypes, layout, finite-value policy and intentional exclusions. No silent partial load, default/random parameter, prefix collision, EMA or adapter substitution.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "L06",
+      "title": "Text conditioning and cache completeness",
+      "review_owner": "Knowledge + Execution",
+      "criterion": "Exact task key set and source provenance; validated encoding, dtype, dimension, finite values and trained projection pairing. No missing/duplicate/ambiguous key, silent cache error, default projection or mutation of retained cache. Reject before inference.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "L07",
+      "title": "Preprocessing and normalization",
+      "review_owner": "Knowledge + Research + Execution",
+      "criterion": "Bind exact camera ordering, orientation, resize/codec, color/range, proprio/action dimensions/order/units/statistics and physical-vs-normalized domain. Reject absent, mismatched, nonfinite or invalid scales instead of fallback.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "L08",
+      "title": "State and reproducibility",
+      "review_owner": "Research + Execution",
+      "criterion": "Bind RNG streams and seed schedule, actual determinism flags, device/precision, initial state, reset semantics, queue/chunk/stride, conditioning and KV cache invalidation; deny stale context or undeclared path changes. Separate backend comparisons.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "L09",
+      "title": "Derived-cache equivalence",
+      "review_owner": "Research + Knowledge + Execution",
+      "criterion": "Separate unselected alternative with provenance; prespecified complete task denominator and paired reference T5 versus cache, paired input/noise, vector and action comparisons, state transition checks and uncertainty. No threshold adoption or claim of equivalence until independent review.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "L10",
+      "title": "Runtime and resource qualification",
+      "review_owner": "Execution + regia",
+      "criterion": "Exact image/wheels/native dependencies, device/driver/runtime, renderer/assets and trusted code. Establish aggregate CPU/GPU/RAM/VRAM, IO and time limits before allocation, include cold/resident and fault paths. Existing small-evidence v4 budget is not a model runtime quota.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "L11",
+      "title": "Scientific protocol boundary",
+      "review_owner": "Research",
+      "criterion": "Independent approved task/initial-state/seed allocation, evaluator and metric; distinguish fixture checks from scientific execution. No use of publisher score as acceptance target, no admission of real model, no P-001 freeze or confirmatory exposure.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "L12",
+      "title": "Original/derived custody and replay",
+      "review_owner": "Regia + Execution + Knowledge",
+      "criterion": "Separate exact original bytes from approved derivatives; bind independent selection and provenance, readback and current access. No regenerated substitute, no receipt or authority from hash equality; recovery/erasure/operational failure separate from semantic outcome.",
+      "status": "NOT_RUN"
+    }
+  ],
+  "vectors": [
+    {
+      "id": "V01",
+      "gate": "L01",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Independent invented selected manifest agrees with exact fixture bytes, scope and purpose; no real acquisition.",
+      "expected": "fixture_only_candidate",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V02",
+      "gate": "L01",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Missing approved size/hash, mutable pointer, alias, denied/unknown access or license conflict, coordinated caller repin.",
+      "expected": "deny_before_access",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V03",
+      "gate": "L01",
+      "scope": [
+        "wam:cosmos-policy"
+      ],
+      "stage": "authorized_artifact_future",
+      "scenario": "NSCLv1 policy vs gated VAE vs config source rights conflict; independent organization and purpose decision absent.",
+      "expected": "deny_before_access",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V04",
+      "gate": "L02",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Selected versus resolved config exact comparison including post-init state and dependency paths.",
+      "expected": "fixture_only_candidate",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V05",
+      "gate": "L02",
+      "scope": [
+        "wam:cosmos-policy"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Change env router, argv platform, resolver interpolation, override, TF32/EMA/FSDP or checkpoint path after nominal freeze.",
+      "expected": "deny_before_inference",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V06",
+      "gate": "L02",
+      "scope": [
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Auto-device or altered stride, ODE, decoder/KV flag, hidden wrapper default or config mismatch.",
+      "expected": "deny_before_inference",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V07",
+      "gate": "L03",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Explicit local-only resolution, network denied at isolation boundary; complete selected fixture inputs.",
+      "expected": "fixture_only_candidate",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V08",
+      "gate": "L03",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Absent original, HF/S3 URL or external cache hit, dynamic untrusted code, symlink/path escape, DNS/telemetry attempt, stale mount.",
+      "expected": "deny_before_load",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V09",
+      "gate": "L03",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Selected runtime missing at recovery; no latest, alternative backend or automatic installation.",
+      "expected": "operational_unavailable",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V10",
+      "gate": "L04",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Approved small invented tensor file with exact length/hash, bounded metadata and schema; parse only within separately authorized future lab.",
+      "expected": "fixture_only_candidate",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V11",
+      "gate": "L04",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Truncated/oversized header, duplicate keys, invalid dtype/rank/dimension, overflow, offset gaps/overlap, trailing bytes, mismatched length.",
+      "expected": "deny_before_allocation",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V12",
+      "gate": "L04",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Wrong magic/format despite extension, pickle-bearing content, unexpected globals or archive expansion; no unsafe retry or allowlist learned from payload.",
+      "expected": "deny_before_load",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V13",
+      "gate": "L05",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Independently specified toy parameter schema: full exact names, shapes, dtypes and layout match.",
+      "expected": "fixture_only_candidate",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V14",
+      "gate": "L05",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Missing/extra/colliding keys after prefix transform, wrong shape/dtype, nonfinite values, partial loading, random parameter, EMA mismatch.",
+      "expected": "deny_before_inference",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V15",
+      "gate": "L05",
+      "scope": [
+        "wam:parvulus"
+      ],
+      "stage": "authorized_artifact_future",
+      "scenario": "HF action-only bundle versus Git .pt wrapper, missing trained projection or auxiliary/full/alias substitution.",
+      "expected": "deny_before_inference",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V16",
+      "gate": "L06",
+      "scope": [
+        "wam:cosmos-policy"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Invented complete task-key fixture and independently selected text tensor schema, original not changed.",
+      "expected": "fixture_only_candidate",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V17",
+      "gate": "L06",
+      "scope": [
+        "wam:cosmos-policy"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Cache absent, corrupted, malformed, missing task, shape/dtype mismatch or attempted T5-11B compute/write.",
+      "expected": "deny_before_inference",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V18",
+      "gate": "L06",
+      "scope": [
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Invented complete set of exact task keys and finite float32 256-wide vectors; independently chosen byte order and projection identity.",
+      "expected": "fixture_only_candidate",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V19",
+      "gate": "L06",
+      "scope": [
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Invalid base64, 512/255/257-wide vector, NaN/Inf, duplicate/ambiguous task key, missing trained projection, silent cache error or unexpected fallback.",
+      "expected": "deny_before_inference",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V20",
+      "gate": "L07",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Invented distinguishable dual-camera pixel fixture, exact prepared tensor and independently selected scale/axis test vectors.",
+      "expected": "fixture_only_candidate",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V21",
+      "gate": "L07",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Swap cameras, rotate/flip mismatch, codec/range change, wrong proprio/action order or mismatched stats/units; no silently accepted fallback.",
+      "expected": "deny_before_inference",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V22",
+      "gate": "L07",
+      "scope": [
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Missing scale file, min>=max, nonfinite or wrong seven-axis bounds; reject built-in default values as substitution.",
+      "expected": "deny_before_inference",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V23",
+      "gate": "L08",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Paired deterministic toy state transitions and noise, recorded seed schedule, explicit reset and selected backend.",
+      "expected": "fixture_only_candidate",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V24",
+      "gate": "L08",
+      "scope": [
+        "wam:cosmos-policy"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Different seed at initialization, per-rank or per-step; incompatible deterministic/randomize flags, initial-state skip changes denominator.",
+      "expected": "deny_before_inference",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V25",
+      "gate": "L08",
+      "scope": [
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Task A then task B while queue nonempty, reset without instruction, stale projected embedding/KV/visual state or mismatched paired noise.",
+      "expected": "deny_before_inference",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V26",
+      "gate": "L09",
+      "scope": [
+        "wam:parvulus"
+      ],
+      "stage": "authorized_artifact_future",
+      "scenario": "Compare matched T5+learned projection reference versus approved derived cache on complete independently selected tasks/inputs/noise; apply prespecified thresholds only after review.",
+      "expected": "hold_unresolved",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V27",
+      "gate": "L09",
+      "scope": [
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Incomplete denominator, cherry-picked tasks, changed projection/tokenizer, post-hoc tolerances or failed vector/action/state comparison.",
+      "expected": "equivalence_not_established",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V28",
+      "gate": "L09",
+      "scope": [
+        "wam:parvulus"
+      ],
+      "stage": "authorized_artifact_future",
+      "scenario": "Resource comparison of original T5 vs cache cold/resident same hardware/protocol; no savings or replacement inferred from file size.",
+      "expected": "hold_unresolved",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V29",
+      "gate": "L10",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Independently approved bounded toy runtime and limits, trusted local code and image/package hashes.",
+      "expected": "fixture_only_candidate",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V30",
+      "gate": "L10",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Size/allocation/aggregate limit exceeded, parser/time/GPU OOM, unavailable backend or runtime; bounded operational diagnostics and no model result.",
+      "expected": "operational_unavailable",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V31",
+      "gate": "L10",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "authorized_artifact_future",
+      "scenario": "Exact renderer/driver/wheels/precision plus cold/resident CPU/GPU/VRAM/IO and peak/aggregate qualification; no quota selected yet.",
+      "expected": "hold_unresolved",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V32",
+      "gate": "L11",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Documentary fixture has independent invented protocol ID and no evaluation or scientific claim.",
+      "expected": "fixture_only_candidate",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V33",
+      "gate": "L11",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "authorized_artifact_future",
+      "scenario": "Publisher results used as acceptance oracle, task split/seed/initial state changed or unapproved Research protocol.",
+      "expected": "deny_before_inference",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V34",
+      "gate": "L12",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Invented original and separate derived file refs with distinct provenance and exact independently selected readback; no custody authority claimed.",
+      "expected": "fixture_only_candidate",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V35",
+      "gate": "L12",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Converted checkpoint or recomputed cache substituted for missing original, changed source/tool/config, revoked/purged original, stale runtime or hash-only permission.",
+      "expected": "operational_unavailable",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "V36",
+      "gate": "L12",
+      "scope": [
+        "wam:cosmos-policy",
+        "wam:parvulus"
+      ],
+      "stage": "synthetic_design",
+      "scenario": "Reference-only receipt hides full payload, public logs leak content, or attempts to exceed unchanged v4 envelope/selection; no real disclosure or new receipt.",
+      "expected": "deny_before_access",
+      "status": "NOT_RUN"
+    }
+  ],
+  "comparison": {
+    "candidate_id": "wam:parvulus",
+    "profile_id": "action-only-libero",
+    "alternative_id": "projected-embedding-cache",
+    "selection": "unselected",
+    "status": "NOT_RUN",
+    "reference": "Exact selected T5-small tokenizer/encoder and separately proven learned 512-to-256 projection, same approved policy; no publisher cache in reference.",
+    "candidate": "Separately approved immutable projected cache, exact derived provenance; no on-demand encoder or fallback.",
+    "denominator": "Independent Research-selected exact task instruction bytes, complete case list and matched observation/action-state/noise fixtures before any result; report every failure, missing task and excluded case with denominator. No new allocation in this increment.",
+    "vector_checks": [
+      "Require exact shape [256], finite float32 and explicit byte order for all keys; reject missing/extra/duplicate keys under selected scope.",
+      "Same-runtime bit equality only when explicitly justified; otherwise report per-case max absolute error, relative error with independently chosen nonzero floor, and L2 difference; no zero-vector cosine shortcut.",
+      "Prespecify acceptable numeric limits and uncertainty handling before inspecting outputs; keep unknown thresholds null and equivalence HOLD."
+    ],
+    "action_checks": [
+      "Same selected policy, exact paired image/proprio inputs as applicable, identical initial noise, reset/task state, dtype/backend and ODE/KV settings; compare normalized and denormalized full action chunks per axis/time step.",
+      "Compare task transitions, stale text/queue/KV invalidation, replan and failure behavior; report all missing/failed cases, no physical actuation.",
+      "For separate future scientific equivalence decision use independent Research protocol with preregistered estimand, margin, uncertainty and family/task dependence; no benchmark claim."
+    ],
+    "resource_checks": [
+      "Separate cold start and resident latency/peak/aggregate memory/VRAM/IO, exact hardware and runtime; include initialization, parsing and error paths.",
+      "No speed, memory or equivalence claim from parameter count, cache size or absent T5 execution alone."
+    ],
+    "tolerances": {
+      "vector_max_abs": null,
+      "vector_max_rel": null,
+      "relative_floor": null,
+      "action_per_axis_margin": null,
+      "scientific_equivalence_margin": null
+    },
+    "protocol_approved": false,
+    "real_evidence_generated": false
+  },
+  "authority": {
+    "acquisition": false,
+    "custody": false,
+    "loader_approved": false,
+    "execution": false,
+    "publication": false
+  },
+  "technical_references": [
+    {
+      "url": "https://github.com/safetensors/safetensors",
+      "note": "Format documentation: bounded header, tensor schema and relative offsets. Reference only, no parser/runtime pin adopted."
+    },
+    {
+      "url": "https://docs.pytorch.org/docs/stable/notes/serialization",
+      "note": "Restricted weights-only deserialization narrows code-execution risk but does not establish denial-of-service or complete memory safety. No library version selected."
+    },
+    {
+      "url": "https://huggingface.co/docs/transformers/installation",
+      "note": "Offline/local-files-only controls are supplemental to network isolation and exact local dependency selection. No runtime version selected."
+    }
+  ]
+}

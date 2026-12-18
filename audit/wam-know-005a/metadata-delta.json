@@ -1,0 +1,425 @@
+{
+  "format": "wam-knowledge-immutable-source-metadata-delta-local-v1",
+  "mode": "documentary-delta-only",
+  "review_date": "2026-12-04",
+  "baseline": {
+    "commit": "5c94c1a6a2a2d2ccea090c811cff262a0fac9b2d",
+    "register_blob": "9f4e6bf467e9e23b3bece970d3ddc2c90041de59",
+    "design_blob": "81b174b28a2a5ad4b5997ae886f02cda043bb97b",
+    "readiness_blob": "82fb0b6492a0eaee692b510b31adeb5162a8a205",
+    "manifest_blob": "d8e61b373dbed0d81b868fb6b09b61f54ae2212e",
+    "lineage_blob": "e436d41cd9b8480c335984c4a6e5478480374756"
+  },
+  "coordination": {
+    "checkpoint": "WAM-SYNC-03",
+    "central_commit": "7367b369ddc401419bebfa5317e276b443a9454d",
+    "central_manifest_blob": "5ef4f077eadaad053b42e1199ce5c691467c6c83",
+    "handoff_url": "https://github.com/OpenRGD/worldactionmodels.org/pull/9#issuecomment-7416925415",
+    "D01": "central_reconciliation_recorded",
+    "D02_D07": "PENDING",
+    "local_increment": 1,
+    "limit": 3
+  },
+  "scope": {
+    "blockers": [
+      "AB01",
+      "AB02"
+    ],
+    "status": "OPEN",
+    "profiles": "two_existing_profiles_only",
+    "other_profiles": "carry_forward_HOLD",
+    "shared_contract_impact": "NONE",
+    "authority_from_delta": false
+  },
+  "pointer_findings": [
+    {
+      "id": "cosmos-checkpoint",
+      "candidate_id": "wam:cosmos-policy",
+      "profile_id": "libero-predict2",
+      "source": "libero-tree",
+      "path": "Cosmos-Policy-LIBERO-Predict2-2B.pt",
+      "phase": "inference",
+      "component": "libero",
+      "format_hint": "pytorch_pt_filename",
+      "selection": {
+        "repository": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+        "revision": "cb689ec0e3347c13667d70a78a3447388f5c3bb8",
+        "observation_url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/tree/cb689ec0e3347c13667d70a78a3447388f5c3bb8",
+        "last_change_commit": "336b538a4170e92e1039eb75a1426d34916af366",
+        "basis": "selected_tree_last_change_only",
+        "declared_sha256": null
+      },
+      "origin": {
+        "repository": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+        "revision": "336b538a4170e92e1039eb75a1426d34916af366",
+        "path": "Cosmos-Policy-LIBERO-Predict2-2B.pt",
+        "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/commit/336b538a4170e92e1039eb75a1426d34916af366",
+        "observation": "rendered_added_lfs_pointer_diff",
+        "pointer_version": "https://git-lfs.github.com/spec/v1",
+        "declared_sha256": "8818528d8c9150cda0ddf8c711b0f221b21dac8ac379bd26d5690235954d33e2",
+        "declared_byte_length": 3913017345
+      },
+      "prior_pointer": "checkpoint-main-pointer",
+      "note": "Selected tree row links the exact addition commit; its diff supplies integer length and SHA256. Mutable main page concurs. Direct pinned file page and complete file history unavailable; historical pointer is a provisional publisher-linked candidate, not direct selected-revision digest or independently verified membership.",
+      "independently_approved_expected_sha256": null,
+      "independently_approved_expected_byte_length": null,
+      "observed_sha256": null,
+      "observed_byte_length": null,
+      "decision": "HOLD"
+    },
+    {
+      "id": "cosmos-cache",
+      "candidate_id": "wam:cosmos-policy",
+      "profile_id": "libero-predict2",
+      "source": "cache-pointer",
+      "path": "libero_t5_embeddings.pkl",
+      "phase": "inference",
+      "component": "libero-t5",
+      "format_hint": "pickle_pkl_filename",
+      "selection": {
+        "repository": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+        "revision": "cb689ec0e3347c13667d70a78a3447388f5c3bb8",
+        "observation_url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/blob/cb689ec0e3347c13667d70a78a3447388f5c3bb8/libero_t5_embeddings.pkl",
+        "last_change_commit": "537391c00b7d5dfb99190b9a0a7bf2c01fbfc6d0",
+        "basis": "selected_pointer_digest_and_last_change",
+        "declared_sha256": "8a03499676c6c196127c577144b9fd09bb02c30f9caf058adbcef09bb99ad8f5"
+      },
+      "origin": {
+        "repository": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B",
+        "revision": "537391c00b7d5dfb99190b9a0a7bf2c01fbfc6d0",
+        "path": "libero_t5_embeddings.pkl",
+        "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/commit/537391c00b7d5dfb99190b9a0a7bf2c01fbfc6d0",
+        "observation": "rendered_added_lfs_pointer_diff",
+        "pointer_version": "https://git-lfs.github.com/spec/v1",
+        "declared_sha256": "8a03499676c6c196127c577144b9fd09bb02c30f9caf058adbcef09bb99ad8f5",
+        "declared_byte_length": 41957938
+      },
+      "prior_pointer": "cache-pointer",
+      "note": "Exact selected file page shows SHA256 and last-change link; addition diff shows same digest and integer length. Documentary concordance, not observed bytes. Pickle-bearing format remains blocked.",
+      "independently_approved_expected_sha256": null,
+      "independently_approved_expected_byte_length": null,
+      "observed_sha256": null,
+      "observed_byte_length": null,
+      "decision": "HOLD"
+    },
+    {
+      "id": "parvulus-t5",
+      "candidate_id": "wam:parvulus",
+      "profile_id": "action-only-libero",
+      "source": "t5-pointer",
+      "path": "model.safetensors",
+      "phase": "inference",
+      "component": "t5",
+      "format_hint": "safetensors_filename",
+      "selection": {
+        "repository": "https://huggingface.co/google-t5/t5-small",
+        "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+        "observation_url": "https://huggingface.co/google-t5/t5-small/blob/df1b051c49625cf57a3d0d8d3863ed4d13564fe4/model.safetensors",
+        "last_change_commit": "5bf53e1f76b1430d9302d735c613c5f5677e32a6",
+        "basis": "selected_pointer_digest_and_last_change",
+        "declared_sha256": "bd944e5f1b3ad9b70dd9d00010a517059e19265671076b8b0a4a58d9491842bc"
+      },
+      "origin": {
+        "repository": "https://huggingface.co/google-t5/t5-small",
+        "revision": "5bf53e1f76b1430d9302d735c613c5f5677e32a6",
+        "path": "model.safetensors",
+        "url": "https://huggingface.co/google-t5/t5-small/commit/5bf53e1f76b1430d9302d735c613c5f5677e32a6",
+        "observation": "rendered_added_lfs_pointer_diff",
+        "pointer_version": "https://git-lfs.github.com/spec/v1",
+        "declared_sha256": "bd944e5f1b3ad9b70dd9d00010a517059e19265671076b8b0a4a58d9491842bc",
+        "declared_byte_length": 242043056
+      },
+      "prior_pointer": "t5-pointer",
+      "note": "Exact selected file page names conversion commit and SHA256; commit diff declares the same digest and integer length. Format selected for documentary candidate only; no tensor/parser or compatibility verification.",
+      "independently_approved_expected_sha256": null,
+      "independently_approved_expected_byte_length": null,
+      "observed_sha256": null,
+      "observed_byte_length": null,
+      "decision": "HOLD"
+    }
+  ],
+  "unresolved_file_refs": [
+    {
+      "candidate_id": "wam:cosmos-policy",
+      "profile_id": "libero-predict2",
+      "source": "libero-tree",
+      "path": "config.json",
+      "phase": "inference",
+      "component": "libero-config",
+      "observation": "pinned_commit_text_diff",
+      "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/commit/cb689ec0e3347c13667d70a78a3447388f5c3bb8",
+      "note": "At selected revision config.json was added in a rendered 67-line diff for download tracking; confirms declared architecture and input/output metadata, not exact text bytes, size, hash or effective runtime configuration.",
+      "independently_approved_expected_sha256": null,
+      "independently_approved_expected_byte_length": null,
+      "observed_sha256": null,
+      "observed_byte_length": null,
+      "decision": "HOLD"
+    },
+    {
+      "candidate_id": "wam:cosmos-policy",
+      "profile_id": "libero-predict2",
+      "source": "libero-tree",
+      "path": "libero_dataset_statistics.json",
+      "phase": "inference",
+      "component": "libero-stats",
+      "observation": "pinned_listing_only",
+      "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/tree/cb689ec0e3347c13667d70a78a3447388f5c3bb8",
+      "note": "Selected tree lists 2.37 kB rounded; linked historical stats commit 843950f17acbffada856579b950fa0382c749c55 and pinned file page not retrieved. No exact length/hash.",
+      "independently_approved_expected_sha256": null,
+      "independently_approved_expected_byte_length": null,
+      "observed_sha256": null,
+      "observed_byte_length": null,
+      "decision": "HOLD"
+    },
+    {
+      "candidate_id": "wam:parvulus",
+      "profile_id": "action-only-libero",
+      "source": "parvulus-index",
+      "path": "parvulus.safetensors",
+      "phase": "inference",
+      "component": "action-only",
+      "observation": "index_only_release_unresolved",
+      "url": "https://huggingface.co/aasivas/Parvulus",
+      "note": "Search index repeats filenames; direct card/tree/commits/API not retrieved. No release revision, exact length/hash, file/alias equality or code-to-weight pairing established.",
+      "independently_approved_expected_sha256": null,
+      "independently_approved_expected_byte_length": null,
+      "observed_sha256": null,
+      "observed_byte_length": null,
+      "decision": "HOLD"
+    },
+    {
+      "candidate_id": "wam:parvulus",
+      "profile_id": "action-only-libero",
+      "source": "parvulus-index",
+      "path": "config.json",
+      "phase": "inference",
+      "component": "config",
+      "observation": "index_only_release_unresolved",
+      "url": "https://huggingface.co/aasivas/Parvulus",
+      "note": "Search index repeats filenames; direct card/tree/commits/API not retrieved. No release revision, exact length/hash, file/alias equality or code-to-weight pairing established.",
+      "independently_approved_expected_sha256": null,
+      "independently_approved_expected_byte_length": null,
+      "observed_sha256": null,
+      "observed_byte_length": null,
+      "decision": "HOLD"
+    },
+    {
+      "candidate_id": "wam:parvulus",
+      "profile_id": "action-only-libero",
+      "source": "parvulus-index",
+      "path": "action_scale.json",
+      "phase": "inference",
+      "component": "scale",
+      "observation": "index_only_release_unresolved",
+      "url": "https://huggingface.co/aasivas/Parvulus",
+      "note": "Search index repeats filenames; direct card/tree/commits/API not retrieved. No release revision, exact length/hash, file/alias equality or code-to-weight pairing established.",
+      "independently_approved_expected_sha256": null,
+      "independently_approved_expected_byte_length": null,
+      "observed_sha256": null,
+      "observed_byte_length": null,
+      "decision": "HOLD"
+    },
+    {
+      "candidate_id": "wam:parvulus",
+      "profile_id": "action-only-libero",
+      "source": "t5-tree",
+      "path": "config.json",
+      "phase": "inference",
+      "component": "t5",
+      "observation": "pinned_rendered_file",
+      "url": "https://huggingface.co/google-t5/t5-small/blob/df1b051c49625cf57a3d0d8d3863ed4d13564fe4/config.json",
+      "note": "Exact revision rendered configuration identifies architecture; rendered page is not exact file bytes, length or SHA256.",
+      "independently_approved_expected_sha256": null,
+      "independently_approved_expected_byte_length": null,
+      "observed_sha256": null,
+      "observed_byte_length": null,
+      "decision": "HOLD"
+    },
+    {
+      "candidate_id": "wam:parvulus",
+      "profile_id": "action-only-libero",
+      "source": "t5-tree",
+      "path": "spiece.model",
+      "phase": "inference",
+      "component": "t5",
+      "observation": "pinned_listing_only",
+      "url": "https://huggingface.co/google-t5/t5-small/tree/df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+      "note": "Exact revision listing only, rounded length; file page not retrieved. No exact integer length or SHA256.",
+      "independently_approved_expected_sha256": null,
+      "independently_approved_expected_byte_length": null,
+      "observed_sha256": null,
+      "observed_byte_length": null,
+      "decision": "HOLD"
+    },
+    {
+      "candidate_id": "wam:parvulus",
+      "profile_id": "action-only-libero",
+      "source": "t5-tree",
+      "path": "tokenizer.json",
+      "phase": "inference",
+      "component": "t5",
+      "observation": "pinned_rendered_file",
+      "url": "https://huggingface.co/google-t5/t5-small/blob/df1b051c49625cf57a3d0d8d3863ed4d13564fe4/tokenizer.json",
+      "note": "Exact revision file page reports 1.39 MB rounded; actual file content not read. No exact integer length or SHA256.",
+      "independently_approved_expected_sha256": null,
+      "independently_approved_expected_byte_length": null,
+      "observed_sha256": null,
+      "observed_byte_length": null,
+      "decision": "HOLD"
+    },
+    {
+      "candidate_id": "wam:parvulus",
+      "profile_id": "action-only-libero",
+      "source": "t5-tree",
+      "path": "tokenizer_config.json",
+      "phase": "inference",
+      "component": "t5",
+      "observation": "pinned_listing_only",
+      "url": "https://huggingface.co/google-t5/t5-small/tree/df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+      "note": "Exact revision listing only, rounded length; file page not retrieved. No exact integer length or SHA256.",
+      "independently_approved_expected_sha256": null,
+      "independently_approved_expected_byte_length": null,
+      "observed_sha256": null,
+      "observed_byte_length": null,
+      "decision": "HOLD"
+    }
+  ],
+  "supplement": {
+    "candidate_id": "wam:cosmos-policy",
+    "profile_id": "libero-predict2",
+    "component": "base-visual-tokenizer",
+    "phase": "inference",
+    "repository": "https://huggingface.co/nvidia/Cosmos-Predict2-2B-Video2World",
+    "path": "tokenizer/tokenizer.pth",
+    "observation": "gated_public_preview",
+    "url": "https://huggingface.co/nvidia/Cosmos-Predict2-2B-Video2World/tree/main/tokenizer",
+    "publisher_size_label": "508 MB",
+    "revision": null,
+    "declared_sha256": null,
+    "declared_byte_length": null,
+    "independently_approved_expected_sha256": null,
+    "independently_approved_expected_byte_length": null,
+    "observed_sha256": null,
+    "observed_byte_length": null,
+    "decision": "HOLD",
+    "note": "Public unauthenticated preview lists tokenizer.pth and pickle indicators, but access is gated; main only and rounded size. No login, gate acceptance or access attempted. No inference of release identity or rights."
+  },
+  "parvulus_release_observation": {
+    "repository": "https://github.com/aasivas/Parvulus",
+    "code_revision": "f4aaecaf34d9da395494d40ffce9439f3cff8124",
+    "git_tree_url": "https://api.github.com/repos/aasivas/Parvulus/git/trees/f4aaecaf34d9da395494d40ffce9439f3cff8124?recursive=1",
+    "tree_reported_truncated": false,
+    "returned_entries": 38,
+    "matching_weight_or_checkpoint_paths": 0,
+    "releases_url": "https://api.github.com/repos/aasivas/Parvulus/releases?per_page=30",
+    "returned_releases": 0,
+    "tag_listing": "connector_not_supported",
+    "hf_release_revision": null,
+    "decision": "HOLD",
+    "note": "Bounded GitHub metadata results only; no files downloaded. Exact code tree and release listing did not provide a matching weight-release pin. This is not a claim that Hugging Face weights do not exist; preserve indexed-only declarations and code/distribution gap."
+  },
+  "attempts": [
+    {
+      "id": "cosmos-selected-tree-api",
+      "url": "https://huggingface.co/api/models/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/tree/cb689ec0e3347c13667d70a78a3447388f5c3bb8?recursive=true&expand=false",
+      "status": "metadata_api_not_retrieved"
+    },
+    {
+      "id": "cosmos-selected-checkpoint",
+      "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/blob/cb689ec0e3347c13667d70a78a3447388f5c3bb8/Cosmos-Policy-LIBERO-Predict2-2B.pt",
+      "status": "pinned_file_not_retrieved"
+    },
+    {
+      "id": "cosmos-checkpoint-history",
+      "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/commits/cb689ec0e3347c13667d70a78a3447388f5c3bb8/Cosmos-Policy-LIBERO-Predict2-2B.pt",
+      "status": "history_not_retrieved"
+    },
+    {
+      "id": "cosmos-stats-origin",
+      "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/commit/843950f17acbffada856579b950fa0382c749c55",
+      "status": "commit_not_retrieved"
+    },
+    {
+      "id": "cosmos-config-file",
+      "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/blob/cb689ec0e3347c13667d70a78a3447388f5c3bb8/config.json",
+      "status": "pinned_file_not_retrieved"
+    },
+    {
+      "id": "cosmos-stats-file",
+      "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/blob/cb689ec0e3347c13667d70a78a3447388f5c3bb8/libero_dataset_statistics.json",
+      "status": "pinned_file_not_retrieved"
+    },
+    {
+      "id": "cosmos-revision-history",
+      "url": "https://huggingface.co/nvidia/Cosmos-Policy-LIBERO-Predict2-2B/commits/cb689ec0e3347c13667d70a78a3447388f5c3bb8",
+      "status": "history_not_retrieved"
+    },
+    {
+      "id": "t5-selected-tree-api",
+      "url": "https://huggingface.co/api/models/google-t5/t5-small/tree/df1b051c49625cf57a3d0d8d3863ed4d13564fe4?recursive=true&expand=false",
+      "status": "metadata_api_not_retrieved"
+    },
+    {
+      "id": "t5-spiece-file",
+      "url": "https://huggingface.co/google-t5/t5-small/blob/df1b051c49625cf57a3d0d8d3863ed4d13564fe4/spiece.model",
+      "status": "pinned_file_not_retrieved"
+    },
+    {
+      "id": "t5-tokenizer-config-file",
+      "url": "https://huggingface.co/google-t5/t5-small/blob/df1b051c49625cf57a3d0d8d3863ed4d13564fe4/tokenizer_config.json",
+      "status": "pinned_file_not_retrieved"
+    },
+    {
+      "id": "par-card",
+      "url": "https://huggingface.co/aasivas/Parvulus",
+      "status": "card_not_retrieved"
+    },
+    {
+      "id": "par-tree",
+      "url": "https://huggingface.co/aasivas/Parvulus/tree/main",
+      "status": "tree_not_retrieved"
+    },
+    {
+      "id": "par-history",
+      "url": "https://huggingface.co/aasivas/Parvulus/commits/main",
+      "status": "history_not_retrieved"
+    },
+    {
+      "id": "par-api",
+      "url": "https://huggingface.co/api/models/aasivas/Parvulus",
+      "status": "metadata_api_not_retrieved"
+    },
+    {
+      "id": "par-pointer",
+      "url": "https://huggingface.co/aasivas/Parvulus/blob/main/parvulus.safetensors",
+      "status": "file_not_retrieved"
+    },
+    {
+      "id": "vae-api",
+      "url": "https://huggingface.co/api/models/nvidia/Cosmos-Predict2-2B-Video2World",
+      "status": "metadata_api_not_retrieved"
+    }
+  ],
+  "rights_handoff": {
+    "owner": "Regia",
+    "packages": [
+      "AB03",
+      "AB04",
+      "AB15"
+    ],
+    "status": "pending",
+    "notes": [
+      "Historical Cosmos checkpoint upload README referred to base model terms; later selected card declares NSCLv1. Carry to existing AB03 as version-specific documentary ambiguity, not a license change or permissive grant.",
+      "Gated VAE access and restrictive source header remain unresolved. Parvulus indexed Apache-2.0 claim and exact distributed-file scope remain unverified.",
+      "AB04 large-object qualification remains separate from synthetic pending run-attachment custody. AB05/07/08 effective config, exact tensors and text/projection gaps and AB06/10 safe-load/runtime remain prerequisites; no actual load."
+    ]
+  },
+  "phase_boundary": {
+    "AB12": "unselected",
+    "AB13": "unselected",
+    "AB14": "deferred",
+    "gates": "NOT_RUN",
+    "vectors": "NOT_RUN",
+    "decisions": "D02_D07_PENDING"
+  }
+}

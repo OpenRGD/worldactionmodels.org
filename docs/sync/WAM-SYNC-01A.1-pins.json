@@ -1,0 +1,225 @@
+{
+  "milestone": "WAM-SYNC-01A.1",
+  "status": "development_candidate_not_released",
+  "base_main": "12510298aefac7010b3e4c40802d481c12f15fad",
+  "identity_tip": "56d47f231f711a568ffac6f90bcdf9343d111269",
+  "contract_tip": "2d248066ff0e85f277642196da4ca89f31f447a5",
+  "source_prs": [
+    {
+      "number": 1,
+      "commit": "c4be8c6201a38928bc9d27b2dd6778d4dcae061a"
+    },
+    {
+      "number": 2,
+      "commit": "8461b9344f1e30024be68cca067ad67d4d3aa99f"
+    },
+    {
+      "number": 3,
+      "commit": "56d47f231f711a568ffac6f90bcdf9343d111269"
+    },
+    {
+      "number": 4,
+      "commit": "dbee1c7205878fb93b6e9595ac5125a4135b2f91"
+    },
+    {
+      "number": 5,
+      "commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    }
+  ],
+  "left_delta": [
+    "audit/wam-know-001/README.md",
+    "audit/wam-know-001/candidates.json",
+    "audit/wam-know-001b/README.md",
+    "audit/wam-know-001b/catalog.synthetic.json",
+    "audit/wam-know-001b/identity-input.json",
+    "scripts/audit_candidates.py",
+    "scripts/identity_lab.py",
+    "scripts/test.mjs",
+    "scripts/test_candidate_audit.py",
+    "scripts/test_identity_lab.py"
+  ],
+  "right_delta": [
+    "contracts/DISCLOSURE-BOUNDARY-v1.md",
+    "contracts/README.md",
+    "contracts/REGISTRY-SNAPSHOT-v1.md",
+    "contracts/REVISION-CONTENT-PROOF-v1.md",
+    "contracts/disclosure_boundary.py",
+    "contracts/disclosure_conformance.py",
+    "contracts/model_ref_conformance.py",
+    "contracts/model_ref_resolver.py",
+    "contracts/registry-snapshot.schema.json",
+    "contracts/revision-proof-golden.mjs",
+    "contracts/revision-proof-vectors.json",
+    "contracts/revision_content_proof.py",
+    "contracts/revision_proof_conformance.py",
+    "contracts/snapshot-fixture.json",
+    "scripts/validate.py"
+  ],
+  "overlap": [],
+  "frozen_modelref_owner_commit": "c4be8c6201a38928bc9d27b2dd6778d4dcae061a",
+  "frozen_modelref_paths": [
+    "contracts/model-ref.schema.json",
+    "contracts/REGISTRY-SNAPSHOT-v1.md",
+    "contracts/registry-snapshot.schema.json",
+    "contracts/model_ref_resolver.py",
+    "contracts/model_ref_conformance.py",
+    "contracts/snapshot-fixture.json"
+  ],
+  "registry_seed_blob": "eed4fb698fe8c9783580b9427bc683f169d4dfd8",
+  "source_files": {
+    ".gitattributes": {
+      "git_blob": "33ea344ec7371fcff739edb8eadca9f9f9b4aaff",
+      "source_commit": "12510298aefac7010b3e4c40802d481c12f15fad"
+    },
+    ".gitignore": {
+      "git_blob": "c02d1940b7995c761e4c5abc5ebb155db6ad4e80",
+      "source_commit": "12510298aefac7010b3e4c40802d481c12f15fad"
+    },
+    "README.md": {
+      "git_blob": "e24a9ab08eb21e66caa0d72903c220a689ab2a54",
+      "source_commit": "12510298aefac7010b3e4c40802d481c12f15fad"
+    },
+    "audit/wam-know-001/README.md": {
+      "git_blob": "aa66a43da814b146f10111f466573197eafc4292",
+      "source_commit": "56d47f231f711a568ffac6f90bcdf9343d111269"
+    },
+    "audit/wam-know-001/candidates.json": {
+      "git_blob": "2ba58d84cac0e82f84306198e96a76f0ec947983",
+      "source_commit": "56d47f231f711a568ffac6f90bcdf9343d111269"
+    },
+    "audit/wam-know-001b/README.md": {
+      "git_blob": "fad52998e7341b38e59f81284ed36578e613bb7f",
+      "source_commit": "56d47f231f711a568ffac6f90bcdf9343d111269"
+    },
+    "audit/wam-know-001b/catalog.synthetic.json": {
+      "git_blob": "502b1aa7b71f02d72c37941527c1e22f45b22207",
+      "source_commit": "56d47f231f711a568ffac6f90bcdf9343d111269"
+    },
+    "audit/wam-know-001b/identity-input.json": {
+      "git_blob": "e2e2751571925f6e019862faa5780b2528789793",
+      "source_commit": "56d47f231f711a568ffac6f90bcdf9343d111269"
+    },
+    "build.mjs": {
+      "git_blob": "ba39543a54a49e2f0a32269c00a5079065fdd4e0",
+      "source_commit": "12510298aefac7010b3e4c40802d481c12f15fad"
+    },
+    "contracts/DISCLOSURE-BOUNDARY-v1.md": {
+      "git_blob": "924a6d773a5a1c4716f11036b1c21972d6e27f33",
+      "source_commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    },
+    "contracts/README.md": {
+      "git_blob": "a47c349913f7771e2444d24ee98f40631f68d044",
+      "source_commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    },
+    "contracts/REGISTRY-SNAPSHOT-v1.md": {
+      "git_blob": "fbedd8eca62975fb22eb4183369800e3a2d54b66",
+      "source_commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    },
+    "contracts/REVISION-CONTENT-PROOF-v1.md": {
+      "git_blob": "0b848b090d2be47270341227828ed755ac33a1bb",
+      "source_commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    },
+    "contracts/disclosure_boundary.py": {
+      "git_blob": "0638680714ac2d7471fd21badee6b93aaedae9fb",
+      "source_commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    },
+    "contracts/disclosure_conformance.py": {
+      "git_blob": "7d9895bfacd5c2a677aaabc7ec010491c62b58e4",
+      "source_commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    },
+    "contracts/model-ref.schema.json": {
+      "git_blob": "bbff5ff4e867849db48e0584cb7b3981dcae87df",
+      "source_commit": "12510298aefac7010b3e4c40802d481c12f15fad"
+    },
+    "contracts/model_ref_conformance.py": {
+      "git_blob": "9301600882fa38fba1cc90f23cb22ba74d8b72d1",
+      "source_commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    },
+    "contracts/model_ref_resolver.py": {
+      "git_blob": "9ef50417ed48ac67a09a8c16a66b5df3959a912f",
+      "source_commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    },
+    "contracts/registry-snapshot.schema.json": {
+      "git_blob": "8b2110006d4dd3a4e3f041ef15484ca7ccff8220",
+      "source_commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    },
+    "contracts/revision-proof-golden.mjs": {
+      "git_blob": "367b511a8c60b7dbee1e104cb810a1defa0cb042",
+      "source_commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    },
+    "contracts/revision-proof-vectors.json": {
+      "git_blob": "cc3529870cc17cf70293706b34ab8e9c295cf277",
+      "source_commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    },
+    "contracts/revision_content_proof.py": {
+      "git_blob": "74a186a5b1e4c22b319f57d2ab7bce726da87ab1",
+      "source_commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    },
+    "contracts/revision_proof_conformance.py": {
+      "git_blob": "cbb91dbe528d2ef7f1ffe17a6b9e83e5ce00d8c6",
+      "source_commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    },
+    "contracts/snapshot-fixture.json": {
+      "git_blob": "6663f917a71abe28737949b1c99bd3f7e8df74f5",
+      "source_commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    },
+    "docs/ARCHITECTURE.md": {
+      "git_blob": "84e2be2077e30d30e3d28a1ab596afd95ca4a62c",
+      "source_commit": "12510298aefac7010b3e4c40802d481c12f15fad"
+    },
+    "docs/LICENSING.md": {
+      "git_blob": "1de66f68ae277294bd60fa07b3e175a67412f7c8",
+      "source_commit": "12510298aefac7010b3e4c40802d481c12f15fad"
+    },
+    "package.json": {
+      "git_blob": "38b34b7ac689b47dc3f95d036c7f5073dfb1d7eb",
+      "source_commit": "12510298aefac7010b3e4c40802d481c12f15fad"
+    },
+    "registry.json": {
+      "git_blob": "eed4fb698fe8c9783580b9427bc683f169d4dfd8",
+      "source_commit": "12510298aefac7010b3e4c40802d481c12f15fad"
+    },
+    "scripts/audit_candidates.py": {
+      "git_blob": "3834e09e4563b5582a8509dc81bf107c1f8b7c6f",
+      "source_commit": "56d47f231f711a568ffac6f90bcdf9343d111269"
+    },
+    "scripts/identity_lab.py": {
+      "git_blob": "d43840a7359578afd877cab905de3c35df2bcd25",
+      "source_commit": "56d47f231f711a568ffac6f90bcdf9343d111269"
+    },
+    "scripts/test.mjs": {
+      "git_blob": "28b8eb63693f0f8ed2bf652b81c8455ffca597eb",
+      "source_commit": "56d47f231f711a568ffac6f90bcdf9343d111269"
+    },
+    "scripts/test_candidate_audit.py": {
+      "git_blob": "d20547ebbffa123b1bd89b6c45d999f1f0a4abfc",
+      "source_commit": "56d47f231f711a568ffac6f90bcdf9343d111269"
+    },
+    "scripts/test_identity_lab.py": {
+      "git_blob": "63e6cbdc7e4868d2d46817196d2dab4303fabb5c",
+      "source_commit": "56d47f231f711a568ffac6f90bcdf9343d111269"
+    },
+    "scripts/validate.py": {
+      "git_blob": "4dfcaa8e65e2358f88e0ba9f7d134202ea60dcce",
+      "source_commit": "2d248066ff0e85f277642196da4ca89f31f447a5"
+    },
+    "site-policy.json": {
+      "git_blob": "ac6050cc156865893324c6054ae5e9614dbd6092",
+      "source_commit": "12510298aefac7010b3e4c40802d481c12f15fad"
+    },
+    "site.mjs": {
+      "git_blob": "e8e0180e2d957687b122510ed34054ea05a38712",
+      "source_commit": "12510298aefac7010b3e4c40802d481c12f15fad"
+    },
+    "vercel.json": {
+      "git_blob": "54ba0dc3c0a3d86e00a3077dd46b12e5756e29e0",
+      "source_commit": "12510298aefac7010b3e4c40802d481c12f15fad"
+    }
+  },
+  "exceptions": [
+    {
+      "path": ".github/workflows/foundation.yml",
+      "reason": "Add local immutable consolidation acceptance step; retain all existing npm test steps."
+    }
+  ]
+}
