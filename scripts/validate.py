@@ -230,3 +230,14 @@ for f in dist.rglob('*.html'):
  raw=f.read_text()
  require(not any(x in raw for x in ('docs/wam/editorial/','publisher-request-','wam:cosmos-policy','wam:parvulus','SUPABASE_','service_role','api.github.com/repos/italiarobotica/italiarobotica')),f'Private editorial or operational reference leaked {f}')
 print(f'PASS {host}: {len(seen)} owned pages, {len(indexable) if indexing else 0} indexable, exact sitemap, security policy, valid links, role boundaries.')
+
+# Scoped ecosystem context: one existing admitted page, existing footer, no route promotion.
+ecosystem_target = '/methodology/'
+ecosystem_destinations = ["https://openrgd.org/ecosystem","https://italiarobotica.it/ecosistema-openrgd","https://openrgd.org/openrgd","https://github.com/OpenRGD/rgd-glossary"]
+for f in files:
+ raw = f.read_text(); parsed = Page(); parsed.feed(raw); path = route(f)
+ require(('openrgd-ecosystem' in parsed.ids)==(path==ecosystem_target),'Unexpected ecosystem section scope')
+ require((ecosystem_target+'#openrgd-ecosystem' in parsed.links)==(path in indexable),'Ecosystem footer scope')
+ if path==ecosystem_target:
+  require(set(ecosystem_destinations)<=set(parsed.links),'Missing contextual ecosystem references')
+print('PASS ecosystem context: retained route inventory, contextual resources and footer link')
